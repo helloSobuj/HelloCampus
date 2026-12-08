@@ -3,8 +3,8 @@
 | ID | Task | Status | Owner |
 |---|---|---|---|
 | HC-P0-001 | Reconcile docs and establish agent rules/roadmap | Prepared; commit verification required | ChatGPT |
-| HC-P0-002 | Local frontend scaffold and tooling | Ready after documentation commit | VS Code Codex |
-| HC-P0-003 | Review scaffold, build checks and structure | Pending P0-002 | ChatGPT |
+| HC-P0-002 | Local frontend scaffold and tooling | Implemented; lead review pending | VS Code Codex |
+| HC-P0-003 | Review scaffold, build checks and structure | Ready for lead review | ChatGPT |
 | HC-P1-001 | Capture reference desktop/mobile screenshots and confirm tokens | Pending Phase 0 | Owner + lead |
 | HC-P1-002 | Implement reusable design tokens/components/app shell and School Admin reference | Pending P1-001 | VS Code Codex |
 | HC-P2 | All role dashboards | Planned | Assigned later |
@@ -15,3 +15,5 @@
 
 ## HC-P0-002 acceptance
 See INITIALIZATION_PROMPT.md. No dashboard design or live backend. Report actual toolchain versions, branch/commit, build/lint/typecheck/test results, Android SDK limitations, and local run command.
+
+Implementation evidence for `feat/p0-frontend-scaffold` is in [PROGRESS.md](PROGRESS.md#hc-p0-002--frontend-initialization). Run `npm ci` and `npm run dev` locally. Web checks and Android asset sync passed. Native compilation and device verification are pending a configured Android SDK.

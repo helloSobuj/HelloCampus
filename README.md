@@ -2,7 +2,7 @@
 
 Bangladesh-focused multi-tenant school management SaaS. Official domain: hellocampus.com.bd.
 
-**Status:** Phase 0 documentation baseline; application scaffold pending. No live backend is connected.
+**Status:** Phase 0 frontend and Android scaffold ready for lead review. The demo uses synthetic data.
 
 ## Start here
 1. Read [AGENTS.md](AGENTS.md), [context](docs/context.md), [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md), [Design.md](docs/Design.md).
@@ -23,4 +23,34 @@ Bangladesh-focused multi-tenant school management SaaS. Official domain: helloca
 
 GitHub is the canonical source for code, docs and decisions. Historical Lovable instructions are archived and non-authoritative. Original logo: [assets/HelloCampus.svg](assets/HelloCampus.svg).
 
-Frontend first, dashboards before public websites. No real data or live service integration before owner approval. Development commands will be documented by the scaffold task; none are claimed working yet.
+Frontend first, dashboards before public websites. No real data or live service integration before owner approval.
+
+## Local development
+
+Use Node.js 24 and npm 11. The scaffold was verified with Node.js 24.19.0 and npm 11.17.0.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [the local development server](http://localhost:5173/). Use the language button to switch between English and Bangla.
+
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm audit
+npm run build
+npm run preview
+```
+
+The production preview defaults to [port 4173](http://localhost:4173/). The build writes to `dist/`.
+
+## Android demo
+
+```sh
+npm run android:sync
+```
+
+This builds the web app and syncs `dist/` into the checked-in Capacitor Android project. The temporary application ID is `bd.com.hellocampus.demo`. Native compilation requires Android Studio with a compatible JDK and Android SDK Platform 36. With those installed, open `android/` in Android Studio or run the Gradle wrapper with `:app:assembleDebug` from that directory. See [Capacitor Android environment setup](https://capacitorjs.com/docs/v8/getting-started/environment-setup).

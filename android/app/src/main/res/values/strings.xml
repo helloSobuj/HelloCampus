@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HelloCampus Demo</string>
+    <string name="title_activity_main">HelloCampus Demo</string>
+    <string name="package_name">bd.com.hellocampus.demo</string>
+    <string name="custom_url_scheme">bd.com.hellocampus.demo</string>
+</resources>

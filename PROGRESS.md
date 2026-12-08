@@ -7,3 +7,12 @@
 - Documentation baseline prepared. Commit and verification evidence reported by lead separately; no application code or local build exists yet.
 - Next: HC-P0-002 local scaffold in VS Code Codex, then lead review.
 - Open: exact visual design tokens and responsive behavior need screenshots/source and owner approval; no live backend/schema verification performed.
+
+### HC-P0-002 — Frontend initialization
+
+- Branch `feat/p0-frontend-scaffold` from documentation baseline `dc4ca4b`. The placeholder loads the official SVG and a synthetic school context. English and Bangla copy are typed, and the Tiro Bangla font is bundled locally.
+- Verified on Windows with Node.js 24.19.0, npm 11.17.0, Git 2.49.0.windows.1 and JDK 21.0.1. React and React DOM 19.3.1 are paired with React Router 8.5.3 and TanStack Query 5.108.7. Vite 8.4.2 pairs with its React plugin 6.3.1 and Tailwind CSS and the Vite plugin 4.3.5. TypeScript 6.0.3 fits typescript-eslint 8.75.0 and ESLint 10.16.0. Node's test runner executes the TypeScript smoke tests without a separate test framework.
+- Passed `npm ci`, `npm run typecheck`, `npm run lint`, `npm test` (2 tests), `npm run build` and `npm audit --audit-level=high` (0 findings). Exact dependency and type package versions are in `package.json` and `package-lock.json`.
+- `npm run dev -- --host localhost --port 5173 --strictPort` and `npm run preview -- --host localhost --port 4173 --strictPort` both returned HTTP 200. Playwright verified the production preview in Chrome at 1440×900 and 390×844. The logo loaded, the language switch worked by keyboard in both directions, the focus indicator was visible, Tiro Bangla loaded, the mobile layout fit the viewport, and the browser reported zero errors or warnings. Local screenshots are `output/playwright/desktop-en.png` and `output/playwright/mobile-bn.png`.
+- Capacitor Core, CLI and Android 8.6.3 share the same release and use the documented API 36 Android toolchain. `cap add android` generated the project and `npm run android:sync` copied the production build to Android successfully. The web and Android copies of `index.html` had identical SHA-256 hashes. The temporary package is `bd.com.hellocampus.demo`, with minimum API 24. No configured Android SDK or `adb` was found in the checked locations, so the APK build, instrumentation test and device installation remain unverified.
+- Next is HC-P0-003 lead review of the initialization branch.
