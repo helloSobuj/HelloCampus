@@ -2,7 +2,7 @@
 
 Bangladesh-focused multi-tenant school management SaaS. Official domain: hellocampus.com.bd.
 
-**Status:** Phase 0 frontend and Android scaffold ready for lead review. The demo uses synthetic data.
+**Status:** Phase 0 scaffold passed lead source review. Android native build and device testing remain pending SDK setup. The demo uses synthetic data.
 
 ## Start here
 1. Read [AGENTS.md](AGENTS.md), [context](docs/context.md), [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md), [Design.md](docs/Design.md).
