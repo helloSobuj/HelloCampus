@@ -34,7 +34,7 @@ npm ci
 npm run dev
 ```
 
-Open [the local development server](http://localhost:5173/). Use the language button to switch between English and Bangla.
+Open the [School Admin demo](http://localhost:5173/demo/school-admin) or the [component showcase](http://localhost:5173/showcase). The language button switches between English and Bangla. Use the school selector to compare the two synthetic school themes.
 
 ```sh
 npm run typecheck
@@ -45,7 +45,7 @@ npm run build
 npm run preview
 ```
 
-The production preview defaults to [port 4173](http://localhost:4173/). The build writes to `dist/`.
+The production preview defaults to [port 4173](http://localhost:4173/demo/school-admin). The build writes to `dist/`.
 
 ## Android demo
 

@@ -5,8 +5,8 @@
 | HC-P0-001 | Reconcile docs and establish agent rules/roadmap | Complete at dc4ca4b | ChatGPT |
 | HC-P0-002 | Local frontend scaffold and tooling | Complete at d937622 | VS Code Codex |
 | HC-P0-003 | Review scaffold, build checks and structure | Lead source review passed | ChatGPT |
-| HC-P1-001 | Capture reference desktop/mobile screenshots and confirm tokens | Measurements and plan ready for lead review; token approval pending | Owner + lead |
-| HC-P1-002 | Implement reusable design tokens/components/app shell and School Admin reference | Pending P1-001 | VS Code Codex |
+| HC-P1-001 | Capture reference desktop/mobile screenshots and confirm tokens | Reviewed and approved at 693714b | Owner + lead |
+| HC-P1-002 | Implement reusable design tokens/components/app shell and School Admin reference | Implemented, pending visual approval | VS Code Codex |
 | HC-P2 | All role dashboards | Planned | Assigned later |
 | HC-P3 | Module/plugin-store UI | Planned | Assigned later |
 | HC-P4 | Public website UI | Planned | Assigned later |

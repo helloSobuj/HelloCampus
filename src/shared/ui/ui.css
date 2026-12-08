@@ -1,0 +1,40 @@
+@layer components {
+  .hc-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 40px; padding: 7px 12px; border: 1px solid transparent; border-radius: var(--radius-control); font-weight: 680; text-decoration: none; }
+  .hc-button svg, .hc-card-header svg { flex: none; }
+  .hc-button:disabled { cursor: not-allowed; opacity: .58; }
+  .hc-button-secondary { border-color: var(--control-border); background: var(--surface); color: var(--ink); }
+  .hc-button-primary { background: var(--accent); color: var(--on-accent); border-color: var(--control-border); }
+  .hc-button-quiet { color: var(--series); }
+  .hc-button:hover:enabled { box-shadow: inset 0 0 0 999px #192e290c; }
+  .hc-icon-button { width: 44px; min-height: 44px; padding: 0; flex: none; }
+  .hc-card { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); padding: 16px 17px 14px; }
+  .hc-card-header { display: flex; align-items: start; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+  .hc-card-header .hc-caption { margin-top: 3px; }
+  .hc-badge { border-radius: 6px; background: var(--canvas); padding: 3px 7px; font-size: .8125rem; font-weight: 690; }
+  .hc-badge-success { color: var(--success); background: var(--mint); }
+  .hc-badge-warning { color: var(--warning); background: var(--amber-tint); }
+  .hc-badge-error, .hc-error-text { color: var(--danger); }
+  .hc-field { display: grid; gap: 5px; }
+  .hc-field label { font-weight: 680; }
+  .hc-input, .hc-select select { min-height: 40px; max-width: 100%; border: 1px solid var(--control-border); border-radius: var(--radius-control); background: var(--surface); padding: 6px 10px; }
+  .hc-input[aria-invalid="true"] { border-color: var(--danger); }
+  .hc-select { position: relative; display: inline-flex; max-width: 100%; }
+  .hc-select select { appearance: none; padding-inline-end: 31px; }
+  .hc-select svg { pointer-events: none; position: absolute; inset-inline-end: 10px; top: calc(50% - 7px); }
+  .hc-feedback { display: grid; justify-items: start; gap: 10px; padding: 16px; color: var(--muted); background: var(--canvas); border-radius: var(--radius-control); }
+  .hc-feedback > div { display: flex; align-items: start; gap: 8px; }
+  .hc-feedback svg { flex: none; margin-top: 3px; }
+  .hc-feedback-error { color: var(--danger); }
+  .hc-feedback-success { color: var(--success); }
+  .hc-theme-actions { display: flex; flex-wrap: wrap; align-items: start; gap: 8px; margin-block: 14px; }
+  body:has(dialog[open]) { overflow: hidden; }
+  .hc-dialog { position: fixed; inset: 0; width: min(510px, calc(100% - 32px)); max-height: min(78dvh, 690px); max-width: none; margin: auto; border: 1px solid var(--line); border-radius: var(--radius-card); padding: 0; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-overlay); overflow: auto; overscroll-behavior: contain; }
+  .hc-dialog::backdrop { background: #102b24bd; }
+  .hc-dialog-panel > header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px 10px 20px; border-bottom: 1px solid var(--line); background: var(--surface); z-index: 1; }
+  .hc-dialog-body { padding: 16px 20px max(16px, env(safe-area-inset-bottom)); }
+  @media (max-width: 760px) {
+    .hc-button, .hc-input, .hc-select select { min-height: 44px; }
+    .hc-card { padding-inline: 13px; }
+    .hc-dialog-sheet { inset: auto 0 0; width: 100%; margin: 0; border-bottom: 0; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  }
+}

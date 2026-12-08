@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Noto Sans Display Variable";
+  src: url("@fontsource-variable/noto-sans-display/files/noto-sans-display-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --brand-ink: #0a0b28;
+  --brand-primary: #0448ef;
+  --ink: #192e29;
+  --muted: #536762;
+  --canvas: #f0f4f2;
+  --surface: #fff;
+  --line: #dce7e2;
+  --control-border: #81968d;
+  --nav: #112c28;
+  --hero: #143b31;
+  --on-dark: #fff;
+  --accent: #d7f678;
+  --on-accent: #192e29;
+  --hero-accent: var(--accent);
+  --series: #116953;
+  --series-soft: #e6f2eb;
+  --series-other: #eab969;
+  --focus: var(--brand-primary);
+  --success: #166340;
+  --danger: #a52d34;
+  --warning: #855516;
+  --info: #295e7f;
+  --mint: #deefe6;
+  --blue-tint: #e5eef6;
+  --amber-tint: #f9eed8;
+  --purple-tint: #efe8f7;
+  --purple-ink: #614780;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --radius-control: 9px;
+  --radius-tile: 13px;
+  --radius-card: 18px;
+  --shadow-overlay: 0 18px 55px #10292430;
+  --font-en: "Noto Sans Display Variable", "Tiro Bangla", system-ui, sans-serif;
+  --font-bn: "Tiro Bangla", "Noto Sans Display Variable", serif;
+  --font-body: var(--font-en);
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+:root:lang(bn) { --font-body: var(--font-bn); }
+:lang(bn) { font-family: var(--font-bn); }
+[lang="en"] { font-family: var(--font-en); }
+
+@theme inline {
+  --color-campus-canvas: var(--canvas);
+  --color-campus-surface: var(--surface);
+  --color-campus-ink: var(--ink);
+  --color-campus-accent: var(--accent);
+  --font-sans: var(--font-body);
+}
+
+@layer base {
+body { margin: 0; font-family: var(--font-body); }
+button, input, select { font: inherit; }
+button:enabled, select:enabled { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:where(.hc-rail, .attendance-hero) :focus-visible { outline-color: var(--on-dark); }
+:where(h1, h2, h3, p, li, dt, dd, label) { overflow-wrap: anywhere; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(29.6px, 2.6vw, 37.44px); font-weight: 760; line-height: 1.12; letter-spacing: -.045em; }
+h2 { font-size: 18.4px; font-weight: 780; line-height: 1.2; letter-spacing: -.016em; }
+:lang(bn) :where(h1, h2, h3) { line-height: 1.36; letter-spacing: normal; }
+@media (max-width: 760px) { h1 { font-size: 25px; } }
+}
+.hc-muted { color: var(--muted); }
+.hc-caption { font-size: .875rem; color: var(--muted); }
+.hc-number { font-variant-numeric: tabular-nums; }
+.hc-visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.hc-missing { display: grid; justify-items: start; gap: 12px; padding: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

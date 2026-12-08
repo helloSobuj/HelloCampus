@@ -2,7 +2,7 @@
 
 **Sequencing update (owner-approved, 9 December 2026):** Phase 0 initialization; Phase 1 shared design system; Phase 2 all role dashboards; Phase 3 module and plugin-store UI; Phase 4 public websites; Phase 5 complete interactive frontend review and partner presentation. Only after explicit frontend approval: Phase 6 managed Supabase foundation; Phase 7 authentication, RBAC/RLS and functional integrations; Phase 8 production readiness. During phases 0–5 use synthetic fixtures and typed mock adapters only; model tenant/role/plugin context for UX, not authorization. No live backend reads/writes, credentials, migrations, push delivery or payments. Architectural security and integration requirements below remain binding for backend and production stages.
 
-**Version 0.2 · 9 December 2026.** Reference measured. Implementation plan awaits lead review and the visual baseline awaits owner approval.
+**Version 0.3 · 9 December 2026.** The lead approved the reference preparation at `693714b`. The School Admin baseline and component showcase are implemented and await visual approval.
 
 ## 1. Authority and reference
 
@@ -40,7 +40,7 @@ The earlier draft estimated a 248/72 px rail, a 64 px bar and a 768 px mobile tr
 
 ## 3. Proposed foundation tokens (pending visual validation)
 
-**Design decision for review.** Keep the official HelloCampus logo and provider palette. Use the measured forest/lime palette as the proposed sample school theme for the first dashboard. The table below describes provider defaults and system proposals. The measured table above is the source for school-specific styling. Use the measured school card radii, grid gaps and heading hierarchy for the baseline. Use locally bundled Tiro Bangla for Bengali. Evaluate Noto Sans Display for English against the captured heading and metric widths before adopting a font asset.
+**Approved for implementation.** Keep the official HelloCampus logo and provider palette. Use the measured forest/lime palette for the first sample school, with the measured card radii, grid gaps and heading hierarchy as the baseline. The table below records the original provider defaults and system proposals. The implemented school tokens and comparison notes are in section 10.
 
 | Token | Proposed value / behavior |
 |---|---|
@@ -55,7 +55,7 @@ The earlier draft estimated a 248/72 px rail, a 64 px bar and a 768 px mobile tr
 | `spacing` | 4, 8, 12, 16, 20, 24, 32, 40, 48 px |
 | `radius` | 8 px controls, 12 px cards, 16 px sheets; pill only where meaningful |
 | `shadow` | Restrained soft elevation for floating menus/dialogs; border-first cards |
-| `font-en` | Evaluate Noto Sans Display for the school baseline, with system sans-serif fallback |
+| `font-en` | Noto Sans Display for the school baseline, with system sans-serif fallback |
 | `font-bn` | Tiro Bangla from Google Fonts (required) |
 | `type` | 12–14 px metadata, 14–16 px body, 18–20 px section title, 24–32 px page title/KPI; adapt Bangla line-height |
 | `motion` | 120–200 ms for UI transitions; respect prefers-reduced-motion |
@@ -122,3 +122,18 @@ English and Bangla translations use resource keys, no hardcoded visible product 
 - Compare against owner-provided screenshots/source at 360/390, 768, 1280 and 1440 px; check navigation collapse and mobile tabs, theme changes, Bangla/English, keyboard access, charts and realistic data.
 - Verify visual consistency across roles and modules, functional mock navigation and forms, build/type checks, no unintended horizontal overflow, no live backend access and no real personal data.
 - Record screenshot comparisons and exceptions; update tokens and component decisions in this file. Only mark v1.0 after owner approves the visual baseline. Public marketing and school website design use the same brand principles later, but their page-specific layouts remain to be designed.
+
+## 10. First implementation
+
+- `/demo/school-admin` composes the attendance hero, KPI grid, trend, fee ring, activity and events through the shared workspace shell. `/showcase` exercises typography, actions, form validation, overlays, feedback, charts and a filterable table.
+- `src/shared/theme` owns semantic values and tenant contrast validation. The default theme uses forest and lime. The alternate synthetic school uses indigo and lilac. The School Admin Settings screen and component showcase reuse the accent form. School changes are scoped to the current demo session. Noto Sans Display ships as a local Latin variable subset. Tiro Bangla supplies Bangla and the taka glyph. License notices ship in `public/licenses`.
+- The desktop shell follows the measured rail and header widths. The original provider logo sits on a white backing to keep its official colors legible. The attendance motif is newly drawn. At 768 px the rail and four KPI tiles are retained, with the analytics cards stacked. The mobile layout retains the measured bottom tabs, two KPI columns and stacked content. Playwright uses desktop Chrome viewports to compare these layouts.
+- Native selectors provide keyboard access to chart periods. A chart disclosure exposes every date and value in a labeled table. On mobile it also offers a date selector. Both schools use the same calculation rules for attendance and fees. The showcase can simulate loading, empty, error and successful reads.
+
+| Viewport | Reference | Implementation |
+|---|---|---|
+| Desktop · 1440 × 900 | [Capture](reference/phase-1/desktop.png) | [Overview](visual-review/phase-1/desktop.png) |
+| Tablet · 768 × 1024 | [Capture](reference/phase-1/tablet.png) | [Overview](visual-review/phase-1/tablet.png) |
+| Mobile · 390 × 844 | [Capture](reference/phase-1/mobile.png) | [Overview](visual-review/phase-1/mobile.png) · [Lower content](visual-review/phase-1/mobile-lower.png) · [More sheet](visual-review/phase-1/mobile-more.png) |
+| Small mobile · 360 × 800 | — | [English](visual-review/phase-1/mobile-360.png) · [Bangla](visual-review/phase-1/mobile-bangla.png) |
+| Showcase · 1440 × 900 | — | [Component examples](visual-review/phase-1/showcase.png) |

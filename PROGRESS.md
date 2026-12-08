@@ -24,3 +24,9 @@ The owner confirmed that the lead passed the source review for `d937622b5e95df3f
 ### HC-P1-001 — Reference inspection and plan
 
 Preparation branched from Phase 0 closeout `e69bf72a741e9f531074a34cd26baeecfe45a7f5` on main. Playwright inspected the published English overview in Chrome and captured desktop, tablet, mobile, lower mobile content and the More sheet. CSS measurements and font inspection supersede the earlier text-only estimates. The lead can review the [findings and screenshots](docs/Design.md#measured-reference) and [implementation plan](docs/Phase-1-plan.md). Theme, typography and tablet adaptations await review before implementation.
+
+### HC-P1-002 — Implemented, pending visual approval
+
+- The lead approved HC-P1-001 at `693714bb2dc684b007d80746ee1f239eb7cf7a8a`. The feature branch now includes the shared design system, School Admin overview and component showcase. School Settings validates an accent for each synthetic school in the current session. The showcase exercises the same form, localized controls, tables, charts and data states.
+- `npm run typecheck`, `npm run lint`, `npm test` (5 tests), and `npm run build` passed. `npm run android:sync` passed and the copied Android index matched the production index by SHA-256. The existing Android SDK limitation still applies to native build and device verification.
+- Playwright on the local production build passed at 1440 × 900, 768 × 1024, 390 × 844 and 360 × 800. It also checked responsive boundaries, 200% text at 360 px, keyboard focus and dialog dismissal, locale and theme switching, per-school accent isolation, module search and navigation, attendance periods and dates, and demo data recovery. The browser reported zero errors and made only local requests. [Visual review captures and comparison notes](docs/Design.md#10-first-implementation)
