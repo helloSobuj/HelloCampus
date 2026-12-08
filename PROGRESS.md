@@ -20,3 +20,7 @@
 ### Phase 0 closeout
 
 The owner confirmed that the lead passed the source review for `d937622b5e95df3fc210e88380ab58df9ed18dd0`. Local and remote scaffold heads matched. Main fast-forwarded from `dc4ca4bf8c093a26535858cba82b785521f7692f` to that exact commit with no conflicts. Typecheck, lint, both smoke tests and the production build passed again during closeout. Android asset sync passed during initialization. Native compilation, instrumentation and device installation still require verification with a configured Android SDK.
+
+### HC-P1-001 — Reference inspection and plan
+
+Preparation branched from Phase 0 closeout `e69bf72a741e9f531074a34cd26baeecfe45a7f5` on main. Playwright inspected the published English overview in Chrome and captured desktop, tablet, mobile, lower mobile content and the More sheet. CSS measurements and font inspection supersede the earlier text-only estimates. The lead can review the [findings and screenshots](docs/Design.md#measured-reference) and [implementation plan](docs/Phase-1-plan.md). Theme, typography and tablet adaptations await review before implementation.

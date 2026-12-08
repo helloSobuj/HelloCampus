@@ -2,14 +2,33 @@
 
 **Sequencing update (owner-approved, 9 December 2026):** Phase 0 initialization; Phase 1 shared design system; Phase 2 all role dashboards; Phase 3 module and plugin-store UI; Phase 4 public websites; Phase 5 complete interactive frontend review and partner presentation. Only after explicit frontend approval: Phase 6 managed Supabase foundation; Phase 7 authentication, RBAC/RLS and functional integrations; Phase 8 production readiness. During phases 0–5 use synthetic fixtures and typed mock adapters only; model tenant/role/plugin context for UX, not authorization. No live backend reads/writes, credentials, migrations, push delivery or payments. Architectural security and integration requirements below remain binding for backend and production stages.
 
-**Version:** 0.1 · 8 December 2026 · Draft for owner visual approval (retained; exact reference styling not verified)
+**Version 0.2 · 9 December 2026.** Reference measured. Implementation plan awaits lead review and the visual baseline awaits owner approval.
 
 ## 1. Authority and reference
 
 - Owner-approved inspiration: https://hellocampus-admin-studio.sobujhossen.chatgpt.site/
-- Source inspection on 8 December 2026 confirmed the rendered page's textual structure, navigation, dashboard sections and demo data. Exact CSS, screenshots, interaction states, colors, typography, dimensions and responsive behavior were not available through that inspection. The numerical tokens below are proposed implementation defaults, not extracted source values. Validate them against desktop/mobile screenshots or original source before visual sign-off.
+- On 9 December 2026 Playwright loaded the published School Admin overview (HTTP 200) in desktop Chrome on Windows. Measurements below use the English demo, default theme, CSS pixels, DPR 1 and loaded fonts. The mobile and tablet evidence uses resized browser viewports. The screenshots contain the reference site's demo content.
 - This document supersedes the earlier instructions delegating design to Lovable. `context.md`, `PRD.md`, `MODULES.md` and `ARCHITECTURE.md` govern product scope and technical constraints. Latest owner decisions take precedence.
 - Development sequence: initialization → shared design system → all role dashboards → module/plugin interfaces → public websites → frontend approval → real backend and security integration. No live backend calls, credentials or real school records in the frontend demo.
+
+### Measured reference
+
+| Feature | Desktop, 1440 × 900 | Tablet, 768 × 1024 | Mobile, 390 × 844 |
+|---|---|---|---|
+| Shell | Fixed 236 px rail, collapses to 70 px. Sticky 65 px top bar with workspace name, search, language, notifications and profile. | 192 px rail, 65 px header. School name truncates and the profile uses initials. | Sticky 62 px school header and fixed 60 px bottom tabs. Search is available in More. |
+| Main content | Top/side padding 25/29 px. Attendance hero is 1146 × 184 px with a separate count panel at the right. | Top/side padding 25/19 px. Hero is 538 × 184 px. | Top/side padding 17/14 px and 92 px bottom space. Counts form a row below the percentage in a 362 × 203 px hero. |
+| Metrics | Four equal columns, 12 px gaps, 119 px tall | Four columns, 12 px gaps, 131 px tall as labels wrap | Two columns, 8 px gaps, 95 px tall per tile |
+| Analytics and feeds | 720/412 px cards, 14 px gap. Recent activity and upcoming events repeat the split below. | 307/217 px analytics cards. Attendance heading wraps, period selector truncates and date labels crowd together. | Single 362 px column in reading order. Activities and events follow the charts. |
+
+The earlier draft estimated a 248/72 px rail, a 64 px bar and a 768 px mobile transition. Use the measurements above for shell comparisons. In particular, switching to bottom tabs at 768 px would remove the sidebar shown in the tablet capture. [Desktop](reference/phase-1/desktop.png) · [Tablet](reference/phase-1/tablet.png) · [Mobile overview](reference/phase-1/mobile.png) · [Lower mobile content](reference/phase-1/mobile-lower.png) · [Mobile More sheet](reference/phase-1/mobile-more.png)
+
+| Extracted detail | Browser evidence |
+|---|---|
+| Reference palette | Root CSS declares canvas `#F0F4F2`, surface `#FFFFFF`, ink `#192E29`, muted `#536762`, subtle `#647972`, line `#DCE7E2`, forest `#112C28`, green `#116953`, lime `#D7F678`, mint `#DEEFE6` and amber `#EAB969`. The attendance hero computes to `#143B31`. Lime marks the active navigation item and the attendance figure. |
+| Typography | CSS starts with Campus and CampusBangla. Chrome identified Noto Sans Display Bold on the English page title and Noto Serif Bengali Regular on the বাংলা control. Desktop title 37.44/40.44 px at CSS weight 780, tablet 29.6/31.97, mobile 25.12/27.13. Desktop hero figure 70.4 px, KPI figure 29.12 px, card title 18.4/22.08 px. Computed weights describe CSS requests. |
+| Cards and controls | White KPI cards have a 1 px line, 13 px desktop radius (12 px mobile), tinted icon chip and contextual caption. Analytics cards use 18 px corners, a 1 px line and no box shadow. Desktop search is 158 × 40 px with 9 px corners. Mobile tabs carry a subtle upward shadow and translucent surface. |
+| Chart and hero treatment | A single campus line illustration sits behind the attendance numbers. The seven-day trend uses a smoothed green line, pale area fill, horizontal grid, dashed period average and selected value marker. A native period selector switched to the previous seven school days. The desktop 142 px fee ring uses a conic gradient with green and amber segments, a centered percentage, adjacent amounts and a separate total-billed row. |
+| Navigation and responsiveness | CSS has intermediate rules at 1090 and 950 px, a mobile rule at 760 px and narrow-screen adjustments at 365 px. Browser checks at 761 and 760 px confirmed the rail-to-tabs switch. Ctrl+K opened module search. More opened a dimmed bottom sheet with a close button, search and module links. |
 
 ## 2. Design principles
 
@@ -20,6 +39,8 @@
 - Distinguish provider branding from school branding; tenant color and logo are configurable without changing core layouts or semantics.
 
 ## 3. Proposed foundation tokens (pending visual validation)
+
+**Design decision for review.** Keep the official HelloCampus logo and provider palette. Use the measured forest/lime palette as the proposed sample school theme for the first dashboard. The table below describes provider defaults and system proposals. The measured table above is the source for school-specific styling. Use the measured school card radii, grid gaps and heading hierarchy for the baseline. Use locally bundled Tiro Bangla for Bengali. Evaluate Noto Sans Display for English against the captured heading and metric widths before adopting a font asset.
 
 | Token | Proposed value / behavior |
 |---|---|
@@ -34,7 +55,7 @@
 | `spacing` | 4, 8, 12, 16, 20, 24, 32, 40, 48 px |
 | `radius` | 8 px controls, 12 px cards, 16 px sheets; pill only where meaningful |
 | `shadow` | Restrained soft elevation for floating menus/dialogs; border-first cards |
-| `font-en` | Inter or system sans-serif (proposal) |
+| `font-en` | Evaluate Noto Sans Display for the school baseline, with system sans-serif fallback |
 | `font-bn` | Tiro Bangla from Google Fonts (required) |
 | `type` | 12–14 px metadata, 14–16 px body, 18–20 px section title, 24–32 px page title/KPI; adapt Bangla line-height |
 | `motion` | 120–200 ms for UI transitions; respect prefers-reduced-motion |
@@ -45,11 +66,11 @@ Implement semantic CSS custom properties with Tailwind mapping if used. Preserve
 
 ### Desktop
 
-The reference confirms a grouped school workspace navigation, top search with Ctrl+K hint, language toggle, account identity and dashboard overview. Build a collapsible left sidebar with school identity and workspace/operations groups; active state, icon + text labels, tooltips in collapsed mode. Top bar holds context, search, language and account controls; main content contains title, filters and modular cards. Proposed expanded/collapsed widths: 248/72 px; top bar 64 px. Responsive grid with flexible main content; no fixed card height that clips translated content.
+Build a collapsible left sidebar with school identity, Workspace and School operations groups, a persistent active state and accessible names in compact mode. Use the measured 236/70 px rail and 65 px header as desktop targets. Keep search, language, notifications and profile controls stable as the rail changes. Allow content height to grow with translations.
 
 ### Mobile
 
-The reference includes Home, Students, Attendance, Fees, More navigation labels. For School Admin, use these as the initial bottom tabs; other roles choose their most-used destinations from a typed route registry. Use top app bar, bottom navigation, safe-area insets, full-width content, single-column cards and a More sheet/page for secondary navigation. Use touch targets of at least 44×44 CSS px, and test Android back, keyboard, scrolling and safe areas. Keep primary actions reachable without obscuring content. Proposed layout transition at 768 px, with intermediate tablet behavior validated separately.
+Use Home, Students, Attendance, Fees and More as the initial School Admin tabs. Future roles select destinations from a typed route registry. Start with the measured 760 px mobile transition, two-column KPI grid and stacked analytics. Allow for safe-area insets and at least 44×44 CSS px interactive targets. The measured mobile language button is 40×42 px, so allow a larger hit area. Verify keyboard, scrolling and Android back handling when a device is available.
 
 ## 5. School Admin reference dashboard
 
@@ -61,7 +82,7 @@ Preserve the observed information hierarchy:
 4. Attendance trend (daily series and period selection) and fee collection (collected/outstanding/total).
 5. Recent activity and upcoming events with links to deeper views.
 
-Sidebar reference groups: Overview, Students, Teachers, Admissions; Attendance, Fees & accounts, Academics, Notices; All modules, Settings. Treat the published reference as design inspiration, not the final feature scope. All required modules remain in `MODULES.md`. Chart types, colors and card grid proportions must be visually validated against the approved reference; line and donut charts are proposed defaults. Use coherent synthetic metrics and clear period/denominator labels. Links and filters should operate in demo mode.
+Workspace contains Overview, Students, Teachers and Admissions. School operations contains Attendance, Fees & accounts, Academics and Notices. All modules and Settings sit at the foot of the rail. Use the observed trend and fee ring for the first dashboard with synthetic figures, explicit periods and reconciled totals. See `MODULES.md` for the full catalogue.
 
 ## 6. Role-specific dashboards
 
@@ -93,6 +114,8 @@ Use role-scoped navigation configurations, not duplicated dashboard apps. Provid
 English and Bangla translations use resource keys, no hardcoded visible product copy. Render Bangla in Tiro Bangla; test long translated labels and mixed-script data. Use locale-aware BDT currency, dates and Asia/Dhaka business context. Support print-friendly layouts as required by the PRD. Establish stable TypeScript interfaces and mock service adapters; keep UI independent of eventual Supabase query implementation. No real children/guardian records, payment actions, push delivery or AI calls in the demo. Show explicit demo mode and simulate success/failure/empty/loading flows.
 
 ## 9. Design-system implementation gate
+
+[Phase 1 implementation plan and proposed folder architecture](Phase-1-plan.md). Begin HC-P1-002 after lead review. Compare the first implementation to the captured viewports and submit any intentional differences for owner visual review.
 
 - Create one shared token/theme layer and component catalogue under the agreed `src/shared/` structure; use a component showcase route for review.
 - Rebuild the School Admin reference as the first visual baseline before extending all role dashboards.
