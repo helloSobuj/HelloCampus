@@ -7,7 +7,7 @@ import { useCopy } from '../../shared/i18n/i18n'
 import { Card, CardHeader, Select } from '../../shared/ui/Primitives'
 import { useSchoolAdminHref } from './navigation'
 
-export function AttendanceAnalytics({ data }: { data: SchoolDashboard }) {
+export function AttendanceAnalytics({ data, inspectPlot = false }: { data: SchoolDashboard; inspectPlot?: boolean }) {
   const [period, setPeriod] = useState<AttendancePeriod>('current')
   const { t, date } = useCopy()
   const points = data.history[period].flatMap((day) => {
@@ -20,7 +20,7 @@ export function AttendanceAnalytics({ data }: { data: SchoolDashboard }) {
         <option value="current">{t('last7SchoolDays')}</option>
         <option value="previous">{t('previous7SchoolDays')}</option>
       </Select>} />
-    <TrendChart key={period} points={points} series={t('attendance')} averageLabel={t('periodAverage')} />
+    <TrendChart key={period} points={points} inspectPlot={inspectPlot} series={t('attendance')} averageLabel={t('periodAverage')} />
   </Card>
 }
 

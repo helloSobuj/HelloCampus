@@ -66,3 +66,7 @@ Implemented the school-branded rail, session dialog, overview layout changes, Ma
 ### School Admin analytics reference follow-up
 
 Added the three analytics rows, six-month fee history, invoice status, average score by class and grade distribution. Verified both schools and captured desktop English and mobile Bangla previews. See the session log for evidence.
+
+### School Admin chart interaction follow-up
+
+Enabled direct plot inspection and selection on the overview analytics. Increased card gutters and moved teacher attendance to the activity and events row. Verified desktop pointer and keyboard interactions and the mobile Bangla touch layout.

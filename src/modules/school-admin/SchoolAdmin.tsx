@@ -24,12 +24,15 @@ import './dashboard.css'
 
 function DashboardContent({ data, tenantId }: { data: SchoolDashboard; tenantId: string }) {
   const school = demoSchoolData(tenantId)
-  return <div className="dashboard">
+  return <div className="dashboard dashboard-overview">
     <AttendanceHero data={data} />
     <SchoolMetrics data={data} staff={school.staff.length} />
     <OverviewAnalytics data={data} school={school} />
-    <TeacherRollCall school={school} date={data.today.date} />
-    <div className="dashboard-pair dashboard-feeds"><ActivityFeed activities={data.activities} /><EventsFeed events={data.events} /></div>
+    <div className="dashboard-final-row">
+      <TeacherRollCall school={school} date={data.today.date} />
+      <ActivityFeed activities={data.activities} />
+      <EventsFeed events={data.events} />
+    </div>
   </div>
 }
 

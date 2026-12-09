@@ -43,3 +43,6 @@ The School Admin design follow-up is ready for owner review. The local preview i
 School Admin analytics reference follow-up started at fec1bea. Scope is the overview chart composition and presentation.
 
 The School Admin overview now groups seven analytics cards in the order of the owner reference. Monthly fee history is illustrative and December reconciles with the school ledger. Invoice status uses the full school fixture. The local preview remains http://127.0.0.1:4173/demo/school-admin. Lint, 12 tests, typecheck, build, Android sync and Chrome checks passed. [Analytics session log](logs/2026-12-09-school-admin-analytics-codex.md)
+School Admin chart interaction and spacing follow-up started from b216bc2. Existing untracked assets preserved.
+
+The chart-interaction follow-up is ready for review at http://127.0.0.1:4173/demo/school-admin. Overview cards have wider gutters, and Teacher Attendance, Recent Activity and Coming Up share the final desktop row. Chrome checked all seven charts, pointer and keyboard selection, Bangla touch and mobile stacking. Lint, 12 tests, typecheck, build and Android sync passed. [Interaction session log](logs/2026-12-09-school-admin-chart-interactions-codex.md)

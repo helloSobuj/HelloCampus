@@ -35,17 +35,18 @@ export function DataTable({ caption, columns, rows }: { caption: string; columns
 
 type Point = { id: string; label: string; value: number }
 
-export function TrendChart({ points, series, averageLabel, scale }: {
-  points: Point[]; series: string; averageLabel: string
+export function TrendChart({ points, series, averageLabel, scale, inspectPlot = false }: {
+  points: Point[]; series: string; averageLabel: string; inspectPlot?: boolean
   scale?: { min: number; max: number; format: (value: number) => string }
 }) {
   const gradient = useId()
   const [selection, setSelection] = useState<string>()
+  const [preview, setPreview] = useState<string>()
   const { t, number, decimal } = useCopy()
   const format = scale?.format ?? ((value: number) => decimal(value) + '%')
   if (!points.length) return <p className="hc-caption">{t(scale ? 'noMatchingRows' : 'noAttendanceRecordsForThisPeriod')}</p>
 
-  const active = points.find((point) => point.id === selection) ?? points[points.length - 1]!
+  const active = points.find((point) => point.id === (preview ?? selection)) ?? points[points.length - 1]!
   const lowest = Math.min(...points.map((point) => point.value))
   const min = scale?.min ?? Math.min(85, Math.floor(lowest / 5) * 5)
   const max = scale?.max ?? 100
@@ -74,6 +75,9 @@ export function TrendChart({ points, series, averageLabel, scale }: {
           <path d={'M0 ' + y(average) + 'H700'} stroke="var(--muted)" strokeDasharray="5 5" vectorEffect="non-scaling-stroke" />
           <path d={path} stroke="var(--series)" strokeWidth="2.8" fill="none" vectorEffect="non-scaling-stroke" />
           <path d={'M' + marker.x + ' ' + marker.y + 'V126'} stroke="var(--series)" opacity=".5" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
+          {inspectPlot && points.map(({ id }, index) => <rect key={id} x={index * step} y="0" width={step} height="126"
+            className="hc-chart-inspector" fill="transparent" onPointerEnter={(event) => { if (event.pointerType !== 'touch') setPreview(id) }}
+            onPointerLeave={() => setPreview(undefined)} onClick={() => { setPreview(undefined); setSelection(id) }} />)}
         </svg>
         <span aria-hidden="true" className="hc-chart-marker" style={{ left: marker.x / 7 + '%', top: marker.y / 1.26 + '%' }}><b>{format(active.value)}</b></span>
       </div>

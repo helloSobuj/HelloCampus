@@ -17,6 +17,8 @@ export const resources = {
   homework: ["Homework","বাড়ির কাজ"],
   marks: ["Marks","নম্বর"],
   exams: ["Examinations","পরীক্ষা"],
+  selectChartValue: ["Select a chart value for details", "বিস্তারিত দেখতে চার্টের একটি মান নির্বাচন করুন"],
+  classScoreDetails: ["Class {grade} averaged {score} across {count} students", "{grade} শ্রেণিতে {count} জন শিক্ষার্থীর গড় {score}"],
   schoolAnalytics: ["School analytics", "বিদ্যালয়ের বিশ্লেষণ"],
   feeStatus: ["Fee status", "ফি পরিশোধের অবস্থা"],
   paid: ["Paid", "পরিশোধিত"],

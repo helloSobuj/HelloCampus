@@ -23,33 +23,43 @@ function Columns({ columns, title, format, axisFormat = format, max, stacked = f
   columns: Column[]; title: string; format: (value: number) => string; axisFormat?: (value: number) => string; max: number; stacked?: boolean
 }) {
   const { t } = useCopy()
+  const [selected, setSelected] = useState<string>()
+  const [preview, setPreview] = useState<string>()
+  const active = columns.find(({ label }) => label === (preview ?? selected))
+  const describe = ({ label, bars }: Column) => label + ' ? ' + bars.map((bar) => bar.label + ' ' + format(bar.value)).join(' ? ')
   const step = 350 / columns.length
   return <figure className="school-columns">
-    <svg viewBox="0 0 400 152" aria-hidden="true">
+    <svg viewBox="0 0 400 152" role="group" aria-label={title}>
       {[0, 1, 2, 3, 4].map((tick) => {
         const y = 11 + tick * 29
-        return <g key={tick}><text x="38" y={y + 3} textAnchor="end">{axisFormat(max * (4 - tick) / 4)}</text>
+        return <g key={tick} aria-hidden="true"><text x="38" y={y + 3} textAnchor="end">{axisFormat(max * (4 - tick) / 4)}</text>
           <line x1="46" x2="396" y1={y} y2={y} /></g>
       })}
       {columns.map(({ label, bars }, index) => {
         const x = 46 + step * (index + .5)
         const width = Math.min(21, step / (stacked ? 2 : bars.length + 1))
         let baseline = 127
-        return <g key={label}>
+        const toggle = () => setSelected((current) => current === label ? undefined : label)
+        return <g key={label} className="school-column-control" role="button" tabIndex={0} aria-pressed={selected === label}
+          aria-label={describe({ label, bars })} data-active={active?.label === label}
+          onPointerEnter={(event) => { if (event.pointerType !== 'touch') setPreview(label) }} onPointerLeave={() => setPreview(undefined)}
+          onFocus={() => setPreview(label)} onBlur={() => setPreview(undefined)} onClick={toggle}
+          onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle() } }}>
+          <rect className="school-column-hit" x={46 + index * step} y="10" width={step} height="141" rx="5" aria-hidden="true" />
           {bars.map((bar, series) => {
             const height = 116 * bar.value / max
             const left = stacked ? x - width / 2 : x + (series - bars.length / 2) * width
             const y = (stacked ? baseline : 127) - height
             if (stacked) baseline = y
-            return <rect key={bar.label} x={left} y={y} width={width - (stacked ? 0 : 3)} height={height} rx={stacked ? 0 : 4} fill={bar.color}>
+            return <rect key={bar.label} aria-hidden="true" x={left} y={y} width={width - (stacked ? 0 : 3)} height={height} rx={stacked ? 0 : 4} fill={bar.color}>
               <title>{label + ' · ' + bar.label + ' ' + format(bar.value)}</title>
             </rect>
           })}
-          <text x={x} y="143" textAnchor="middle">{label}</text>
+          <text aria-hidden="true" x={x} y="143" textAnchor="middle">{label}</text>
         </g>
       })}
     </svg>
-    <figcaption><details className="hc-chart-details"><summary>{t('chartData')}</summary>
+    <figcaption><p className="school-chart-readout" aria-live="polite">{active ? describe(active) : t('selectChartValue')}</p><details className="hc-chart-details"><summary>{t('chartData')}</summary>
       <ul aria-label={title}>{columns.map(({ label, bars }) =>
         <li key={label}>{label} · {bars.map((bar) => bar.label + ' ' + format(bar.value)).join(' · ')}</li>)}</ul>
     </details></figcaption>
@@ -70,12 +80,13 @@ function FeeStatus({ data, school }: { data: SchoolDashboard; school: ReturnType
   const href = useSchoolAdminHref()
   const fees = feeTotals(data.fees)
   const [selected, setSelected] = useState<'paid' | 'partial' | 'unpaid'>()
+  const [preview, setPreview] = useState<typeof selected>()
   const items = [
     { key: 'paid', color: blue, count: school.invoices.filter(({ balance }) => balance === 0).length },
     { key: 'partial', color: gold, count: school.invoices.filter(({ balance, paid }) => balance > 0 && paid > 0).length },
     { key: 'unpaid', color: red, count: school.invoices.filter(({ paid }) => paid === 0).length },
   ] as const
-  const active = items.find(({ key }) => key === selected)
+  const active = items.find(({ key }) => key === (preview ?? selected))
   let offset = 0
   return <Card className="school-fee-status">
     <div className="school-chart-heading"><ChartTitle title={t('feeStatus')} icon="clipboard" />
@@ -86,7 +97,8 @@ function FeeStatus({ data, school }: { data: SchoolDashboard; school: ReturnType
           const share = 100 * count / school.invoices.length
           const start = offset
           offset += share
-          return <circle key={key} cx="60" cy="60" r="48" pathLength="100" stroke={color}
+          return <circle key={key} cx="60" cy="60" r="48" pathLength="100" stroke={color} data-active={active?.key === key}
+            onPointerEnter={(event) => { if (event.pointerType !== 'touch') setPreview(key) }} onPointerLeave={() => setPreview(undefined)}
             strokeDasharray={Math.max(0, share - 1) + ' 100'} strokeDashoffset={-start}
             onClick={() => setSelected(selected === key ? undefined : key)} />
         })}
@@ -106,6 +118,8 @@ function FeeStatus({ data, school }: { data: SchoolDashboard; school: ReturnType
 
 export function OverviewAnalytics({ data, school }: { data: SchoolDashboard; school: ReturnType<typeof demoSchoolData> }) {
   const { t, number, date, decimal, money, locale } = useCopy()
+  const [scoreSelection, setScoreSelection] = useState<number>()
+  const [scorePreview, setScorePreview] = useState<number>()
   const grades = new Map(school.sections.map(({ id, grade }) => [id, grade]))
   const counts = new Map<number, { present: number; male: number; female: number; marks: number }>()
   const bands = [{ label: 'A+', min: 80 }, { label: 'A', min: 70 }, { label: 'A−', min: 60 },
@@ -122,6 +136,7 @@ export function OverviewAnalytics({ data, school }: { data: SchoolDashboard; sch
     distribution[bands.findIndex(({ min }) => score >= min)]!++
   }
   const groups = [...counts].sort(([a], [b]) => a - b)
+  const activeScore = groups.find(([grade]) => grade === (scorePreview ?? scoreSelection))
   const ceiling = (values: number[], increment: number) => Math.max(increment, Math.ceil(Math.max(...values) / increment) * increment)
   const gender = [{ label: t('boys'), color: blue }, { label: t('girls'), color: green }]
   const feeLegend = [{ label: t('collected'), color: blue }, { label: t('outstanding'), color: gold }]
@@ -129,7 +144,7 @@ export function OverviewAnalytics({ data, school }: { data: SchoolDashboard; sch
   const compact = new Intl.NumberFormat(locale === 'bn' ? 'bn-BD' : 'en-GB', { notation: 'compact' })
   return <section className="school-analytics" aria-label={t('schoolAnalytics')}>
     <div className="school-analytics-row school-analytics-attendance">
-      <AttendanceAnalytics data={data} />
+      <AttendanceAnalytics data={data} inspectPlot />
       <Card><ChartTitle title={t('attendanceByClass')} icon="school" />
         <Columns title={t('attendanceByClass')} max={100} format={(value) => number(Math.round(value)) + '%'}
           columns={groups.map(([grade, { present, male, female }]) => {
@@ -154,9 +169,17 @@ export function OverviewAnalytics({ data, school }: { data: SchoolDashboard; sch
       <Card><ChartTitle title={t('averageScoreByClass')} icon="trend" />
         <ul className="dashboard-bars school-score-bars">{groups.map(([grade, { male, female, marks }]) => {
           const average = marks / (male + female)
-          return <li key={grade}><span>{t('class')} {number(grade)}</span>
-            <span className="dashboard-bar-track" aria-hidden="true"><span style={{ width: average + '%' }} /></span><strong>{decimal(average)}%</strong></li>
-        })}</ul></Card>
+          return <li key={grade}><button type="button" aria-pressed={scoreSelection === grade} data-active={activeScore?.[0] === grade}
+            onPointerEnter={(event) => { if (event.pointerType !== 'touch') setScorePreview(grade) }} onPointerLeave={() => setScorePreview(undefined)}
+            onFocus={() => setScorePreview(grade)} onBlur={() => setScorePreview(undefined)}
+            onClick={() => setScoreSelection((current) => current === grade ? undefined : grade)}>
+            <span>{t('class')} {number(grade)}</span><span className="dashboard-bar-track" aria-hidden="true"><span style={{ width: average + '%' }} /></span>
+            <strong>{decimal(average)}%</strong></button></li>
+        })}</ul>
+        <p className="school-chart-readout" aria-live="polite">{activeScore ? t('classScoreDetails', {
+          grade: number(activeScore[0]), count: number(activeScore[1].male + activeScore[1].female),
+          score: decimal(activeScore[1].marks / (activeScore[1].male + activeScore[1].female)) + '%',
+        }) : t('selectChartValue')}</p></Card>
       <Card><ChartTitle title={t('gradeDistribution')} icon="clipboard" />
         <Columns title={t('gradeDistribution')} max={ceiling(distribution, 40)} format={number}
           columns={bands.map(({ label }, index) => ({ label, bars: [{ label: t('students'), value: distribution[index]!, color: sky }] }))} /></Card>
