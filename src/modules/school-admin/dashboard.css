@@ -98,3 +98,43 @@
   font-weight: 200 800;
   font-display: swap;
 }
+.school-analytics {
+  --analytics-blue: #3969a8;
+  --analytics-sky: #9fc4e4;
+  --analytics-gold: #e5b86c;
+  --analytics-red: #cc5553;
+  --analytics-green: #6eaf93;
+  --series: var(--analytics-blue);
+  display: grid;
+  gap: 14px;
+}
+.school-analytics-row { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.school-analytics-finance { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.school-analytics-academics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.school-analytics-row > * { min-width: 0; }
+.school-chart-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.school-chart-title { display: flex; align-items: center; gap: 8px; font-size: .98rem; }
+.school-chart-title > span { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; color: #315e91; background: #e8f2fa; flex: none; }
+.school-chart-legend, .school-chart-legend span { display: flex; align-items: center; gap: 5px; }
+.school-chart-legend { gap: 9px; font-size: .75rem; color: var(--muted); }
+.school-chart-legend i, .school-fee-options i { inline-size: 8px; block-size: 8px; border-radius: 50%; }
+.school-columns { margin: 12px 0 0; }
+.school-columns svg { width: 100%; height: auto; display: block; }
+.school-columns text { font-size: 10px; fill: var(--muted); }
+.school-columns line { stroke: var(--line); vector-effect: non-scaling-stroke; }
+.school-columns figcaption { margin-top: 3px; }
+.school-columns li { color: var(--muted); font-size: .85rem; }
+.school-fee-status .dashboard-fee-ring { margin-block: 12px; }
+.school-fee-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.school-fee-options button { display: grid; justify-items: center; gap: 3px; padding: 8px 4px; border-radius: 10px; background: var(--canvas); border: 1px solid var(--line); cursor: pointer; font-size: .8rem; }
+.school-fee-options button[aria-pressed=true] { border-color: var(--analytics-blue); }
+.school-fee-amount { margin-top: 10px; text-align: center; }
+.school-score-bars { margin-top: 16px; }
+.school-score-bars .dashboard-bar-track { height: 7px; }
+.school-score-bars .dashboard-bar-track span { background: #c98b43; }
+@media (max-width: 1000px) {
+  .school-analytics-academics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .school-analytics-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}

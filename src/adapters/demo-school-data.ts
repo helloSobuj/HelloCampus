@@ -103,13 +103,15 @@ function buildSchool(tenantId: string) {
   }))
   const invoices = students.map((student, index) => {
     const settled = index % 4 === 0
-    const paid = portion(dashboard.fees.collected, students.length, index)
+    const unpaid = index % 8 === 7
+    const paying = students.length - Math.floor(students.length / 8)
+    const paid = unpaid ? 0 : portion(dashboard.fees.collected, paying, index - Math.floor(index / 8))
     const dueIndex = index - Math.floor(index / 4) - 1
     const balance = settled ? 0 : portion(dashboard.fees.outstanding, students.length - Math.ceil(students.length / 4), dueIndex)
     const id = tenantId + ':invoice:' + (index + 1)
     return { id, studentId: student.id, dueOn: '2026-12-15', amount: paid + balance, paid, balance }
   })
-  const payments = invoices.map((invoice, index) => ({
+  const payments = invoices.filter(({ paid }) => paid > 0).map((invoice, index) => ({
     id: tenantId + ':receipt:' + (index + 1), invoiceId: invoice.id, studentId: invoice.studentId,
     amount: invoice.paid, date: '2026-12-06',
   }))

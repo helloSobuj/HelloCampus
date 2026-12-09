@@ -5,41 +5,6 @@ import { useCopy } from '../../shared/i18n/i18n'
 import { Button, Card, CardHeader, Select } from '../../shared/ui/Primitives'
 import { Dialog } from '../../shared/ui/Dialog'
 
-export function ClassAnalytics({ school }: { school: ReturnType<typeof demoSchoolData> }) {
-  const { t, number, decimal } = useCopy()
-  const grades = new Map(school.sections.map(({ id, grade }) => [id, grade]))
-  const counts = new Map<number, { present: number; male: number; female: number }>()
-  for (const student of school.students) {
-    const grade = grades.get(student.sectionId)!
-    const group = counts.get(grade) ?? { present: 0, male: 0, female: 0 }
-    group[student.gender]++
-    if (student.status !== 'absent') group.present++
-    counts.set(grade, group)
-  }
-  const groups = [...counts].sort(([a], [b]) => a - b)
-  const largest = Math.max(1, ...groups.map(([, { male, female }]) => male + female))
-  return <div className="dashboard-pair">
-    <Card><CardHeader title={t('attendanceByClass')} subtitle={t('presentIncludingLate')} />
-      <ul className="dashboard-bars">{groups.map(([grade, { present, male, female }]) => {
-        const rate = 100 * present / (male + female)
-        return <li key={grade}><span>{t('class')} {number(grade)}</span>
-          <span className="dashboard-bar-track" aria-hidden="true"><span style={{ width: rate + '%' }} /></span>
-          <strong>{decimal(rate)}%</strong></li>
-      })}</ul>
-    </Card>
-    <Card><CardHeader title={t('studentsByClass')} subtitle={t('enrollmentByGender')} />
-      <div className="dashboard-bar-legend"><span>{t('boys')}</span><span>{t('girls')}</span></div>
-      <ul className="dashboard-bars">{groups.map(([grade, { male, female }]) =>
-        <li key={grade}><span>{t('class')} {number(grade)}</span>
-          <span className="dashboard-bar-track" aria-hidden="true">
-            <span style={{ width: 100 * male / largest + '%' }} /><span style={{ width: 100 * female / largest + '%' }} />
-          </span>
-          <strong>{number(male + female)}<span className="hc-caption gender-count">{number(male)} / {number(female)}</span></strong>
-        </li>)}</ul>
-    </Card>
-  </div>
-}
-
 export function TeacherRollCall({ school, date }: { school: ReturnType<typeof demoSchoolData>; date: string }) {
   const { t, number, name } = useCopy()
   const key = 'hc-teacher-attendance:' + school.school.id + ':' + date

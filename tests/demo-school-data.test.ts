@@ -29,8 +29,13 @@ test('complete school fixtures reconcile enrollment, daily attendance, payments 
     }
     assert.equal(data.payments.reduce((sum, payment) => sum + payment.amount, 0), snapshot.fees.collected)
     assert.equal(data.invoices.reduce((sum, invoice) => sum + invoice.balance, 0), snapshot.fees.outstanding)
+    assert.ok(data.invoices.some(({ paid }) => paid === 0))
+    assert.ok(data.invoices.some(({ paid, balance }) => paid > 0 && balance > 0))
+    assert.ok(data.invoices.some(({ balance }) => balance === 0))
+    assert.equal(data.payments.length, data.invoices.filter(({ paid }) => paid > 0).length)
     const invoices = new Map(data.invoices.map((invoice) => [invoice.id, invoice]))
     for (const payment of data.payments) {
+      assert.ok(payment.amount > 0)
       const invoice = invoices.get(payment.invoiceId)!
       assert.equal(payment.studentId, invoice.studentId)
       assert.equal(payment.amount + invoice.balance, invoice.amount)

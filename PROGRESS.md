@@ -62,3 +62,7 @@ The Dhaka and Meghna rosters now contain 1,248 and 840 synthetic records respect
 ### HC-P2-003 School Admin design follow-up
 
 Implemented the school-branded rail, session dialog, overview layout changes, Manrope preview, class charts, fee selection and teacher roll call. Verified the production preview in desktop English and mobile Bangla. See the handoff and session log for evidence.
+
+### School Admin analytics reference follow-up
+
+Added the three analytics rows, six-month fee history, invoice status, average score by class and grade distribution. Verified both schools and captured desktop English and mobile Bangla previews. See the session log for evidence.

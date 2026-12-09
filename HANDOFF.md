@@ -40,3 +40,6 @@ Read AGENTS.md, verify the branch and working tree and open a new session log. S
 School Admin design follow-up started from 507a76d. Existing untracked design assets preserved.
 
 The School Admin design follow-up is ready for owner review. The local preview is http://127.0.0.1:4173/demo/school-admin. Choose English font in Settings to preview Manrope. The Dhaka tenant uses the supplied crest and Meghna uses a monogram. Teacher roll call is scoped to school and demo date in the browser session. Lint, typecheck, 12 tests, build, Android sync and desktop/mobile Chrome verification passed. [Design follow-up log](logs/2026-12-09-school-admin-design-codex.md)
+School Admin analytics reference follow-up started at fec1bea. Scope is the overview chart composition and presentation.
+
+The School Admin overview now groups seven analytics cards in the order of the owner reference. Monthly fee history is illustrative and December reconciles with the school ledger. Invoice status uses the full school fixture. The local preview remains http://127.0.0.1:4173/demo/school-admin. Lint, 12 tests, typecheck, build, Android sync and Chrome checks passed. [Analytics session log](logs/2026-12-09-school-admin-analytics-codex.md)

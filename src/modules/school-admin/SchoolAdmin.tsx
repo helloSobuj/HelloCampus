@@ -1,5 +1,6 @@
 import { demoSchoolData } from '../../adapters/demo-school-data'
-import { ClassAnalytics, TeacherRollCall } from './OverviewDetails'
+import { TeacherRollCall } from './OverviewDetails'
+import { OverviewAnalytics } from './OverviewAnalytics'
 import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
@@ -13,7 +14,7 @@ import { useCopy } from '../../shared/i18n/i18n'
 import { ThemeAccentForm } from '../../shared/theme/ThemeAccentForm'
 import { Icon } from '../../shared/ui/Icon'
 import { Badge, Button, Card, Feedback, Select } from '../../shared/ui/Primitives'
-import { AttendanceAnalytics, FeeAnalytics } from './Analytics'
+import { AttendanceAnalytics } from './Analytics'
 import { ActivityFeed, EventsFeed } from './Feeds'
 import { adminNavigation, useSchoolAdminHref } from './navigation'
 import { AttendanceHero, SchoolMetrics } from './Summaries'
@@ -26,8 +27,7 @@ function DashboardContent({ data, tenantId }: { data: SchoolDashboard; tenantId:
   return <div className="dashboard">
     <AttendanceHero data={data} />
     <SchoolMetrics data={data} staff={school.staff.length} />
-    <div className="dashboard-pair"><AttendanceAnalytics data={data} /><FeeAnalytics data={data} /></div>
-    <ClassAnalytics school={school} />
+    <OverviewAnalytics data={data} school={school} />
     <TeacherRollCall school={school} date={data.today.date} />
     <div className="dashboard-pair dashboard-feeds"><ActivityFeed activities={data.activities} /><EventsFeed events={data.events} /></div>
   </div>
