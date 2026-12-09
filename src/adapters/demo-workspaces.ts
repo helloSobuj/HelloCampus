@@ -1,10 +1,18 @@
 import { demoSchools } from './school-dashboard.ts'
-import { isSchoolAdmin, isSchoolRole, UnknownTenant } from '../core/workspace.ts'
+import { isSchoolAdmin, isSchoolRole, schoolActorId, UnknownTenant } from '../core/workspace.ts'
 import type { ProviderWorkspace, SchoolRole, SchoolWorkspace } from '../core/workspace.ts'
+import type { TranslationKey } from '../shared/i18n/resources.ts'
 
 export const providerWorkspace: ProviderWorkspace = {
   mode: 'demo', scope: 'provider', providerId: 'hellocampus',
   profile: { userId: 'sample-provider-operator', role: 'super-admin', name: 'providerOperatorName', initials: 'NC' },
+}
+
+const profileNames: Partial<Record<SchoolRole, { name: TranslationKey; initials: string }>> = {
+  'school-admin': { name: 'rAhmed', initials: 'RA' },
+  principal: { name: 'principalActor', initials: 'SK' },
+  teacher: { name: 'teacherActor', initials: 'MN' },
+  'class-teacher': { name: 'classTeacherActor', initials: 'TJ' },
 }
 
 type SchoolResolution =
@@ -19,9 +27,8 @@ export function resolveSchoolWorkspace(role: string, tenantId: string): SchoolRe
   return { status: 'ready', school, context: {
     mode: 'demo', scope: 'school', tenantId,
     profile: {
-      userId: 'sample:' + tenantId + ':' + role,
-      name: role === 'school-admin' ? 'rAhmed' : 'sampleSchoolUser',
-      initials: role === 'school-admin' ? 'RA' : 'DS',
+      userId: schoolActorId(tenantId, role),
+      ...(profileNames[role] ?? { name: 'sampleSchoolUser', initials: 'DS' }),
       role,
     },
   } }

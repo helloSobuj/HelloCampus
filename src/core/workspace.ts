@@ -55,6 +55,10 @@ export function isSchoolAdmin(context: SchoolWorkspace): context is SchoolWorksp
   return context.profile.role === 'school-admin'
 }
 
+export function schoolActorId(tenantId: string, role: SchoolRole) {
+  return 'sample:' + tenantId + ':' + role
+}
+
 export function dashboardKey(context: Workspace) {
   return [
     'demo-dashboard', context.scope,

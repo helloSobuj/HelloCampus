@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import { demoSchools } from '../adapters/school-dashboard'
 import { providerWorkspace, resolveSchoolWorkspace } from '../adapters/demo-workspaces'
 import { isSchoolAdmin } from '../core/workspace'
+import { isAcademicWorkspace } from '../core/academic-dashboard'
 import type { Role, SchoolRole } from '../core/workspace'
 import { adminPath } from '../modules/school-admin/navigation'
 import { platformBrand } from '../platform/brand'
@@ -16,6 +17,7 @@ import { roleOptions, roleRegistry } from './role-registry'
 
 const SchoolAdmin = lazy(() => import('../modules/school-admin/SchoolAdmin'))
 const ProviderDashboard = lazy(() => import('../platform/super-admin/ProviderDashboard'))
+const AcademicDashboard = lazy(() => import('../modules/academic/AcademicDashboard'))
 
 function roleLinks(current?: Role, tenant?: string) {
   return roleOptions.map((role) => ({
@@ -75,6 +77,7 @@ export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent 
   const accent = accents[context.tenantId] ?? ''
   const href = (id: string) => workspaceHref(definition.path, id, requestedTenant ?? undefined)
   const isAdmin = isSchoolAdmin(context)
+  const isAcademic = isAcademicWorkspace(context)
 
   return <WorkspaceShell key={schoolRole} href={href} brand={platformBrand} navigation={definition.navigation}
     roles={roleLinks(schoolRole, requestedTenant ?? (preferredTenant === demoSchools[0].id ? undefined : preferredTenant))}
@@ -91,9 +94,11 @@ export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent 
         description: isAdmin ? 'syntheticSchoolAdminAccount' : 'syntheticAccount',
       },
       notifications: isAdmin ? school.activities.filter((activity) => activity.module === 'notices')
-        .map((activity) => ({ id: activity.module, label: activity.title, icon: 'megaphone' })) : [],
+        .map((activity) => ({ id: activity.module, label: activity.title, icon: 'megaphone' }))
+        : isAcademic ? [{ id: 'notices', label: 'examRoutinePublished', icon: 'megaphone' }] : [],
     }}>
     {isAdmin ? <SchoolAdmin context={context} theme={module ? { accent, change: (value) => setAccent(context.tenantId, value) } : undefined} />
+      : isAcademic ? <AcademicDashboard key={context.tenantId + ':' + schoolRole} context={context} href={href} module={module} />
       : <PlannedSchool role={schoolRole} module={module} />}
   </WorkspaceShell>
 }

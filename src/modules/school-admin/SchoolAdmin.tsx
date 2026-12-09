@@ -15,6 +15,7 @@ import { AttendanceAnalytics, FeeAnalytics } from './Analytics'
 import { ActivityFeed, EventsFeed } from './Feeds'
 import { adminNavigation, useSchoolAdminHref } from './navigation'
 import { AttendanceHero, SchoolMetrics } from './Summaries'
+import { Students } from './Students'
 import './dashboard.css'
 
 function DashboardContent({ data }: { data: SchoolDashboard }) {
@@ -35,7 +36,7 @@ function DashboardContent({ data }: { data: SchoolDashboard }) {
 
 type ThemePreview = { accent: string; change: (color: string) => void }
 
-function ModulePreview({ data, theme }: { data: SchoolDashboard; theme: ThemePreview }) {
+function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme: ThemePreview; tenantId: string }) {
   const href = useSchoolAdminHref()
   const { module } = useParams()
   const { t, number, date, money } = useCopy()
@@ -44,6 +45,9 @@ function ModulePreview({ data, theme }: { data: SchoolDashboard; theme: ThemePre
   let content: ReactNode
 
   switch (module) {
+    case 'students':
+      content = <Students tenantId={tenantId} data={data} />
+      break
     case 'attendance':
       content = <><AttendanceAnalytics data={data} /><Card><DataTable caption={t('dailyRollCalls')}
         columns={[t('date'), t('present'), t('late'), t('absent')]}
@@ -100,5 +104,5 @@ export default function SchoolAdmin({ context, theme }: { context: SchoolWorkspa
   if (query.isError) return <Feedback status="error" title={t('schoolDataCouldNotLoad')}
     action={<Button onClick={() => void query.refetch()}>{t('tryAgain')}</Button>} />
   if (!query.data) return <Feedback status="empty" title={t('noSchoolData')} />
-  return theme ? <ModulePreview key={context.tenantId} data={query.data} theme={theme} /> : <DashboardContent data={query.data} />
+  return theme ? <ModulePreview key={context.tenantId} data={query.data} theme={theme} tenantId={context.tenantId} /> : <DashboardContent data={query.data} />
 }
