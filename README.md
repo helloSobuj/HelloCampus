@@ -5,9 +5,9 @@ Bangladesh-focused multi-tenant school management SaaS. Official domain: helloca
 **Status:** School Admin and Super Admin visual baselines are approved. The Principal, Teacher and Class Teacher dashboards are ready for Lead Engineer review on the academic feature branch. Android native build and device testing remain pending SDK setup.
 
 ## Start here
-1. Read [AGENTS.md](AGENTS.md), [context](docs/context.md), [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md), [Design.md](docs/Design.md).
+1. Read [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md), [context](docs/context.md), [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md), [Design.md](docs/Design.md).
 2. Review [DECISIONS.md](DECISIONS.md) and [PROGRESS.md](PROGRESS.md).
-3. Clone this private repository and use [INITIALIZATION_PROMPT.md](INITIALIZATION_PROMPT.md) in VS Code Codex.
+3. Clone the private repository and start a [development session log](logs/README.md) with your coding agent.
 4. Do only the assigned task; use a feature branch and report evidence for review.
 
 ## Engineering references

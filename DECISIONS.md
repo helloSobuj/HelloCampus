@@ -19,3 +19,4 @@
 | ADR-015 | Implemented for Lead Engineer review | Use one academic fixture per synthetic tenant and project separate views for Principal, Teacher and Class Teacher. Teacher projections follow lesson and subject assignments. Class Teacher projections follow the assigned section. Principal sees school totals and sample-section performance. Apply roll-call changes to the same fixture and refresh the affected academic queries for that tenant. Guardian messages are stored as demo drafts for the current browser session. |
 
 All material changes need explicit owner approval. No production deployment or database changes authorized by this record.
+| ADR-016 | Owner directed | AGENTS.md and HANDOFF.md are shared entry points for any coding agent. Maintain session logs and recoverable commits in the canonical GitHub repository. Use separate branches and worktrees for concurrent edits. |

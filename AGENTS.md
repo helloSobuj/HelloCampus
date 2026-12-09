@@ -1,19 +1,18 @@
-# HelloCampus — Agent instructions
+﻿# HelloCampus coding agent entry point
 
-## Authority
-Latest explicit owner decisions and DECISIONS.md supersede earlier conflicting prose. Read README.md, ROADMAP.md, TASKS.md, PROGRESS.md, docs/context.md, docs/Design.md, docs/PRD.md and docs/MODULES.md before edits. Read relevant engineering specs in docs/ for your task. docs/archive/ is historical only. Surface ambiguities and security risks; do not silently change approved architecture.
+Before editing, read this file and [HANDOFF.md](HANDOFF.md). Inspect the current branch, status and commit history. Read [README.md](README.md), [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md), [PROGRESS.md](PROGRESS.md), [DECISIONS.md](DECISIONS.md), [context](docs/context.md), [Design](docs/Design.md), [PRD](docs/PRD.md) and [MODULES](docs/MODULES.md). Read engineering references relevant to the task. The latest explicit owner decisions and DECISIONS.md supersede earlier conflicting prose. The archive is historical.
 
-## Team
-Sobuj is owner/coordinator and approves decisions. ChatGPT is lead engineer/PM, defines tasks and reviews. VS Code Codex is primary local implementer. Codex Cloud performs bounded independent work; ChatGPT Work supports research/audit/documentation. GitHub is canonical. Agents cannot assume access to each other's sessions.
+Sobuj owns the project and coordinates work. The Lead Engineer assigns scope and reviews implementation. OpenCode, Command Code, Claude Code, Codex and other coding agents use the same repository instructions. GitHub is canonical. Record project state in Git and the handoff so another agent can resume without access to chats, proprietary memory or editor state.
 
-## Current stage
-Frontend first: initialization, design system, all role dashboards, module/plugin UI, public sites, frontend QA/presentation. No Supabase access, SQL migrations, live Auth/RLS/RBAC, actual payment/SMS/push/AI or other provider calls before explicit approval. Mock role and tenant selection is demo-only. Use synthetic data, typed service interfaces and mock adapters. Keep security specs as future implementation constraints. Never expose secrets or real school records.
+## Working on a task
+
+- Use one agent per branch and working tree. For concurrent work use distinct branches and working trees with nonoverlapping responsibility. Preserve existing edits and commits. Start from the assigned base or reviewed main for independent tasks.
+- Update HANDOFF.md and the session log before edits, after each meaningful checkpoint and before stopping. Use the [session template](logs/SESSION_TEMPLATE.md). Make focused, recoverable commits and push only when authorized. Leave merges and deployment for approval.
+- Keep TASKS.md and PROGRESS.md current. Record material decisions in DECISIONS.md. Include commands and actual results, changed files and commit references, locally reproducible previews, screenshot evidence when applicable, limitations and precise next steps.
+- Keep secrets, credentials, real student information and confidential prompts out of logs and commits. Preserve the lockfile. Verify typecheck, lint, tests and build. For UI changes capture desktop and mobile evidence and check localization and accessibility. Run Android sync when applicable.
 
 ## Engineering
-React + TypeScript; proposed Vite, Tailwind and TanStack Query with Capacitor Android foundation. Verify compatibility and lock versions. Use existing architecture boundaries app/core/shared/platform/modules/adapters/integrations. Standard routing, typed data contracts, shared UI components, semantic CSS tokens, role-aware config, isolated mock state, lazy feature routes. Keep business logic separate from UI and provider SDKs. One shared codebase, one branded Android app per school, all roles. Tiro Bangla, English/Bangla localization, desktop collapsible sidebar and mobile top/bottom navigation. Use docs/Design.md; do not invent visual sign-off. Keep accessibility, loading/empty/error states and responsive layouts. Do not add vendor-specific Lovable dependencies. Backend target remains owner-managed Supabase/Postgres, Cloudflare/R2, OpenRouter server-side.
 
-## Git and quality
-Inspect status before edits. Create a task branch from current main; do not force push, overwrite unrelated work, merge or deploy without owner/lead approval. Make focused commits; never commit .env, secrets, build output or real personal data. Preserve lockfile. Run available typecheck, lint, tests and production build; report exact commands and outcomes, not invented success. For UI changes capture desktop/mobile screenshots and test localization/accessibility. Update TASKS.md and PROGRESS.md with evidence; log material decisions in DECISIONS.md for review. Stop at scope boundary.
+Frontend first. Use synthetic records, typed services and scoped mock adapters for role and tenant previews. Live authentication, Supabase, migrations, actual payment, SMS, push, AI and provider calls require their approved backend phase. Keep backend security requirements for those phases.
 
-## Handoff
-Return task ID, summary, changed paths, branch/commit SHA, commands/results, visual evidence where applicable, blockers/assumptions, next recommendation. No unapproved next-phase implementation.
+Use the existing React, TypeScript, Vite, Tailwind, TanStack Query and Capacitor boundaries across app, core, shared, platform, modules, adapters and integrations. Reuse approved tokens, UI and role configuration. Keep routes lazy, mock state scoped and business logic out of UI. Use one shared codebase with school-specific branding, English and Bangla with Tiro Bangla, desktop sidebar and native-style mobile navigation. Preserve approved dashboards and use docs/Design.md for review criteria. Backend targets remain owner-managed Supabase/Postgres, Cloudflare/R2 and server-side OpenRouter.
