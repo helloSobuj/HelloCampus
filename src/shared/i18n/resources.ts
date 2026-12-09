@@ -21,8 +21,13 @@ export const resources = {
   studentsSummary: ["Student summary","শিক্ষার্থী সারসংক্ষেপ"],
   presentToday: ["Present today","আজ উপস্থিত"],
   todayAttendanceBreakdown: ["{late} late · {absent} absent","{late} জন দেরি · {absent} জন অনুপস্থিত"],
-  sampleRosterCount: ["{count} sample students listed","নমুনা তালিকায় {count} জন শিক্ষার্থী"],
-  sampleStudentAverageScope: ["Across {count} sample students","নমুনার {count} জন শিক্ষার্থীর গড়"],
+  sectionC: ["C", "?"],
+  sectionD: ["D", "?"],
+  previousPage: ["Previous", "???? ??????"],
+  nextPage: ["Next", "???? ??????"],
+  pageOf: ["Page {page} of {total}", "{total} ??????? ????? {page}"],
+  sampleRosterCount: ["{count} students listed","নমুনা তালিকায় {count} জন শিক্ষার্থী"],
+  sampleStudentAverageScope: ["Across {count} students","নমুনার {count} জন শিক্ষার্থীর গড়"],
   class: ["Class","শ্রেণি"],
   room: ["Room","কক্ষ"],
   guardians: ["Guardian communication","অভিভাবকের সঙ্গে যোগাযোগ"],
@@ -442,3 +447,6 @@ export const resources = {
 
 export type TranslationKey = keyof typeof resources
 export type Locale = 'en' | 'bn'
+
+export type LocalizedName = readonly [en: string, bn: string]
+export const sectionLetterKeys = { a: 'sectionA', b: 'sectionB', c: 'sectionC', d: 'sectionD' } as const

@@ -47,7 +47,7 @@ function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme
 
   switch (module) {
     case 'students':
-      content = <Students tenantId={tenantId} data={data} />
+      content = <Students key={tenantId} tenantId={tenantId} data={data} />
       break
     case 'teachers':
       content = <Teachers tenantId={tenantId} data={data} />

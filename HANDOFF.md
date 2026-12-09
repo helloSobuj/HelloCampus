@@ -2,33 +2,38 @@
 
 - Phase 2, HC-P2-003, Family Dashboards and Demo Data Expansion
 - Branch **feat/p2-family-demo-expansion**
-- Starting verified commit **bdc56ef1dbfc0107aa5a5334527c674deb354e5c**, matching the local tracking ref for the academic branch
-- Last prior implementation checkpoint was the School Admin Teachers tab and responsive tables. HC-P2-002 remains pending Lead Engineer review.
-- Active session [development log](logs/2026-12-09-hc-p2-003-codex.md)
+- Base **bdc56ef1dbfc0107aa5a5334527c674deb354e5c**, the existing academic feature head
+- Last completed checkpoint **B**, deterministic school data foundation and live roster preview. Use git log -1 -- HANDOFF.md to resolve the checkpoint SHA.
+- Session [development log](logs/2026-12-09-hc-p2-003-codex.md)
 
-## Current checkpoint
+## Current state
 
-Checkpoint A establishes portable agent instructions and logs. Starting working tree was clean. Checkpoint A modifies AGENTS.md, README.md, TASKS.md, PROGRESS.md and DECISIONS.md and adds HANDOFF.md and logs/. The current checkpoint commit is identified by git log -1 -- HANDOFF.md. Verify current uncommitted files with git status --short.
+A committed the portable agent instructions, handoff and log workflow at d971519. B added tenant-scoped records for Dhaka and Meghna and switched Students to the full roster with localized search, section filtering and pagination. The planned family routes remain in the role registry. There is no uncommitted implementation intended at closeout. Run git status --short to identify later edits before starting.
 
-## Remaining work in order
+## Pending work in order
 
-1. B. Centralize deterministic tenant, school, academic, finance and provider records. Verify reconciliation and tenant/actor references.
-2. C. Build the Guardian dashboard and test child switching and family scope.
-3. D. Build the Student dashboard and test actor scope.
-4. E. Expand Super Admin previews and label provider summary schools.
-5. F. Populate School Admin navigation with interactive previews.
-6. G. Verify both languages, responsive layouts, mock interactions and existing dashboards. Record screenshots and check web build and Android sync.
+1. C. Implement the Guardian workspace at /demo/guardian. Build a typed mock projection using the tenant and actor from dashboardKey. Use the guardian links in src/adapters/demo-school-data.ts to project a combined family view and the selected child. Add leave and teacher message previews. Verify an unrelated or other-tenant child ID cannot participate.
+2. D. Implement the Student workspace at /demo/student. Use the dataset's studentActor and return only that student's records and school/section announcements.
+3. E. Expand the existing provider adapter and UI. Retain 24 or more schools and distinguish the two populated schools from provider-only summaries. Fill out subscription, transaction, support, plugin and user/usage detail records and previews. Label prices illustrative.
+4. F. Build School Admin previews by consuming the shared records. Move the Teachers UI to full staff records and give primary modules search, filters, details and simulated actions. Keep production module implementation in Phase 3.
+5. G. Verify both languages, mobile and desktop, teacher/guardian/student switch behavior and existing baselines. Capture screenshots and run web checks and Android asset sync.
 
-## Blockers and decisions
+## Known limitations and decisions
 
-HC-P2-002 is implemented and awaiting review. This feature branch builds on it without integrating it into main. Native Android compilation/device testing was previously pending a configured SDK.
+HC-P2-002 is implemented on the academic branch and still awaits Lead Engineer review. The family feature branch starts from that implementation for reuse. The academic walkthrough retains its three sample sections and eight sampled students per section so its existing actions and views remain familiar. The larger roster shares the sample IDs and baseline roll status. Phase 2 session mutations still live in the academic service, so later family and admin projections need a shared path for reading those changes. The provider and Teachers previews still use their existing view-specific records. Native Android compilation and installation remain pending SDK/device verification.
 
-## Commands and previews
+## Commands and actual results
 
-Run npm ci if dependencies are absent. Run npm run dev for http://localhost:5173 and npm run preview after a build for http://localhost:4173. Existing routes include /superadmin, /demo/school-admin, /demo/principal, /demo/teacher and /demo/class-teacher. Family routes already exist as planned views.
+- npm run typecheck, npm run lint, npm test (12 passed) and npm run build passed.
+- npm run android:sync passed. The synced Android and production web index files had the same SHA-256.
+- Chrome with Playwright checked the 1,248-student roster at 1440 × 900 and the 840-student roster at 390 × 844. Pagination, empty search results, a section filter, tenant URL selection and language switching worked. The Bangla mobile page fit the viewport and emitted no page errors.
+- Screenshots are local and ignored by Git at output/playwright/family-students-desktop-en.png and output/playwright/family-students-mobile-bn.png.
+- The private remote had no task branch when checked with credential access. Confirm the push result separately with git status --short --branch and git ls-remote --heads origin feat/p2-family-demo-expansion.
 
-Run npm run typecheck, npm run lint, npm test, npm run build and npm run android:sync. At task start git status --short --branch, git log and git rev-parse confirmed a clean academic starting tree and matching local tracking ref. Application checks are pending.
+## Local preview
 
-## For the next agent
+Run npm ci if dependencies are absent, then npm run dev. The default dev URL is http://localhost:5173. For the production build, run npm run build then npm run preview. The verified production route is http://127.0.0.1:4173/demo/school-admin/students, with ?tenant=meghna for the second school. Other routes include /superadmin, /demo/school-admin, /demo/principal, /demo/teacher and /demo/class-teacher.
 
-Read AGENTS.md, verify branch and status, then open the active session log. Start a new log if resuming in another session. Complete the first pending checkpoint, verify its behavior, update this file and commit it before starting the next one. Leave the branch for Lead Engineer review.
+## Next agent
+
+Read AGENTS.md, verify the branch and working tree and open a new session log. Start checkpoint C using the shared dataset and existing workspace shell. Keep family mock actions scoped to tenant and actor. Complete and log verification before committing and starting checkpoint D. Leave main for Lead Engineer review.

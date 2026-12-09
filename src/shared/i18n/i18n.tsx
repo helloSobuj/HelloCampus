@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { resources } from './resources'
-import type { Locale, TranslationKey } from './resources'
+import type { Locale, LocalizedName, TranslationKey } from './resources'
 
 export const LocaleContext = createContext<{ locale: Locale; toggle: () => void }>({ locale: 'en', toggle: () => undefined })
 
@@ -22,6 +22,7 @@ export function useCopy() {
   const t = (key: TranslationKey, values?: Record<string, string>) => translate(locale, key, values)
   return {
     locale, toggle, t,
+    name: (value: LocalizedName | TranslationKey) => typeof value === 'string' ? t(value) : value[locale === 'en' ? 0 : 1],
     number: (value: number) => numbers[locale].format(value),
     decimal: (value: number) => decimals[locale].format(value),
     money: (value: number) => '৳' + numbers[locale].format(value),

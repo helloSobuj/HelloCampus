@@ -54,3 +54,7 @@ The Lead Engineer approved commit `acb78918f30ccc3ffe158fdd2ad9580f28663f75` and
 ### HC-P2-003 checkpoint A
 
 Portable coding-agent onboarding and development logs are in place. The feature branch starts at bdc56ef, preserving the academic implementation pending review. [Current handoff](HANDOFF.md)
+
+### HC-P2-003 checkpoint B
+
+The Dhaka and Meghna rosters now contain 1,248 and 840 synthetic records respectively. Enrollment, attendance, fees and links reconcile in automated checks. The Students tab reads the full rosters with a bounded page size. Typecheck, lint, 12 tests, build and Android sync passed. [Handoff and preview evidence](HANDOFF.md)

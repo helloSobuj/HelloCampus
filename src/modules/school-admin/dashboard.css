@@ -35,6 +35,7 @@
   .event-date strong { font-size: 1rem; }
   .event-date small { font-size: .65rem; }
   .student-filters, .teacher-filters { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; align-items: end; margin-bottom: 12px; }
+  .student-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .student-filters .hc-select select, .teacher-filters .hc-select select { width: 100%; min-height: 40px; }
   @media (max-width: 1020px) {
     .dashboard > .dashboard-pair:not(.dashboard-feeds) { grid-template-columns: minmax(0, 1fr); }

@@ -20,3 +20,4 @@
 
 All material changes need explicit owner approval. No production deployment or database changes authorized by this record.
 | ADR-016 | Owner directed | AGENTS.md and HANDOFF.md are shared entry points for any coding agent. Maintain session logs and recoverable commits in the canonical GitHub repository. Use separate branches and worktrees for concurrent edits. |
+| ADR-017 | Implemented for Lead Engineer review | The two demo school fixtures expand the existing academic sample IDs and reconcile to the approved baseline totals. Preserve the academic walkthrough's sample projection while using the full dataset for new school and family views. |

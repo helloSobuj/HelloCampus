@@ -4,6 +4,8 @@ import type { SubjectId } from '../../core/academic-dashboard'
 import type { SchoolDashboard } from '../../core/school-dashboard'
 import { summarizeTeacherDirectory } from '../../core/teacher-directory'
 import { DataTable, MetricCard } from '../../shared/data-display/DataDisplay'
+import { sectionLetterKeys } from '../../shared/i18n/resources'
+import type { Section } from '../../core/academic-dashboard'
 import { useCopy } from '../../shared/i18n/i18n'
 import { Badge, Card, Feedback, Field, Select } from '../../shared/ui/Primitives'
 import { useSchoolAdminHref } from './navigation'
@@ -18,8 +20,8 @@ export function Teachers({ tenantId, data }: { tenantId: string; data: SchoolDas
   const entries = useMemo(() => teacherDirectory(tenantId), [tenantId])
   const summary = useMemo(() => summarizeTeacherDirectory(entries), [entries])
 
-  const sectionLabel = (grade: number, letter: 'a' | 'b') => t('classSection', {
-    grade: number(grade), section: t(letter === 'a' ? 'sectionA' : 'sectionB'),
+  const sectionLabel = (grade: number, letter: Section['letter']) => t('classSection', {
+    grade: number(grade), section: t(sectionLetterKeys[letter]),
   })
 
   const query = search.trim().toLocaleLowerCase()

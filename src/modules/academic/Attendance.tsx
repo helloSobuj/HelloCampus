@@ -19,8 +19,8 @@ export function RollCallDialog({ section, students, command, onClose }: {
     <div className="academic-dialog-content">
       <DataTable caption={copy.t('roster')} columns={[copy.t('rollNumber'), copy.t('studentName'), copy.t('attendance')]}
         rows={students.map((student, index) => ({ id: student.id, values: [
-          copy.number(student.roll), copy.t(student.name),
-          <Select label={copy.t('attendanceForStudent', { name: copy.t(student.name) })} value={entries[index]?.status}
+          copy.number(student.roll), copy.name(student.name),
+          <Select label={copy.t('attendanceForStudent', { name: copy.name(student.name) })} value={entries[index]?.status}
             onChange={(event) => {
               const status = rollStatuses.find((item) => item === event.target.value)
               if (status) setEntries((current) => current.map((row) => row.studentId === student.id ? { ...row, status } : row))
@@ -38,7 +38,7 @@ export function Roster({ students, section, action }: { students: RosterStudent[
   const [filter, setFilter] = useState<RollStatus | ''>('')
   const [search, setSearch] = useState('')
   const shown = students.filter((student) => (!filter || student.status === filter)
-    && (copy.t(student.name).toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())
+    && (copy.name(student.name).toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())
       || String(student.roll) === search.trim() || copy.number(student.roll) === search.trim()))
   return <Card>
     <CardHeader title={copy.t('roster')} subtitle={copy.section(section)} action={action} />
@@ -50,7 +50,7 @@ export function Roster({ students, section, action }: { students: RosterStudent[
       </Select>
     </div>
     {shown.length ? <DataTable caption={copy.t('roster')} columns={[copy.t('studentName'), copy.t('rollNumber'), copy.t('attendance')]}
-      rows={shown.map((student) => ({ id: student.id, values: [copy.t(student.name), copy.number(student.roll), <Badge tone={tones[student.status]}>{copy.t(student.status)}</Badge>] }))} />
+      rows={shown.map((student) => ({ id: student.id, values: [copy.name(student.name), copy.number(student.roll), <Badge tone={tones[student.status]}>{copy.t(student.status)}</Badge>] }))} />
       : <Feedback status="empty" title={copy.t('noMatchingRows')} />}
   </Card>
 }

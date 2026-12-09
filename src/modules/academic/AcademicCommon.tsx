@@ -1,3 +1,4 @@
+import { sectionLetterKeys } from '../../shared/i18n/resources'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
@@ -17,7 +18,7 @@ export function useAcademicCopy() {
   return {
     ...copy,
     section: (section: Section) => copy.t('classSection', {
-      grade: copy.number(section.grade), section: copy.t(section.letter === 'a' ? 'sectionA' : 'sectionB'),
+      grade: copy.number(section.grade), section: copy.t(sectionLetterKeys[section.letter]),
     }),
     shortDate: (value: string) => copy.date(value, { day: 'numeric', month: 'short' }),
     clock: (value: string) => copy.date(value, { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase(),

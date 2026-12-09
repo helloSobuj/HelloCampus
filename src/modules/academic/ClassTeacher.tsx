@@ -40,7 +40,7 @@ function RosterAlerts({ students }: Pick<ClassTeacherOverview, 'students'>) {
   return <Card>
     <CardHeader title={copy.t('attendanceAlerts')} />
     {alerts.length ? <ul className="academic-list academic-plain-list">{alerts.map((student) => <li key={student.id}>
-      <span className="academic-item-copy"><strong>{copy.t(student.name)}</strong><small>{copy.t('rollNumber')} {copy.number(student.roll)}</small></span>
+      <span className="academic-item-copy"><strong>{copy.name(student.name)}</strong><small>{copy.t('rollNumber')} {copy.number(student.roll)}</small></span>
       <Badge tone={student.status === 'late' ? 'warning' : 'error'}>{copy.t(student.status)}</Badge>
     </li>)}</ul> : <Feedback status="success" title={copy.t('noAttendanceAlerts')} />}
   </Card>
@@ -57,13 +57,13 @@ function Leaves({ data, command, href }: { data: ClassTeacherOverview; command: 
       const student = data.students.find(({ id }) => id === item.studentId)
       if (!student) return null
       return <li key={item.id}><Button variant="quiet" onClick={() => setSelected(item)}>
-        <span className="academic-item-copy"><strong>{copy.t(student.name)}</strong><small>{copy.shortDate(item.date)}</small></span>
+        <span className="academic-item-copy"><strong>{copy.name(student.name)}</strong><small>{copy.shortDate(item.date)}</small></span>
         <Badge tone={item.approved ? 'success' : 'warning'}>{copy.t(item.approved ? 'confirmed' : 'pending')}</Badge>
       </Button></li>
     })}</ul> : <Feedback status="empty" title={copy.t('noLeaveRequests')} />}
-    {selected && learner && <Dialog title={copy.t('leaveRequests') + ' · ' + copy.t(learner.name)} onClose={() => setSelected(undefined)}>
+    {selected && learner && <Dialog title={copy.t('leaveRequests') + ' · ' + copy.name(learner.name)} onClose={() => setSelected(undefined)}>
       <div className="academic-dialog-content">
-        <p>{copy.t('classLeavePreview', { name: copy.t(learner.name) })}</p>
+        <p>{copy.t('classLeavePreview', { name: copy.name(learner.name) })}</p>
         <p className="hc-caption">{copy.shortDate(selected.date)}</p>
         {selected.approved ? <Badge tone="success">{copy.t('confirmed')}</Badge> :
           <DemoCommandButton action={{ kind: 'leave', id: selected.id }} command={command} onSaved={() => setSelected(undefined)}>{copy.t('approveSample')}</DemoCommandButton>}
@@ -84,14 +84,14 @@ function GuardianPreview({ data, command }: { data: ClassTeacherOverview; comman
       {learner && <Button onClick={() => setOpen(true)}><Icon name="megaphone" />{copy.t('draftGuardianNote')}</Button>}
       {Object.keys(data.drafts).length > 0 && <Badge tone="success">{copy.t('draftOnFile')}</Badge>}
     </div>
-    {open && learner && <Dialog title={copy.t('guardianDraftFor', { name: copy.t(learner.name) })} onClose={() => setOpen(false)}>
+    {open && learner && <Dialog title={copy.t('guardianDraftFor', { name: copy.name(learner.name) })} onClose={() => setOpen(false)}>
       <div className="academic-dialog-content">
         <div className="academic-filters">
           <Select label={copy.t('chooseLearner')} value={studentId} onChange={(event) => {
             setStudentId(event.target.value)
             setTemplate(data.drafts[event.target.value] ?? 'attendanceDraft')
           }}>
-            {data.students.map((student) => <option key={student.id} value={student.id}>{copy.t(student.name)}</option>)}
+            {data.students.map((student) => <option key={student.id} value={student.id}>{copy.name(student.name)}</option>)}
           </Select>
           <Select label={copy.t('draftTemplate')} value={template}
             onChange={(event) => setTemplate(draftTemplates.find((item) => item === event.target.value) ?? 'attendanceDraft')}>

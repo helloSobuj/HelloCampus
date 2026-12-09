@@ -1,4 +1,4 @@
-import type { TranslationKey } from '../shared/i18n/resources.ts'
+import type { LocalizedName, TranslationKey } from '../shared/i18n/resources.ts'
 import type { DashboardReader, SchoolRole, SchoolWorkspace } from './workspace.ts'
 import type { Fees, RollCall } from './school-dashboard.ts'
 
@@ -20,7 +20,7 @@ export type DraftTemplate = (typeof draftTemplates)[number]
 export interface Section {
   id: string
   grade: number
-  letter: 'a' | 'b'
+  letter: 'a' | 'b' | 'c' | 'd'
   room: number
   teacherId: string
   classTeacherId?: string
@@ -29,7 +29,7 @@ export interface Section {
 export interface RosterStudent {
   id: string
   sectionId: string
-  name: TranslationKey
+  name: LocalizedName | TranslationKey
   roll: number
   status: RollStatus
 }
@@ -138,7 +138,7 @@ export interface AcademicDashboardService extends DashboardReader<AcademicContex
   apply(context: AcademicContext, action: AcademicAction): Promise<void>
 }
 
-export function sectionRollCall(students: readonly RosterStudent[], date: string): RollCall {
+export function sectionRollCall(students: readonly Pick<RosterStudent, 'status'>[], date: string): RollCall {
   const counts = { date, present: 0, late: 0, absent: 0 }
   for (const student of students) counts[student.status]++
   return counts
