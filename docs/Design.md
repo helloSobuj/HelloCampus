@@ -153,3 +153,17 @@ Account → Switch demo role opens the role picker. School workspaces show a sep
 | Super Admin mobile · 390 × 844 | [Overview](visual-review/phase-2/provider-mobile.png) |
 | Super Admin small mobile · 360 × 800 | [English](visual-review/phase-2/provider-small-mobile.png) · [Bangla](visual-review/phase-2/provider-bangla.png) |
 | Approved School Admin regression | [Desktop](visual-review/phase-2/school-desktop.png) · [Tablet](visual-review/phase-2/school-tablet.png) · [Mobile](visual-review/phase-2/school-mobile.png) · [New role picker](visual-review/phase-2/school-role-switch.png) |
+
+## 12. Academic workspaces
+
+- **Principal** leads with institutional monitoring. Attendance and finance reconcile with the starting school snapshot. Class performance compares three sampled sections by assessment term. Approvals, operational alerts, exams and events support school-wide review.
+- **Teacher** leads with a daily schedule and quick attendance action. The schedule filters by day and assigned section. Homework submissions and pending marks have their own review queues. Calendar and notices follow the teacher's assigned sections and subjects.
+- **Class Teacher** leads with the assigned section and live demo attendance counts. The roster filters by name, roll and status. The dashboard includes absence and late alerts, class results, homework completion, leave requests and a guardian draft preview.
+
+All three use the current school's theme, the shared shell and locally bundled English and Bangla typography. Review layouts stack on tablet and mobile and retain the role-specific bottom tabs. The provider's prices and the academic financial figures are illustrative. The dashboard previews use a fixed sample school day and changes last for the current browser session. The approved School Admin and Super Admin layouts were checked against their saved captures.
+
+| Role | Desktop · 1440 px full page | Tablet · 768 × 1024 | Mobile · 390 × 844 | Bangla · 360 × 800 |
+|---|---|---|---|---|
+| Principal | [Desktop](visual-review/phase-2-academic/principal-desktop.png) | [Tablet](visual-review/phase-2-academic/principal-tablet.png) | [Mobile](visual-review/phase-2-academic/principal-mobile.png) | [Bangla](visual-review/phase-2-academic/principal-bangla.png) |
+| Teacher | [Desktop](visual-review/phase-2-academic/teacher-desktop.png) | [Tablet](visual-review/phase-2-academic/teacher-tablet.png) | [Mobile](visual-review/phase-2-academic/teacher-mobile.png) | [Bangla](visual-review/phase-2-academic/teacher-bangla.png) |
+| Class Teacher | [Desktop](visual-review/phase-2-academic/class-teacher-desktop.png) | [Tablet](visual-review/phase-2-academic/class-teacher-tablet.png) | [Mobile](visual-review/phase-2-academic/class-teacher-mobile.png) | [Bangla](visual-review/phase-2-academic/class-teacher-bangla.png) |

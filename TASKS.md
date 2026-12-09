@@ -8,7 +8,7 @@
 | HC-P1-001 | Capture reference desktop/mobile screenshots and confirm tokens | Reviewed and approved at 693714b | Owner + lead |
 | HC-P1-002 | Implement reusable design tokens/components/app shell and School Admin reference | Lead and owner approved at 7fccb74 | VS Code Codex |
 | HC-P2-001 | Multi-role foundation and Super Admin dashboard | Lead and owner approved at acb7891 | VS Code Codex |
-| HC-P2-002 | Principal, Teacher and Class Teacher dashboards | Authorized for implementation | VS Code Codex |
+| HC-P2-002 | Principal, Teacher and Class Teacher dashboards | Implemented, pending Lead Engineer review | VS Code Codex |
 | HC-P2 | Remaining role dashboards | Planned | Assigned later |
 | HC-P3 | Module/plugin-store UI | Planned | Assigned later |
 | HC-P4 | Public website UI | Planned | Assigned later |

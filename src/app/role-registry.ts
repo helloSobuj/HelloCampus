@@ -1,6 +1,7 @@
 import { schoolRoles } from '../core/workspace'
 import type { Role, SchoolRole } from '../core/workspace'
 import { adminNavigation, adminPath } from '../modules/school-admin/navigation'
+import { academicHeadings, academicNavigation } from '../modules/academic/navigation'
 import { providerNavigation, providerPath } from '../platform/super-admin/navigation'
 import type { TranslationKey } from '../shared/i18n/resources'
 import type { Destination, WorkspaceNavigation } from '../shared/layout/navigation'
@@ -36,9 +37,9 @@ function planned(role: SchoolRole, label: TranslationKey, moduleIds: string[]): 
 export const roleRegistry = {
   'super-admin': { scope: 'provider', path: providerPath, label: 'superAdmin', heading: 'providerWorkspace', navigation: providerNavigation },
   'school-admin': { scope: 'school', path: adminPath, label: 'schoolAdmin', heading: 'adminWorkspace', navigation: adminNavigation },
-  principal: planned('principal', 'principal', ['attendance', 'teachers', 'students', 'academics', 'notices']),
-  teacher: planned('teacher', 'teacher', ['academics', 'attendance', 'calendar', 'notices']),
-  'class-teacher': planned('class-teacher', 'classTeacher', ['students', 'attendance', 'academics', 'notices']),
+  principal: { scope: 'school', path: '/demo/principal', label: 'principal', heading: academicHeadings.principal, navigation: academicNavigation.principal },
+  teacher: { scope: 'school', path: '/demo/teacher', label: 'teacher', heading: academicHeadings.teacher, navigation: academicNavigation.teacher },
+  'class-teacher': { scope: 'school', path: '/demo/class-teacher', label: 'classTeacher', heading: academicHeadings['class-teacher'], navigation: academicNavigation['class-teacher'] },
   'finance-officer': planned('finance-officer', 'financeOfficer', ['fees', 'students', 'activity']),
   'admissions-officer': planned('admissions-officer', 'admissionsOfficer', ['admissions', 'students', 'activity']),
   guardian: planned('guardian', 'guardian', ['attendance', 'fees', 'calendar', 'notices']),
