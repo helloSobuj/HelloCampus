@@ -57,6 +57,16 @@
     .hc-metric { padding: 9px; }
   }
   @media (max-width: 760px) {
+    .hc-table-wrap { overflow: visible; }
+    .hc-table, .hc-table tbody, .hc-table tr, .hc-table th, .hc-table td { display: block; width: 100%; }
+    .hc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .hc-table tbody tr { border: 1px solid var(--line); border-radius: var(--radius-tile); background: var(--surface); padding: 10px 12px; margin-bottom: 10px; }
+    .hc-table tbody tr:last-child { margin-bottom: 0; }
+    .hc-table :is(th, td) { padding: 4px 0; border-bottom: 0; }
+    .hc-table tbody th { font-size: 1rem; padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+    .hc-table tbody td { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; text-align: end; }
+    .hc-table tbody td::before { content: attr(data-label); color: var(--muted); font-weight: 650; text-align: start; flex: none; }
+    .hc-table tbody td > * { min-width: 0; }
     .hc-metric { min-height: 95px; border-radius: 12px; }
     .hc-metric .hc-chip { width: 26px; height: 26px; }
     .hc-chart-dates { display: none; }

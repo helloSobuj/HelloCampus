@@ -27,7 +27,7 @@ export function DataTable({ caption, columns, rows }: { caption: string; columns
     <caption>{caption}</caption>
     <thead><tr>{columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
     <tbody>{rows.map(({ id, values }) => <tr key={id}>{values.map((value, index) =>
-      index === 0 ? <th scope="row" key={index}>{value}</th> : <td key={index}>{value}</td>,
+      index === 0 ? <th scope="row" key={index}>{value}</th> : <td key={index} data-label={columns[index] ?? ''}>{value}</td>,
     )}</tr>)}</tbody>
   </table></div>
 }
