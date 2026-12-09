@@ -20,6 +20,7 @@ export type WorkspacePresentation = {
   navigationLabel: TranslationKey
   heading: TranslationKey
   icon: IconName
+  appearance?: 'blue-glow'
   theme: Record<`--${string}`, string>
   schoolMark?: { image?: string; initials: string }
   session?: { year: number; startsOn: string; endsOn: string }
@@ -34,12 +35,13 @@ export function LanguageButton() {
     aria-label={t('switchToBangla')}>{t('languageSwitch')}</Button>
 }
 
-export function WorkspaceShell({ href, brand, navigation, workspace, roles, children }: {
+export function WorkspaceShell({ href, brand, navigation, workspace, roles, themeControl, children }: {
   href: (id: string) => string
   brand: { name: string; logo: string }
   navigation: WorkspaceNavigation
   workspace: WorkspacePresentation
   roles: readonly { id: string; label: TranslationKey; href: string; current: boolean }[]
+  themeControl?: ReactNode
   children: ReactNode
 }) {
   const { t, date } = useCopy()
@@ -94,7 +96,7 @@ export function WorkspaceShell({ href, brand, navigation, workspace, roles, chil
       : <div className={className}>{content}</div>
   }
 
-  return <div className={'hc-workspace' + (workspace.schoolMark ? ' hc-school-identity' : '') + (compact ? ' hc-compact' : '')} data-scope={workspace.scope} style={workspace.theme as CSSProperties}>
+  return <div className={'hc-workspace' + (workspace.schoolMark ? ' hc-school-identity' : '') + (compact ? ' hc-compact' : '') + (themeControl ? ' hc-has-theme-control' : '')} data-appearance={workspace.appearance} data-scope={workspace.scope} style={workspace.theme as CSSProperties}>
     <a className="hc-skip" href="#workspace-content">{t('skipToDashboard')}</a>
     <aside className="hc-rail" id="workspace-rail">
       {!workspace.schoolMark && <Link className="hc-brand" to={href('')} aria-label={brand.name}><img src={brand.logo} alt="" /></Link>}
@@ -125,6 +127,7 @@ export function WorkspaceShell({ href, brand, navigation, workspace, roles, chil
         </button>
       </div>
     </header>
+    {themeControl}
     <main className="hc-main" id="workspace-content" tabIndex={-1}>{children}</main>
     <nav className="hc-bottom-nav" aria-label={t('mobileNavigation')}
       style={{ gridTemplateColumns: 'repeat(' + (navigation.mobile.length + 1) + ', minmax(0, 1fr))' }}>

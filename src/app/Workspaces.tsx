@@ -14,8 +14,9 @@ import { useCopy } from '../shared/i18n/i18n'
 import { workspaceHref } from '../shared/layout/navigation'
 import { LanguageButton, WorkspaceShell } from '../shared/layout/WorkspaceShell'
 import { schoolTheme } from '../shared/theme/theme'
-import { Badge, Feedback } from '../shared/ui/Primitives'
+import { Badge, Button, Feedback } from '../shared/ui/Primitives'
 import { roleOptions, roleRegistry } from './role-registry'
+import '../modules/school-admin/blue-glow.css'
 
 const SchoolAdmin = lazy(() => import('../modules/school-admin/SchoolAdmin'))
 const ProviderDashboard = lazy(() => import('../platform/super-admin/ProviderDashboard'))
@@ -55,10 +56,24 @@ function PlannedSchool({ role, module }: { role: SchoolRole; module?: string }) 
   </div>
 }
 
+function blueGlowKey(tenantId: string) {
+  return 'hc-blue-glow:' + tenantId
+}
+
+function initialBlueGlow() {
+  try {
+    return Object.fromEntries(demoSchools.map(({ id }) => [id, sessionStorage.getItem(blueGlowKey(id)) === 'true']))
+  } catch {
+    return {}
+  }
+}
+
 export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent }: {
   preferredTenant: string; selectTenant: (id: string) => void; accents: Record<string, string>;
   setAccent: (tenantId: string, accent: string) => void
 }) {
+  const { t } = useCopy()
+  const [blueGlow, setBlueGlow] = useState<Record<string, boolean>>(initialBlueGlow)
   const [englishFonts, setEnglishFonts] = useState<Record<string, 'default' | 'manrope'>>({})
   const { role = '', module } = useParams()
   const [params, setParams] = useSearchParams()
@@ -80,15 +95,22 @@ export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent 
   const accent = accents[context.tenantId] ?? ''
   const href = (id: string) => workspaceHref(definition.path, id, requestedTenant ?? undefined)
   const isAdmin = isSchoolAdmin(context)
+  const isBlueGlow = isAdmin && blueGlow[context.tenantId] === true
   const englishFont = englishFonts[context.tenantId] ?? 'default'
   const isAcademic = isAcademicWorkspace(context)
 
   return <WorkspaceShell key={schoolRole} href={href} brand={platformBrand} navigation={definition.navigation}
+    themeControl={isAdmin && <Button className="hc-theme-switch" aria-pressed={isBlueGlow} aria-label={t('blueGlowTheme')} onClick={() => {
+      const enabled = !isBlueGlow
+      setBlueGlow((themes) => ({ ...themes, [context.tenantId]: enabled }))
+      try { sessionStorage.setItem(blueGlowKey(context.tenantId), String(enabled)) } catch { /* Keep the in-memory selection. */ }
+    }}><span className="hc-theme-switch-swatch" aria-hidden="true" />{t('blueGlow')}<span className="hc-theme-switch-track" aria-hidden="true" /></Button>}
     roles={roleLinks(schoolRole, requestedTenant ?? (preferredTenant === demoSchools[0].id ? undefined : preferredTenant))}
     workspace={{
       scope: 'school', name: school.name, identityLabel: 'schoolCollege', navigationLabel: 'schoolNavigation',
       heading: definition.heading, icon: 'school',
-      theme: { ...schoolTheme({ ...school.colors, ...(accent ? { accent } : {}) }),
+      appearance: isBlueGlow ? 'blue-glow' : undefined,
+      theme: isBlueGlow ? {} : { ...schoolTheme({ ...school.colors, ...(accent ? { accent } : {}) }),
         ...(isAdmin && englishFont === 'manrope' ? { '--font-en': 'Manrope Variable, Tiro Bangla, system-ui, sans-serif' } : {}) },
       ...(isAdmin ? { schoolMark: school.id === 'dhaka' ? { image: dhakaSchoolLogo, initials: 'DM' } : { initials: 'MM' },
         session: demoAcademicSession } : {}),
@@ -104,7 +126,7 @@ export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent 
         .map((activity) => ({ id: activity.module, label: activity.title, icon: 'megaphone' }))
         : isAcademic ? [{ id: 'notices', label: 'examRoutinePublished', icon: 'megaphone' }] : [],
     }}>
-    {isAdmin ? <SchoolAdmin context={context} theme={module ? { accent, change: (value) => setAccent(context.tenantId, value), englishFont,
+    {isAdmin ? <SchoolAdmin context={context} theme={module ? { accent, change: (value) => setAccent(context.tenantId, value), englishFont, isBlueGlow,
         changeFont: (value) => setEnglishFonts((fonts) => ({ ...fonts, [context.tenantId]: value })) } : undefined} />
       : isAcademic ? <AcademicDashboard key={context.tenantId + ':' + schoolRole} context={context} href={href} module={module} />
       : <PlannedSchool role={schoolRole} module={module} />}

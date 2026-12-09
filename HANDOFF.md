@@ -46,3 +46,6 @@ The School Admin overview now groups seven analytics cards in the order of the o
 School Admin chart interaction and spacing follow-up started from b216bc2. Existing untracked assets preserved.
 
 The chart-interaction follow-up is ready for review at http://127.0.0.1:4173/demo/school-admin. Overview cards have wider gutters, and Teacher Attendance, Recent Activity and Coming Up share the final desktop row. Chrome checked all seven charts, pointer and keyboard selection, Bangla touch and mobile stacking. Lint, 12 tests, typecheck, build and Android sync passed. [Interaction session log](logs/2026-12-09-school-admin-chart-interactions-codex.md)
+Blue Glow theme experiment started from 7992b33. Existing untracked design assets preserved.
+
+Blue Glow is available from the floating switch on the School Admin dashboard at http://127.0.0.1:4173/demo/school-admin. Original remains the default. The switch remembers each school's choice within its browser session. The experiment uses the supplied tokens and shared workspace. Lint, 12 tests, typecheck, build, Android sync and Chrome verification passed. [Theme guidance](docs/Blue-Glow.md) · [Session log](logs/2026-12-09-school-admin-blue-glow-codex.md)

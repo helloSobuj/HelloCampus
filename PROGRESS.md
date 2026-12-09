@@ -70,3 +70,7 @@ Added the three analytics rows, six-month fee history, invoice status, average s
 ### School Admin chart interaction follow-up
 
 Enabled direct plot inspection and selection on the overview analytics. Increased card gutters and moved teacher attendance to the activity and events row. Verified desktop pointer and keyboard interactions and the mobile Bangla touch layout.
+
+### School Admin Blue Glow experiment
+
+Added an optional School Admin appearance with a floating switch and locally bundled Manrope. Verified keyboard and touch, Original restoration, tenant scope, Bangla, measured text contrast and the 320 px and 390 px mobile layouts.

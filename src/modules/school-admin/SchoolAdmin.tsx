@@ -36,7 +36,7 @@ function DashboardContent({ data, tenantId }: { data: SchoolDashboard; tenantId:
   </div>
 }
 
-type ThemePreview = { accent: string; change: (color: string) => void; englishFont: 'default' | 'manrope'; changeFont: (font: 'default' | 'manrope') => void }
+type ThemePreview = { accent: string; change: (color: string) => void; englishFont: 'default' | 'manrope'; isBlueGlow: boolean; changeFont: (font: 'default' | 'manrope') => void }
 
 function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme: ThemePreview; tenantId: string }) {
   const href = useSchoolAdminHref()
@@ -83,6 +83,7 @@ function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme
     case 'settings':
       content = <Card><h2>{t('schoolTheme')}</h2>
         <p className="hc-caption">{t('previewAColorForThisSchoolDuring')}</p>
+        {theme.isBlueGlow && <p className="hc-caption">{t('originalThemeSettings')}</p>}
         <ThemeAccentForm value={theme.accent} onChange={theme.change} />
         <Select label={t('englishFont')} value={theme.englishFont} onChange={(event) => theme.changeFont(event.target.value === 'manrope' ? 'manrope' : 'default')}>
           <option value="default">Noto Sans Display</option><option value="manrope">Manrope</option>
