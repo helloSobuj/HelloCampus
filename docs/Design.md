@@ -140,6 +140,8 @@ English and Bangla translations use resource keys, no hardcoded visible product 
 
 ## 11. Provider workspace
 
+The Lead Engineer and Project Owner approved the Super Admin baseline at `acb78918f30ccc3ffe158fdd2ad9580f28663f75`. Subscription prices and provider revenue in this demo are illustrative.
+
 The Super Admin overview uses the shared shell, metric cards, trend chart, distribution list, tables, badges and dialogs. It uses official navy `#0A0B28` for the sidebar and overview banner and official blue `#0448EF` for actions, chart marks and active navigation. Provider and school routes apply their own theme values. Desktop pairs the chart with plan distribution and the registration table with plugin adoption. At tablet and mobile sizes these sections stack, with mobile navigation for Home, Schools, Subscriptions, Support and More.
 
 Account → Switch demo role opens the role picker. School workspaces show a separate school picker. Planned roles show their own navigation and an explicit dashboard status. Provider actions are marked as simulations and use the current browser session.

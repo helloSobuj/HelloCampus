@@ -37,6 +37,8 @@ The Lead Engineer approved the design direction and technical foundation and the
 
 ### HC-P2-001 — Implemented, pending Lead Engineer review
 
+The Lead Engineer approved commit `acb78918f30ccc3ffe158fdd2ad9580f28663f75` and the Project Owner approved its Super Admin visual baseline. Local and remote feature heads matched. Main fast-forwarded from `95bfdea` to the approved commit.
+
 - Phase 2 branched from the Phase 1 completion commit `95bfdea561ddbbc121c6330f8863965539418df2`. The role registry drives one workspace shell for Super Admin and the school roles. A school context must resolve its role and tenant before rendering. An invalid selection returns a recovery screen. Query keys include workspace scope, provider or tenant ID, role and actor ID. The typed translation catalogue supplies English and Bangla across both workspaces and the showcase.
 - `/superadmin` displays the synthetic provider snapshot with 24 schools, including 20 active and 4 inactive, 18,599 students, 23,993 user accounts and ৳1,80,500 monthly recurring revenue. Registrations, plan counts, revenue and growth derive from the same fixtures. Registration, ticket resolution and alert acknowledgement simulations update the provider session. School preferences use their own session state.
 - `npm run typecheck`, `npm run lint`, `npm test` (6 passed), production build and `npm run android:sync` passed. The synced Android index matches the web build by SHA-256. Native build and device verification remain pending the Android SDK.

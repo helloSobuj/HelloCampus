@@ -15,5 +15,6 @@
 | ADR-011 | Lead and owner approved | Design.md v1.0 closes Phase 1 at the reviewed app commit `7fccb74077384c5bce82d8eb5b8db947e04cd891`. |
 | ADR-012 | Implemented for Lead Engineer review | Model provider and school demo contexts as distinct types. Use the route to identify the role and an explicit tenant selection for school data. An unrecognized role or tenant renders recovery options. Derive cache keys from scope, workspace ID, role and actor. Demo switching changes only the fixture view. |
 | ADR-013 | Implemented for Lead Engineer review | Apply the provider navy and blue tokens at the provider workspace root. Compute simulated MRR from active plans, and compute registrations, cumulative growth and plan counts from the same school records. Keep prices and simulated actions in the review fixture. |
+| ADR-014 | Lead and owner approved | Accept the role foundation and Super Admin visual baseline at `acb78918f30ccc3ffe158fdd2ad9580f28663f75`. Provider subscription prices remain illustrative. |
 
 All material changes need explicit owner approval. No production deployment or database changes authorized by this record.
