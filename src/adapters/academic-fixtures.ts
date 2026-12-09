@@ -3,6 +3,8 @@ import { schoolActorId } from '../core/workspace.ts'
 import type { TranslationKey } from '../shared/i18n/resources.ts'
 import type { DemoSchool } from './school-dashboard.ts'
 
+export const demoAcademicSession = { year: 2026, startsOn: '2026-01-01', endsOn: '2026-12-31' }
+
 export const academicDate = '2026-12-07'
 
 export interface AcademicFixture {

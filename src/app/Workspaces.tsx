@@ -1,4 +1,6 @@
-import { lazy, useEffect } from 'react'
+import dhakaSchoolLogo from '../../assets/demo school 1.webp'
+import { demoAcademicSession } from '../adapters/academic-fixtures'
+import { lazy, useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { demoSchools } from '../adapters/school-dashboard'
 import { providerWorkspace, resolveSchoolWorkspace } from '../adapters/demo-workspaces'
@@ -57,6 +59,7 @@ export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent 
   preferredTenant: string; selectTenant: (id: string) => void; accents: Record<string, string>;
   setAccent: (tenantId: string, accent: string) => void
 }) {
+  const [englishFonts, setEnglishFonts] = useState<Record<string, 'default' | 'manrope'>>({})
   const { role = '', module } = useParams()
   const [params, setParams] = useSearchParams()
   const requestedTenant = params.get('tenant')
@@ -77,6 +80,7 @@ export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent 
   const accent = accents[context.tenantId] ?? ''
   const href = (id: string) => workspaceHref(definition.path, id, requestedTenant ?? undefined)
   const isAdmin = isSchoolAdmin(context)
+  const englishFont = englishFonts[context.tenantId] ?? 'default'
   const isAcademic = isAcademicWorkspace(context)
 
   return <WorkspaceShell key={schoolRole} href={href} brand={platformBrand} navigation={definition.navigation}
@@ -84,8 +88,11 @@ export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent 
     workspace={{
       scope: 'school', name: school.name, identityLabel: 'schoolCollege', navigationLabel: 'schoolNavigation',
       heading: definition.heading, icon: 'school',
-      theme: schoolTheme({ ...school.colors, ...(accent ? { accent } : {}) }),
-      contextPicker: { label: 'switchSchool', options: demoSchools, selected: context.tenantId, select: (id) => {
+      theme: { ...schoolTheme({ ...school.colors, ...(accent ? { accent } : {}) }),
+        ...(isAdmin && englishFont === 'manrope' ? { '--font-en': 'Manrope Variable, Tiro Bangla, system-ui, sans-serif' } : {}) },
+      ...(isAdmin ? { schoolMark: school.id === 'dhaka' ? { image: dhakaSchoolLogo, initials: 'DM' } : { initials: 'MM' },
+        session: demoAcademicSession } : {}),
+      contextPicker: isAdmin ? undefined : { label: 'switchSchool', options: demoSchools, selected: context.tenantId, select: (id) => {
         selectTenant(id)
         setParams({ tenant: id })
       } },
@@ -97,7 +104,8 @@ export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent 
         .map((activity) => ({ id: activity.module, label: activity.title, icon: 'megaphone' }))
         : isAcademic ? [{ id: 'notices', label: 'examRoutinePublished', icon: 'megaphone' }] : [],
     }}>
-    {isAdmin ? <SchoolAdmin context={context} theme={module ? { accent, change: (value) => setAccent(context.tenantId, value) } : undefined} />
+    {isAdmin ? <SchoolAdmin context={context} theme={module ? { accent, change: (value) => setAccent(context.tenantId, value), englishFont,
+        changeFont: (value) => setEnglishFonts((fonts) => ({ ...fonts, [context.tenantId]: value })) } : undefined} />
       : isAcademic ? <AcademicDashboard key={context.tenantId + ':' + schoolRole} context={context} href={href} module={module} />
       : <PlannedSchool role={schoolRole} module={module} />}
   </WorkspaceShell>

@@ -58,3 +58,7 @@ Portable coding-agent onboarding and development logs are in place. The feature 
 ### HC-P2-003 checkpoint B
 
 The Dhaka and Meghna rosters now contain 1,248 and 840 synthetic records respectively. Enrollment, attendance, fees and links reconcile in automated checks. The Students tab reads the full rosters with a bounded page size. Typecheck, lint, 12 tests, build and Android sync passed. [Handoff and preview evidence](HANDOFF.md)
+
+### HC-P2-003 School Admin design follow-up
+
+Implemented the school-branded rail, session dialog, overview layout changes, Manrope preview, class charts, fee selection and teacher roll call. Verified the production preview in desktop English and mobile Bangla. See the handoff and session log for evidence.

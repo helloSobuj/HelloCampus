@@ -77,3 +77,14 @@
     .hc-bottom-nav [aria-current="page"] span { background: var(--accent); color: var(--on-accent); }
   }
 }
+.hc-context-icon img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+.hc-workspace:lang(en) { font-family: var(--font-en); }
+.hc-session-details { padding: 0 20px 20px; }
+.hc-session-trigger { white-space: nowrap; }
+@media (max-width: 760px) {
+  .hc-session-trigger span { display: none; }
+  .hc-session-trigger { padding-inline: 6px; }
+  .hc-mobile-identity { min-width: 0; }
+}
+.hc-school-identity .hc-rail-identity .hc-context-icon { width: 46px; height: 46px; flex: 0 0 46px; background: var(--surface); color: var(--brand-ink); }
+.hc-school-identity.hc-compact .hc-rail-identity .hc-context-icon { width: 36px; height: 36px; flex-basis: 36px; }

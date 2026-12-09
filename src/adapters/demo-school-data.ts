@@ -1,4 +1,4 @@
-﻿import { academicDate, makeAcademicFixture } from './academic-fixtures.ts'
+﻿import { academicDate, demoAcademicSession, makeAcademicFixture } from './academic-fixtures.ts'
 import { dashboardFixture, demoSchools } from './school-dashboard.ts'
 import { teacherDirectory } from './teacher-directory.ts'
 import { schoolActorId, UnknownTenant } from '../core/workspace.ts'
@@ -94,7 +94,7 @@ function buildSchool(tenantId: string) {
       id: tenantId + ':guardian:' + (index + 2), name: nameAt(index + 63), studentIds: [student.id],
     })),
   ]
-  const session = { id: tenantId + ':session:2026', year: 2026, startsOn: '2026-01-01', endsOn: '2026-12-31' }
+  const session = { id: tenantId + ':session:' + demoAcademicSession.year, ...demoAcademicSession }
   const history = [...dashboard.history.previous, ...dashboard.history.current]
   const attendance = history.flatMap(({ date, present, late }, day) => students.map((student, index) => {
     const rank = (index + day * 37) % students.length
@@ -164,7 +164,7 @@ function buildSchool(tenantId: string) {
   }))
   const enrollments = students.map(({ id, sectionId }) => ({ studentId: id, sectionId, sessionId: session.id }))
   return {
-    school, session, students, sections, enrollments, teachers: teachersWithRosters, staff, guardians, attendance,
+    school, session, students: students.map((student, index) => ({ ...student, gender: (index + Math.floor(index / 7)) % 5 < 2 ? 'female' as const : 'male' as const })), sections, enrollments, teachers: teachersWithRosters, staff, guardians, attendance,
     invoices, payments, lessons, homework, submissions, agenda, admissions, library, subjects,
     studentActor: { id: schoolActorId(tenantId, 'student'), studentId: first.id },
   }

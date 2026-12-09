@@ -13,13 +13,14 @@ export function IconChip({ icon, tone = 'green' }: { icon: IconName; tone?: Tone
 }
 
 export function MetricCard({ title, value, caption, icon, tone, to }: {
-  title: string; value: string; caption: ReactNode; icon: IconName; tone: Tone; to: string
+  title: string; value: string; caption: ReactNode; icon: IconName; tone: Tone; to?: string
 }) {
-  return <Link className="hc-metric" to={to}>
+  const content = <>
     <span className="hc-metric-name"><IconChip icon={icon} tone={tone} />{title}</span>
     <strong className="hc-metric-value hc-number">{value}</strong>
     <span className="hc-caption">{caption}</span>
-  </Link>
+  </>
+  return to ? <Link className="hc-metric" to={to}>{content}</Link> : <div className="hc-metric">{content}</div>
 }
 
 export function DataTable({ caption, columns, rows }: { caption: string; columns: string[]; rows: { id: string; values: ReactNode[] }[] }) {

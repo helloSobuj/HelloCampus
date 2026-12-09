@@ -16,7 +16,7 @@ function CampusDrawing() {
 }
 
 export function AttendanceHero({ data }: { data: SchoolDashboard }) {
-  const { t, number, decimal } = useCopy()
+  const { t, number, decimal, date } = useCopy()
   const current = attendance(data.today)
   const previous = attendance(data.priorDay)
   const delta = current === null || previous === null ? null : current - previous
@@ -30,6 +30,7 @@ export function AttendanceHero({ data }: { data: SchoolDashboard }) {
     <CampusDrawing />
     <div className="attendance-hero-copy">
       <h2 id="attendance-today"><Icon name="attendance" />{t('todaySAttendance')}</h2>
+      <time dateTime={data.today.date}>{date(data.today.date, { dateStyle: 'full' })}</time>
       <strong className="hero-value hc-number">{current === null ? '—' : decimal(current) + '%'}</strong>
       {delta !== null && <p><span className="hero-change"><Icon name="trend" size={14} />{delta >= 0 ? '+' : ''}{decimal(delta)} {t('pp')}</span>{t('vsPreviousSchoolDay')}</p>}
     </div>
@@ -37,15 +38,15 @@ export function AttendanceHero({ data }: { data: SchoolDashboard }) {
   </section>
 }
 
-export function SchoolMetrics({ data }: { data: SchoolDashboard }) {
+export function SchoolMetrics({ data, staff }: { data: SchoolDashboard; staff: number }) {
   const href = useSchoolAdminHref()
   const { t, number, decimal, money } = useCopy()
   const fees = feeTotals(data.fees)
   const students = data.today.present + data.today.late + data.today.absent
   return <section className="dashboard-metrics" aria-label={t('schoolMetrics')}>
     <MetricCard title={t('students')} value={number(students)} caption={t('acrossSections', { count: number(data.sections) })} icon="student" tone="green" to={href('students')} />
-    <MetricCard title={t('teachers')} value={number(data.teachers)} caption={t('teachersOnCampus', { count: number(data.onCampus) })} icon="users" tone="blue" to={href('teachers')} />
+    <MetricCard title={t('teachers')} value={number(data.teachers)} caption={t('teachingStaff')} icon="users" tone="blue" to={href('teachers')} />
     <MetricCard title={t('feesCollected')} value={money(fees.collected)} caption={<><b>{fees.percent === null ? '—' : decimal(fees.percent) + '%'}</b> {t('ofDecemberDues')}</>} icon="wallet" tone="amber" to={href('fees')} />
-    <MetricCard title={t('admissions')} value={number(data.admissions)} caption={t('applicationsToReview')} icon="clipboard" tone="purple" to={href('admissions')} />
+    <MetricCard title={t('totalStaff')} value={number(data.teachers + staff)} caption={t('teachingAndSupportStaff')} icon="users" tone="purple" />
   </section>
 }

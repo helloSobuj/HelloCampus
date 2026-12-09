@@ -10,6 +10,7 @@
 | HC-P2-001 | Multi-role foundation and Super Admin dashboard | Lead and owner approved at acb7891 | VS Code Codex |
 | HC-P2-002 | Principal, Teacher and Class Teacher dashboards | Implemented, pending Lead Engineer review | VS Code Codex |
 | HC-P2-003 | Family dashboards, demo data expansion and agent handoff | A?B implemented. C?G pending. See [handoff](HANDOFF.md) | Implementation agent |
+| HC-P2-003 follow-up | School Admin overview and dashboard controls | Implemented for owner review | Implementation agent |
 | HC-P2 | Remaining role dashboards | Planned | Assigned later |
 | HC-P3 | Module/plugin-store UI | Planned | Assigned later |
 | HC-P4 | Public website UI | Planned | Assigned later |

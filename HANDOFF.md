@@ -37,3 +37,6 @@ Run npm ci if dependencies are absent, then npm run dev. The default dev URL is 
 ## Next agent
 
 Read AGENTS.md, verify the branch and working tree and open a new session log. Start checkpoint C using the shared dataset and existing workspace shell. Keep family mock actions scoped to tenant and actor. Complete and log verification before committing and starting checkpoint D. Leave main for Lead Engineer review.
+School Admin design follow-up started from 507a76d. Existing untracked design assets preserved.
+
+The School Admin design follow-up is ready for owner review. The local preview is http://127.0.0.1:4173/demo/school-admin. Choose English font in Settings to preview Manrope. The Dhaka tenant uses the supplied crest and Meghna uses a monogram. Teacher roll call is scoped to school and demo date in the browser session. Lint, typecheck, 12 tests, build, Android sync and desktop/mobile Chrome verification passed. [Design follow-up log](logs/2026-12-09-school-admin-design-codex.md)

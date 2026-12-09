@@ -63,3 +63,38 @@
     .student-filters .hc-select select, .teacher-filters .hc-select select { min-height: 44px; }
   }
 }
+.attendance-hero-copy time { display: block; margin-top: 5px; font-size: .875rem; }
+.dashboard-bars { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 13px; }
+.dashboard-bars li { display: grid; grid-template-columns: max-content minmax(0, 1fr) minmax(62px, max-content); align-items: center; gap: 10px; font-size: .875rem; }
+.dashboard-bars strong { text-align: end; }
+.dashboard-bar-track { display: flex; height: 13px; background: var(--line); border-radius: 9px; overflow: hidden; }
+.dashboard-bar-track span { background: var(--series); }
+.dashboard-bar-track span:nth-child(2), .dashboard-bar-legend span:nth-child(2)::before { background: #c18b4a; }
+.dashboard-bar-legend { display: flex; gap: 14px; margin-top: 8px; font-size: .875rem; }
+.dashboard-bar-legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-inline-end: 5px; background: var(--series); border-radius: 3px; }
+.gender-count { display: block; white-space: nowrap; }
+.dashboard-fee-ring { width: min(100%, 165px); aspect-ratio: 1; position: relative; margin-inline: auto; }
+.dashboard-fee-ring svg { width: 100%; transform: rotate(-90deg); }
+.dashboard-fee-ring circle { fill: none; stroke-width: 12; pointer-events: stroke; cursor: pointer; }
+.dashboard-fee-ring .outstanding { stroke: var(--series-other); }
+.dashboard-fee-ring .collected { stroke: var(--series); }
+.dashboard-fee-ring circle:hover { stroke-width: 16; }
+.dashboard-fee-value { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; font-size: .75rem; pointer-events: none; }
+.dashboard-fee-value strong { font-size: 1.65rem; }
+.dashboard-fee-legend { display: grid; gap: 6px; }
+.dashboard-fee-legend button { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border: 1px solid transparent; border-radius: 8px; cursor: pointer; text-align: start; }
+.dashboard-fee-legend button[aria-pressed=true] { border-color: var(--line); background: var(--canvas); }
+.dashboard-teacher-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 0; }
+.dashboard-teacher-counts div { border: 1px solid var(--line); padding: 10px; border-radius: 10px; }
+.dashboard-teacher-counts dd { margin: 0; font-size: 1.4rem; font-weight: 750; }
+.dashboard-teacher-form { padding: 0 16px 16px; }
+.dashboard-teacher-form ul { display: grid; gap: 8px; list-style: none; padding: 0; max-height: 52vh; overflow: auto; }
+.dashboard-teacher-form li { padding: 4px; }
+.dashboard-teacher-form .hc-select { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+@font-face {
+  font-family: "Manrope Variable";
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}

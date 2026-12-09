@@ -11,7 +11,7 @@ import { Dialog } from '../ui/Dialog'
 import type { Destination, WorkspaceNavigation } from './navigation'
 
 type ContextOption = { id: string; name: TranslationKey }
-type Overlay = 'context' | 'search' | 'modules' | 'notifications' | 'profile' | 'roles'
+type Overlay = 'session' | 'context' | 'search' | 'modules' | 'notifications' | 'profile' | 'roles'
 
 export type WorkspacePresentation = {
   scope: 'school' | 'provider'
@@ -21,6 +21,8 @@ export type WorkspacePresentation = {
   heading: TranslationKey
   icon: IconName
   theme: Record<`--${string}`, string>
+  schoolMark?: { image?: string; initials: string }
+  session?: { year: number; startsOn: string; endsOn: string }
   contextPicker?: { label: TranslationKey; selected: string; options: readonly ContextOption[]; select: (id: string) => void }
   profile: { name: TranslationKey; initials: string; title: TranslationKey; description: TranslationKey }
   notifications: readonly { id: string; label: TranslationKey; icon: IconName }[]
@@ -40,7 +42,7 @@ export function WorkspaceShell({ href, brand, navigation, workspace, roles, chil
   roles: readonly { id: string; label: TranslationKey; href: string; current: boolean }[]
   children: ReactNode
 }) {
-  const { t } = useCopy()
+  const { t, date } = useCopy()
   const location = useLocation()
   const [compact, setCompact] = useState(false)
   const [overlay, setOverlay] = useState<Overlay | null>(null)
@@ -63,12 +65,13 @@ export function WorkspaceShell({ href, brand, navigation, workspace, roles, chil
 
   const close = () => setOverlay(null)
   const openSearch = () => { setSearch(''); setOverlay('search') }
-  const { contextPicker, profile } = workspace
+  const { contextPicker, profile, session } = workspace
+  const sessionYear = session ? date(session.startsOn, { year: 'numeric' }) : undefined
   const name = workspace.name ? t(workspace.name) : brand.name
   const searchLabel = t('searchModules')
   const moduleLabel = t('allModules')
   const titles = {
-    context: contextPicker ? t(contextPicker.label) : name, search: searchLabel,
+    session: t('session'), context: contextPicker ? t(contextPicker.label) : name, search: searchLabel,
     modules: moduleLabel, notifications: t('notifications'), profile: t('account'), roles: t('chooseDemoRole'),
   }
   const visibleModules = overlay === 'search'
@@ -82,7 +85,7 @@ export function WorkspaceShell({ href, brand, navigation, workspace, roles, chil
   function identity(mobile: boolean) {
     const className = mobile ? 'hc-mobile-identity' : 'hc-rail-identity'
     const content = <>
-      <span className="hc-context-icon"><Icon name={workspace.icon} /></span>
+      <span className="hc-context-icon">{workspace.schoolMark?.image ? <img src={workspace.schoolMark.image} alt="" /> : workspace.schoolMark?.initials ?? <Icon name={workspace.icon} />}</span>
       <span><strong>{name}</strong><small>{t(mobile ? profile.title : workspace.identityLabel)}</small></span>
       {contextPicker && !mobile && <Icon name="chevron" size={14} />}
     </>
@@ -91,10 +94,10 @@ export function WorkspaceShell({ href, brand, navigation, workspace, roles, chil
       : <div className={className}>{content}</div>
   }
 
-  return <div className={'hc-workspace' + (compact ? ' hc-compact' : '')} data-scope={workspace.scope} style={workspace.theme as CSSProperties}>
+  return <div className={'hc-workspace' + (workspace.schoolMark ? ' hc-school-identity' : '') + (compact ? ' hc-compact' : '')} data-scope={workspace.scope} style={workspace.theme as CSSProperties}>
     <a className="hc-skip" href="#workspace-content">{t('skipToDashboard')}</a>
     <aside className="hc-rail" id="workspace-rail">
-      <Link className="hc-brand" to={href('')} aria-label={brand.name}><img src={brand.logo} alt="" /></Link>
+      {!workspace.schoolMark && <Link className="hc-brand" to={href('')} aria-label={brand.name}><img src={brand.logo} alt="" /></Link>}
       {identity(false)}
       <nav aria-label={t(workspace.navigationLabel)} className="hc-rail-nav">
         {navigation.groups.map(({ label, items }) => <div className="hc-nav-group" key={label}>
@@ -113,6 +116,7 @@ export function WorkspaceShell({ href, brand, navigation, workspace, roles, chil
       </div>
       {identity(true)}
       <div className="hc-top-actions">
+        {workspace.session && <Button className="hc-session-trigger" onClick={() => setOverlay('session')} aria-label={t('session') + ' ' + sessionYear}><Icon name="book" size={16} /><span>{t('session')}</span>{sessionYear}</Button>}
         <Button className="hc-search-trigger" aria-label={searchLabel} onClick={openSearch}><Icon name="search" size={15} /><span>{t('search')}</span><kbd>Ctrl K</kbd></Button>
         <LanguageButton />
         <IconButton className={!notificationsSeen && workspace.notifications.length ? 'hc-unread' : ''} icon="bell" label={t('notifications')} onClick={() => { setNotificationsSeen(true); setOverlay('notifications') }} />
@@ -128,6 +132,7 @@ export function WorkspaceShell({ href, brand, navigation, workspace, roles, chil
       <button type="button" onClick={() => setOverlay('modules')}><span><Icon name="grid" size={18} /></span>{t('more')}</button>
     </nav>
     {overlay && <Dialog title={titles[overlay]} variant={overlay === 'modules' ? 'sheet' : 'dialog'} onClose={close}>
+      {overlay === 'session' && workspace.session && <p className="hc-session-details">{date(workspace.session.startsOn, { dateStyle: 'long' })} ? {date(workspace.session.endsOn, { dateStyle: 'long' })}</p>}
       {overlay === 'context' && contextPicker && <div className="hc-menu-list">
         {contextPicker.options.map((candidate) => <Button key={candidate.id} aria-pressed={contextPicker.selected === candidate.id}
           onClick={() => { contextPicker.select(candidate.id); close() }}>

@@ -1,3 +1,5 @@
+import { demoSchoolData } from '../../adapters/demo-school-data'
+import { ClassAnalytics, TeacherRollCall } from './OverviewDetails'
 import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
@@ -10,7 +12,7 @@ import { DataTable } from '../../shared/data-display/DataDisplay'
 import { useCopy } from '../../shared/i18n/i18n'
 import { ThemeAccentForm } from '../../shared/theme/ThemeAccentForm'
 import { Icon } from '../../shared/ui/Icon'
-import { Badge, Button, Card, Feedback } from '../../shared/ui/Primitives'
+import { Badge, Button, Card, Feedback, Select } from '../../shared/ui/Primitives'
 import { AttendanceAnalytics, FeeAnalytics } from './Analytics'
 import { ActivityFeed, EventsFeed } from './Feeds'
 import { adminNavigation, useSchoolAdminHref } from './navigation'
@@ -19,23 +21,19 @@ import { Students } from './Students'
 import { Teachers } from './Teachers'
 import './dashboard.css'
 
-function DashboardContent({ data }: { data: SchoolDashboard }) {
-  const { t, date } = useCopy()
+function DashboardContent({ data, tenantId }: { data: SchoolDashboard; tenantId: string }) {
+  const school = demoSchoolData(tenantId)
   return <div className="dashboard">
-    <header className="dashboard-heading">
-      <div><h1>{t('schoolOverview')}</h1>
-        <p><Icon name="calendar" size={15} /><time dateTime={data.today.date}>{date(data.today.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
-      </div>
-      <span className="dashboard-session"><Icon name="book" size={16} />{t('session')} {date(data.today.date, { year: 'numeric' })}</span>
-    </header>
     <AttendanceHero data={data} />
-    <SchoolMetrics data={data} />
+    <SchoolMetrics data={data} staff={school.staff.length} />
     <div className="dashboard-pair"><AttendanceAnalytics data={data} /><FeeAnalytics data={data} /></div>
+    <ClassAnalytics school={school} />
+    <TeacherRollCall school={school} date={data.today.date} />
     <div className="dashboard-pair dashboard-feeds"><ActivityFeed activities={data.activities} /><EventsFeed events={data.events} /></div>
   </div>
 }
 
-type ThemePreview = { accent: string; change: (color: string) => void }
+type ThemePreview = { accent: string; change: (color: string) => void; englishFont: 'default' | 'manrope'; changeFont: (font: 'default' | 'manrope') => void }
 
 function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme: ThemePreview; tenantId: string }) {
   const href = useSchoolAdminHref()
@@ -83,6 +81,9 @@ function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme
       content = <Card><h2>{t('schoolTheme')}</h2>
         <p className="hc-caption">{t('previewAColorForThisSchoolDuring')}</p>
         <ThemeAccentForm value={theme.accent} onChange={theme.change} />
+        <Select label={t('englishFont')} value={theme.englishFont} onChange={(event) => theme.changeFont(event.target.value === 'manrope' ? 'manrope' : 'default')}>
+          <option value="default">Noto Sans Display</option><option value="manrope">Manrope</option>
+        </Select>
       </Card>
       break
     default:
@@ -108,5 +109,5 @@ export default function SchoolAdmin({ context, theme }: { context: SchoolWorkspa
   if (query.isError) return <Feedback status="error" title={t('schoolDataCouldNotLoad')}
     action={<Button onClick={() => void query.refetch()}>{t('tryAgain')}</Button>} />
   if (!query.data) return <Feedback status="empty" title={t('noSchoolData')} />
-  return theme ? <ModulePreview key={context.tenantId} data={query.data} theme={theme} tenantId={context.tenantId} /> : <DashboardContent data={query.data} />
+  return theme ? <ModulePreview key={context.tenantId} data={query.data} theme={theme} tenantId={context.tenantId} /> : <DashboardContent key={context.tenantId} data={query.data} tenantId={context.tenantId} />
 }
