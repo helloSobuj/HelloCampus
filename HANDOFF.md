@@ -3,7 +3,7 @@
 - Phase 2, HC-P2-003, Family Dashboards and Demo Data Expansion
 - Branch **feat/p2-family-demo-expansion**
 - Base **bdc56ef1dbfc0107aa5a5334527c674deb354e5c**, the existing academic feature head
-- Last completed checkpoint **B**, deterministic school data foundation and live roster preview. Use git log -1 -- HANDOFF.md to resolve the checkpoint SHA.
+- Last completed checkpoint **B**, deterministic school data foundation and live roster preview. Implementation commit **820206b94c52fcd0924fe5de257ee94a7606280a**.
 - Session [development log](logs/2026-12-09-hc-p2-003-codex.md)
 
 ## Current state
@@ -28,7 +28,7 @@ HC-P2-002 is implemented on the academic branch and still awaits Lead Engineer r
 - npm run android:sync passed. The synced Android and production web index files had the same SHA-256.
 - Chrome with Playwright checked the 1,248-student roster at 1440 × 900 and the 840-student roster at 390 × 844. Pagination, empty search results, a section filter, tenant URL selection and language switching worked. The Bangla mobile page fit the viewport and emitted no page errors.
 - Screenshots are local and ignored by Git at output/playwright/family-students-desktop-en.png and output/playwright/family-students-mobile-bn.png.
-- The private remote had no task branch when checked with credential access. Confirm the push result separately with git status --short --branch and git ls-remote --heads origin feat/p2-family-demo-expansion.
+- Pushed checkpoints A and B to the private GitHub task branch. The existing Super Admin, School Admin, Principal, Teacher and Class Teacher routes also rendered in Chrome without page errors.
 
 ## Local preview
 
