@@ -16,13 +16,13 @@ export function ThemeAccentForm({ value, onChange }: { value: string; onChange: 
       setInvalid(!valid)
       if (valid) onChange(hex)
     }}>
-      <Field label={t('School accent', 'বিদ্যালয়ের অ্যাকসেন্ট রং')} value={draft} placeholder="#d7f678" maxLength={7}
-        hint={t('Six-digit hex color', 'ছয় অক্ষরের হেক্স রং')}
-        error={invalid ? t('Enter a color such as #d7f678.', '#d7f678-এর মতো একটি রং লিখুন।') : undefined}
+      <Field label={t('schoolAccent')} value={draft} placeholder="#d7f678" maxLength={7}
+        hint={t('sixDigitHexColor')}
+        error={invalid ? t('enterAColorSuchAsD7f678') : undefined}
         onChange={(event) => { setDraft(event.target.value); setInvalid(false) }} />
-      <Button variant="primary" type="submit">{t('Apply color', 'রং প্রয়োগ করুন')}</Button>
-      <Button onClick={() => { setDraft(''); setInvalid(false); onChange('') }}>{t('Reset', 'পুনরায় সেট করুন')}</Button>
+      <Button variant="primary" type="submit">{t('applyColor')}</Button>
+      <Button onClick={() => { setDraft(''); setInvalid(false); onChange('') }}>{t('reset')}</Button>
     </form>
-    {value && <Feedback status="success" title={t('Preview color applied', 'নমুনার রং প্রয়োগ হয়েছে')} detail={value} />}
+    {value && <Feedback status="success" title={t('previewColorApplied')} detail={value} />}
   </>
 }

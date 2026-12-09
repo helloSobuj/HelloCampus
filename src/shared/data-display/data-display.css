@@ -1,4 +1,11 @@
 @layer components {
+  .hc-distribution { display: grid; gap: 13px; margin-block: 16px 4px; }
+  .hc-distribution > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; }
+  .hc-distribution dt, .hc-distribution dd { margin: 0; }
+  .hc-distribution dd { font-weight: 730; }
+  .hc-distribution dd.hc-caption { grid-column: 1 / -1; font-weight: 450; }
+  .hc-distribution-track { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: var(--series-soft); overflow: hidden; }
+  .hc-distribution-track > span { display: block; height: 100%; background: var(--series); border-radius: inherit; }
   .hc-chip { display: inline-grid; align-items: center; justify-items: center; width: 32px; height: 32px; border-radius: 8px; flex: none; }
   .hc-chip-green { color: var(--series); background: var(--mint); }
   .hc-chip-blue { color: var(--info); background: var(--blue-tint); }

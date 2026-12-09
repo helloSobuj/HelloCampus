@@ -137,3 +137,17 @@ English and Bangla translations use resource keys, no hardcoded visible product 
 | Mobile · 390 × 844 | [Capture](reference/phase-1/mobile.png) | [Overview](visual-review/phase-1/mobile.png) · [Lower content](visual-review/phase-1/mobile-lower.png) · [More sheet](visual-review/phase-1/mobile-more.png) |
 | Small mobile · 360 × 800 | — | [English](visual-review/phase-1/mobile-360.png) · [Bangla](visual-review/phase-1/mobile-bangla.png) |
 | Showcase · 1440 × 900 | — | [Component examples](visual-review/phase-1/showcase.png) |
+
+## 11. Provider workspace
+
+The Super Admin overview uses the shared shell, metric cards, trend chart, distribution list, tables, badges and dialogs. It uses official navy `#0A0B28` for the sidebar and overview banner and official blue `#0448EF` for actions, chart marks and active navigation. Provider and school routes apply their own theme values. Desktop pairs the chart with plan distribution and the registration table with plugin adoption. At tablet and mobile sizes these sections stack, with mobile navigation for Home, Schools, Subscriptions, Support and More.
+
+Account → Switch demo role opens the role picker. School workspaces show a separate school picker. Planned roles show their own navigation and an explicit dashboard status. Provider actions are marked as simulations and use the current browser session.
+
+| Preview | Capture |
+|---|---|
+| Super Admin desktop · 1440 × 900 | [Overview](visual-review/phase-2/provider-desktop.png) · [Operations](visual-review/phase-2/provider-operations.png) |
+| Super Admin tablet · 768 × 1024 | [Overview](visual-review/phase-2/provider-tablet.png) |
+| Super Admin mobile · 390 × 844 | [Overview](visual-review/phase-2/provider-mobile.png) |
+| Super Admin small mobile · 360 × 800 | [English](visual-review/phase-2/provider-small-mobile.png) · [Bangla](visual-review/phase-2/provider-bangla.png) |
+| Approved School Admin regression | [Desktop](visual-review/phase-2/school-desktop.png) · [Tablet](visual-review/phase-2/school-tablet.png) · [Mobile](visual-review/phase-2/school-mobile.png) · [New role picker](visual-review/phase-2/school-role-switch.png) |

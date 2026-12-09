@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { demoSchools, dashboardFixture, schoolDashboardService } from '../src/adapters/school-dashboard.ts'
 import { attendance, feeTotals } from '../src/core/school-dashboard.ts'
+import { schoolAdminWorkspace } from '../src/adapters/demo-workspaces.ts'
 import { contrast, schoolTheme } from '../src/shared/theme/theme.ts'
 
 test('attendance, enrollment and fee totals reconcile for both school themes', () => {
@@ -34,10 +35,11 @@ test('theme validation rejects invalid colors and ensures contrast in interactiv
 })
 
 test('the sample service provides empty, failure and cancellable loading states', async () => {
-  assert.equal(await schoolDashboardService.load('dhaka', 'empty'), null)
-  await assert.rejects(schoolDashboardService.load('dhaka', 'error'), /Simulated read failure/)
+  const context = schoolAdminWorkspace('dhaka')
+  assert.equal(await schoolDashboardService.load(context, undefined, 'empty'), null)
+  await assert.rejects(schoolDashboardService.load(context, undefined, 'error'), /Simulated read failure/)
   const controller = new AbortController()
-  const pending = schoolDashboardService.load('dhaka', 'loading', controller.signal)
+  const pending = schoolDashboardService.load(context, controller.signal, 'loading')
   controller.abort()
   await assert.rejects(pending, { name: 'AbortError' })
 })

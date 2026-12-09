@@ -1,0 +1,16 @@
+export const providerTheme = {
+  '--nav': '#0a0b28',
+  '--hero': '#0a0b28',
+  '--accent': '#0448ef',
+  '--on-accent': '#ffffff',
+  '--hero-accent': '#a9c3ff',
+  '--series': '#0448ef',
+  '--series-soft': '#e9efff',
+  '--canvas': '#f4f6fc',
+  '--ink': '#0a0b28',
+  '--muted': '#52627d',
+  '--line': '#dbe2f0',
+  '--control-border': '#7889a5',
+  '--mint': '#e8efff',
+  '--series-other': '#eab969',
+}

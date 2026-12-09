@@ -1,0 +1,49 @@
+@layer components {
+  .hc-workspace[data-scope="provider"] .hc-search-trigger { background: var(--canvas); }
+  .provider-dashboard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .provider-hero { padding: clamp(16px, 2.2vw, 30px); border-radius: var(--radius-card); background: var(--hero); color: var(--on-dark); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; position: relative; }
+  .provider-hero::before { content: ''; position: absolute; inset: 18px 18px 18px auto; width: 40%; pointer-events: none; border: 1px solid #ffffff18; border-radius: 10px; background-image: linear-gradient(to right,#ffffff0e 1px,transparent 1px),linear-gradient(to bottom,#ffffff0e 1px,transparent 1px); background-size: 24px 24px; mask-image: linear-gradient(to right,transparent,#000); }
+  .provider-hero > * { position: relative; min-width: 0; }
+  .provider-demo-label { display: flex; align-items: center; gap: 8px; color: var(--series); font-size: .825rem; font-weight: 680; margin-bottom: 7px; }
+  .provider-hero .provider-demo-label { color: var(--hero-accent); }
+  .provider-demo-label span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+  .provider-hero-description { color: #ccd5f4; margin-top: 6px; }
+  .provider-actions, .provider-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .provider-actions { margin-top: 17px; }
+  .provider-hero .hc-button-primary { border-color: #7198ff; }
+  .provider-hero :focus-visible { outline-color: var(--on-dark); }
+  .provider-snapshot { display: flex; align-items: start; gap: 10px; border-radius: var(--radius-tile); border: 1px solid #c8d8ff37; background: #141b42; padding: 11px 15px; }
+  .provider-snapshot svg { color: var(--hero-accent); flex: none; }
+  .provider-snapshot p { color: #c5d2f2; font-size: .8125rem; }
+  .provider-snapshot time { font-weight: 710; }
+  .provider-subheading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px; margin-bottom: 4px; }
+  .provider-metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .provider-metrics .hc-metric-value { font-size: clamp(1.2rem, 1.8vw, 1.625rem); }
+  .provider-metrics .hc-metric { min-height: 125px; }
+  .provider-section-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 14px; }
+  .provider-operations-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+  .provider-link { display: inline-flex; align-items: center; gap: 6px; color: var(--series); font-weight: 710; font-size: .875rem; width: fit-content; min-height: 34px; }
+  .provider-link:hover { text-decoration: underline; }
+  .provider-filters select { font-size: .875rem; }
+  .provider-table-filters { align-items: end; margin-block: 10px 14px; }
+  .provider-table-filters .hc-field { flex: 1 1 190px; min-width: 0; }
+  .provider-activity { list-style: none; padding: 0; margin-top: 10px; }
+  .provider-activity li + li { border-top: 1px solid var(--line); }
+  .provider-activity button, .provider-service { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; gap: 8px; padding: 8px 2px; text-align: start; color: var(--ink); font-size: .875rem; }
+  .provider-activity button strong { overflow-wrap: anywhere; }
+  .provider-activity button small { display: block; font-weight: 450; }
+  .provider-activity .hc-badge { flex: none; max-width: 45%; overflow-wrap: anywhere; }
+  .provider-health-summary { margin-top: 9px; color: var(--series); font-weight: 730; }
+  .provider-review-detail { display: grid; gap: 12px; justify-items: start; }
+  @media (max-width: 1240px) { .provider-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1030px) { .provider-section-grid, .provider-operations-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .provider-hero::before { display: none; }
+    .provider-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .provider-metrics .hc-metric { min-height: 107px; }
+    .provider-snapshot { padding: 8px 10px; }
+    .provider-link { min-height: 44px; }
+    .provider-dashboard .hc-table :is(th,td) { padding-inline: 5px; }
+    .provider-dashboard .hc-table .hc-badge { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+  }
+}

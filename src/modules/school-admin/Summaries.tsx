@@ -3,7 +3,7 @@ import type { SchoolDashboard } from '../../core/school-dashboard'
 import { MetricCard } from '../../shared/data-display/DataDisplay'
 import { useCopy } from '../../shared/i18n/i18n'
 import { Icon } from '../../shared/ui/Icon'
-import { adminPath } from './navigation'
+import { useSchoolAdminHref } from './navigation'
 
 function CampusDrawing() {
   return <svg className="campus-drawing" viewBox="0 0 590 190" fill="none" aria-hidden="true">
@@ -21,30 +21,31 @@ export function AttendanceHero({ data }: { data: SchoolDashboard }) {
   const previous = attendance(data.priorDay)
   const delta = current === null || previous === null ? null : current - previous
   const cells = [
-    [t('Present', 'উপস্থিত'), data.today.present],
-    [t('Late', 'বিলম্বে'), data.today.late],
-    [t('Absent', 'অনুপস্থিত'), data.today.absent],
+    [t('present'), data.today.present],
+    [t('late'), data.today.late],
+    [t('absent'), data.today.absent],
   ] as const
 
   return <section className="attendance-hero" aria-labelledby="attendance-today">
     <CampusDrawing />
     <div className="attendance-hero-copy">
-      <h2 id="attendance-today"><Icon name="attendance" />{t('Today’s attendance', 'আজকের উপস্থিতি')}</h2>
+      <h2 id="attendance-today"><Icon name="attendance" />{t('todaySAttendance')}</h2>
       <strong className="hero-value hc-number">{current === null ? '—' : decimal(current) + '%'}</strong>
-      {delta !== null && <p><span className="hero-change"><Icon name="trend" size={14} />{delta >= 0 ? '+' : ''}{decimal(delta)} {t('pp', 'পয়েন্ট')}</span>{t('vs previous school day', 'আগের স্কুল দিনের তুলনায়')}</p>}
+      {delta !== null && <p><span className="hero-change"><Icon name="trend" size={14} />{delta >= 0 ? '+' : ''}{decimal(delta)} {t('pp')}</span>{t('vsPreviousSchoolDay')}</p>}
     </div>
     <dl className="hero-counts">{cells.map(([label, count]) => <div key={label}><dt>{label}</dt><dd className="hc-number">{number(count)}</dd></div>)}</dl>
   </section>
 }
 
 export function SchoolMetrics({ data }: { data: SchoolDashboard }) {
+  const href = useSchoolAdminHref()
   const { t, number, decimal, money } = useCopy()
   const fees = feeTotals(data.fees)
   const students = data.today.present + data.today.late + data.today.absent
-  return <section className="dashboard-metrics" aria-label={t('School metrics', 'বিদ্যালয়ের পরিসংখ্যান')}>
-    <MetricCard title={t('Students', 'শিক্ষার্থী')} value={number(students)} caption={t('Across ' + number(data.sections) + ' sections', number(data.sections) + 'টি শাখায়')} icon="student" tone="green" to={adminPath + '/students'} />
-    <MetricCard title={t('Teachers', 'শিক্ষক')} value={number(data.teachers)} caption={t(number(data.onCampus) + ' on campus today', 'আজ ক্যাম্পাসে ' + number(data.onCampus) + ' জন')} icon="users" tone="blue" to={adminPath + '/teachers'} />
-    <MetricCard title={t('Fees collected', 'আদায় করা ফি')} value={money(fees.collected)} caption={<><b>{fees.percent === null ? '—' : decimal(fees.percent) + '%'}</b> {t('of December dues', 'ডিসেম্বরের ধার্যের')}</>} icon="wallet" tone="amber" to={adminPath + '/fees'} />
-    <MetricCard title={t('Admissions', 'ভর্তি')} value={number(data.admissions)} caption={t('Applications to review', 'পর্যালোচনার অপেক্ষায় আবেদন')} icon="clipboard" tone="purple" to={adminPath + '/admissions'} />
+  return <section className="dashboard-metrics" aria-label={t('schoolMetrics')}>
+    <MetricCard title={t('students')} value={number(students)} caption={t('acrossSections', { count: number(data.sections) })} icon="student" tone="green" to={href('students')} />
+    <MetricCard title={t('teachers')} value={number(data.teachers)} caption={t('teachersOnCampus', { count: number(data.onCampus) })} icon="users" tone="blue" to={href('teachers')} />
+    <MetricCard title={t('feesCollected')} value={money(fees.collected)} caption={<><b>{fees.percent === null ? '—' : decimal(fees.percent) + '%'}</b> {t('ofDecemberDues')}</>} icon="wallet" tone="amber" to={href('fees')} />
+    <MetricCard title={t('admissions')} value={number(data.admissions)} caption={t('applicationsToReview')} icon="clipboard" tone="purple" to={href('admissions')} />
   </section>
 }

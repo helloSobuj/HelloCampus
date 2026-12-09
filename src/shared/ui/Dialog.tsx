@@ -45,7 +45,7 @@ export function Dialog({ title, variant = 'dialog', onClose, children }: { title
     onCancel={(event) => { event.preventDefault(); onClose() }}
     onClick={(event) => { if (event.target === event.currentTarget) onClose() }}>
     <div className="hc-dialog-panel">
-      <header><h2 id={id}>{title}</h2><IconButton icon="close" label={t('Close', 'বন্ধ করুন')} onClick={onClose} /></header>
+      <header><h2 id={id}>{title}</h2><IconButton icon="close" label={t('close')} onClick={onClose} /></header>
       <div className="hc-dialog-body">{children}</div>
     </div>
   </dialog>

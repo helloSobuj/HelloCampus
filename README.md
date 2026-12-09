@@ -2,7 +2,7 @@
 
 Bangladesh-focused multi-tenant school management SaaS. Official domain: hellocampus.com.bd.
 
-**Status:** Phase 0 scaffold passed lead source review. Android native build and device testing remain pending SDK setup. The demo uses synthetic data.
+**Status:** Phase 1 School Admin visual baseline approved. The Phase 2 role foundation and Super Admin demo are ready for Lead Engineer review on the task branch. Android native build and device testing remain pending SDK setup.
 
 ## Start here
 1. Read [AGENTS.md](AGENTS.md), [context](docs/context.md), [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md), [Design.md](docs/Design.md).
@@ -34,7 +34,7 @@ npm ci
 npm run dev
 ```
 
-Open the [School Admin demo](http://localhost:5173/demo/school-admin) or the [component showcase](http://localhost:5173/showcase). The language button switches between English and Bangla. Use the school selector to compare the two synthetic school themes.
+Open the School Admin demo, Super Admin demo or component showcase. Use Account → Switch demo role to select a synthetic workspace. The school selector is available inside school workspaces. The language button switches between English and Bangla. [School Admin](http://localhost:5173/demo/school-admin) · [Super Admin](http://localhost:5173/superadmin) · [Showcase](http://localhost:5173/showcase)
 
 ```sh
 npm run typecheck

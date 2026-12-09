@@ -34,18 +34,22 @@ export function DataTable({ caption, columns, rows }: { caption: string; columns
 
 type Point = { id: string; label: string; value: number }
 
-export function TrendChart({ points, series, averageLabel }: { points: Point[]; series: string; averageLabel: string }) {
+export function TrendChart({ points, series, averageLabel, scale }: {
+  points: Point[]; series: string; averageLabel: string
+  scale?: { min: number; max: number; format: (value: number) => string }
+}) {
   const gradient = useId()
   const [selection, setSelection] = useState<string>()
   const { t, number, decimal } = useCopy()
-  const percent = (value: number) => decimal(value) + '%'
-  if (!points.length) return <p className="hc-caption">{t('No attendance records for this period.', 'এই সময়ে উপস্থিতির রেকর্ড নেই।')}</p>
+  const format = scale?.format ?? ((value: number) => decimal(value) + '%')
+  if (!points.length) return <p className="hc-caption">{t(scale ? 'noMatchingRows' : 'noAttendanceRecordsForThisPeriod')}</p>
 
   const active = points.find((point) => point.id === selection) ?? points[points.length - 1]!
   const lowest = Math.min(...points.map((point) => point.value))
-  const min = Math.min(85, Math.floor(lowest / 5) * 5)
+  const min = scale?.min ?? Math.min(85, Math.floor(lowest / 5) * 5)
+  const max = scale?.max ?? 100
   const average = points.reduce((sum, point) => sum + point.value, 0) / points.length
-  const y = (value: number) => 126 * (100 - value) / (100 - min)
+  const y = (value: number) => 126 * (max - value) / (max - min)
   const step = 700 / points.length
   const xy = points.map(({ value }, index) => ({ x: step * (index + 0.5), y: y(value) }))
   const first = xy[0]!
@@ -56,11 +60,11 @@ export function TrendChart({ points, series, averageLabel }: { points: Point[]; 
     const midpoint = (previous.x + point.x) / 2
     return line + ' C ' + midpoint + ' ' + previous.y + ' ' + midpoint + ' ' + point.y + ' ' + point.x + ' ' + point.y
   }, 'M ' + first.x + ' ' + first.y)
-  const ticks = [100, 100 - (100 - min) / 3, 100 - 2 * (100 - min) / 3, min]
+  const ticks = [max, max - (max - min) / 3, max - 2 * (max - min) / 3, min]
 
   return <figure className="hc-trend">
     <div className="hc-chart-grid">
-      <div className="hc-chart-axis" aria-hidden="true">{ticks.map((tick) => <span key={tick}>{number(Math.round(tick))}%</span>)}</div>
+      <div className="hc-chart-axis" aria-hidden="true">{ticks.map((tick) => <span key={tick}>{scale ? number(tick) : number(Math.round(tick)) + '%'}</span>)}</div>
       <div className="hc-plot">
         <svg viewBox="0 0 700 126" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id={gradient} x2="0" y2="1"><stop stopColor="var(--series)" stopOpacity=".22" /><stop offset="1" stopColor="var(--series)" stopOpacity=".01" /></linearGradient></defs>
@@ -70,27 +74,37 @@ export function TrendChart({ points, series, averageLabel }: { points: Point[]; 
           <path d={path} stroke="var(--series)" strokeWidth="2.8" fill="none" vectorEffect="non-scaling-stroke" />
           <path d={'M' + marker.x + ' ' + marker.y + 'V126'} stroke="var(--series)" opacity=".5" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
         </svg>
-        <span aria-hidden="true" className="hc-chart-marker" style={{ left: marker.x / 7 + '%', top: marker.y / 1.26 + '%' }}><b>{percent(active.value)}</b></span>
+        <span aria-hidden="true" className="hc-chart-marker" style={{ left: marker.x / 7 + '%', top: marker.y / 1.26 + '%' }}><b>{format(active.value)}</b></span>
       </div>
       <div className="hc-chart-dates" style={{ gridTemplateColumns: 'repeat(' + points.length + ', minmax(0, 1fr))' }}>
         {points.map((point) => <button type="button" key={point.id} aria-pressed={active.id === point.id}
-          aria-label={point.label + ', ' + percent(point.value)} onClick={() => setSelection(point.id)}>{point.label}</button>)}
+          aria-label={point.label + ', ' + format(point.value)} onClick={() => setSelection(point.id)}>{point.label}</button>)}
       </div>
       <div className="hc-chart-dates-mobile" aria-hidden="true"><span>{points[0]?.label}</span><span>{points[Math.floor(points.length / 2)]?.label}</span><span>{points.at(-1)?.label}</span></div>
     </div>
     <figcaption className="hc-chart-footer">
       <div className="hc-chart-legend"><span><i />{series}</span><span><i />{averageLabel}</span></div>
       <details className="hc-chart-details">
-        <summary>{t('Chart data', 'চার্টের তথ্য')}</summary>
-        <p className="hc-caption">{averageLabel} · {percent(average)}</p>
-        <div className="hc-chart-day-picker"><Select label={t('Highlight date', 'তারিখ হাইলাইট করুন')} value={active.id} onChange={(event) => setSelection(event.target.value)}>
-          {points.map((point) => <option value={point.id} key={point.id}>{point.label} · {percent(point.value)}</option>)}
+        <summary>{t('chartData')}</summary>
+        <p className="hc-caption">{averageLabel} · {scale ? decimal(average) : format(average)}</p>
+        <div className="hc-chart-day-picker"><Select label={t('highlightDate')} value={active.id} onChange={(event) => setSelection(event.target.value)}>
+          {points.map((point) => <option value={point.id} key={point.id}>{point.label} · {format(point.value)}</option>)}
         </Select></div>
-        <DataTable caption={series} columns={[t('Date', 'তারিখ'), series]}
-          rows={points.map((point) => ({ id: point.id, values: [point.label, percent(point.value)] }))} />
+        <DataTable caption={series} columns={[t('date'), series]}
+          rows={points.map((point) => ({ id: point.id, values: [point.label, format(point.value)] }))} />
       </details>
     </figcaption>
   </figure>
+}
+
+export function DistributionList({ rows, total }: {
+  rows: { id: string; label: string; count: number; value: string; detail?: string }[]; total: number
+}) {
+  return <dl className="hc-distribution">{rows.map(({ id, label, count, value, detail }) => <div key={id}>
+    <dt>{label}</dt><dd>{value}</dd>
+    <dd aria-hidden="true" className="hc-distribution-track"><span style={{ width: (total > 0 ? 100 * count / total : 0) + '%' }} /></dd>
+    {detail && <dd className="hc-caption">{detail}</dd>}
+  </div>)}</dl>
 }
 
 export function DonutSummary({ percent, label, legend, total }: { percent: number | null; label: string; legend: { label: string; value: string }[]; total: { label: string; value: string } }) {

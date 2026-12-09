@@ -34,3 +34,10 @@ Preparation branched from Phase 0 closeout `e69bf72a741e9f531074a34cd26baeecfe45
 ### Phase 1 closeout
 
 The Lead Engineer approved the design direction and technical foundation and the Project Owner approved the School Admin visual baseline at `7fccb74077384c5bce82d8eb5b8db947e04cd891`. The local and remote feature heads matched the approved commit. Main fast-forwarded from `e69bf72` to the reviewed commit without conflicts. Design.md v1.0 records the approved baseline.
+
+### HC-P2-001 — Implemented, pending Lead Engineer review
+
+- Phase 2 branched from the Phase 1 completion commit `95bfdea561ddbbc121c6330f8863965539418df2`. The role registry drives one workspace shell for Super Admin and the school roles. A school context must resolve its role and tenant before rendering. An invalid selection returns a recovery screen. Query keys include workspace scope, provider or tenant ID, role and actor ID. The typed translation catalogue supplies English and Bangla across both workspaces and the showcase.
+- `/superadmin` displays the synthetic provider snapshot with 24 schools, including 20 active and 4 inactive, 18,599 students, 23,993 user accounts and ৳1,80,500 monthly recurring revenue. Registrations, plan counts, revenue and growth derive from the same fixtures. Registration, ticket resolution and alert acknowledgement simulations update the provider session. School preferences use their own session state.
+- `npm run typecheck`, `npm run lint`, `npm test` (6 passed), production build and `npm run android:sync` passed. The synced Android index matches the web build by SHA-256. Native build and device verification remain pending the Android SDK.
+- Playwright verified English and Bangla, the role and tenant pickers, invalid context recovery, school-theme isolation, provider branding, navigation, chart counts, filter results, keyboard focus, and simulated actions. At 1440 × 900, 768 × 1024 and 390 × 844, fewer than 0.02% of School Admin pixels differed from the approved captures by more than 10 in any RGB channel. The provider also fit at 360 × 800. [Visual evidence](docs/Design.md#11-provider-workspace)

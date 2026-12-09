@@ -1,8 +1,12 @@
 import { createContext, useContext } from 'react'
-import type { Locale } from '../messages'
+import { resources } from './resources'
+import type { Locale, TranslationKey } from './resources'
 
-export type Localized = readonly [english: string, bangla: string]
 export const LocaleContext = createContext<{ locale: Locale; toggle: () => void }>({ locale: 'en', toggle: () => undefined })
+
+export function translate(locale: Locale, key: TranslationKey, values: Record<string, string> = {}) {
+  return resources[key][locale === 'en' ? 0 : 1].replace(/\{(\w+)\}/g, (placeholder, name: string) => values[name] ?? placeholder)
+}
 
 const numbers = {
   en: new Intl.NumberFormat('en-IN', { numberingSystem: 'latn' }),
@@ -15,9 +19,9 @@ const decimals = {
 
 export function useCopy() {
   const { locale, toggle } = useContext(LocaleContext)
-  const t = (en: string, bn: string) => locale === 'en' ? en : bn
+  const t = (key: TranslationKey, values?: Record<string, string>) => translate(locale, key, values)
   return {
-    locale, toggle, t, localize: (copy: Localized) => t(...copy),
+    locale, toggle, t,
     number: (value: number) => numbers[locale].format(value),
     decimal: (value: number) => decimals[locale].format(value),
     money: (value: number) => '৳' + numbers[locale].format(value),
