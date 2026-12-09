@@ -6,8 +6,9 @@
 | HC-P0-002 | Local frontend scaffold and tooling | Complete at d937622 | VS Code Codex |
 | HC-P0-003 | Review scaffold, build checks and structure | Lead source review passed | ChatGPT |
 | HC-P1-001 | Capture reference desktop/mobile screenshots and confirm tokens | Reviewed and approved at 693714b | Owner + lead |
-| HC-P1-002 | Implement reusable design tokens/components/app shell and School Admin reference | Implemented, pending visual approval | VS Code Codex |
-| HC-P2 | All role dashboards | Planned | Assigned later |
+| HC-P1-002 | Implement reusable design tokens/components/app shell and School Admin reference | Lead and owner approved at 7fccb74 | VS Code Codex |
+| HC-P2-001 | Multi-role foundation and Super Admin dashboard | Authorized for implementation | VS Code Codex |
+| HC-P2 | Remaining role dashboards | Planned | Assigned later |
 | HC-P3 | Module/plugin-store UI | Planned | Assigned later |
 | HC-P4 | Public website UI | Planned | Assigned later |
 | HC-P5 | Frontend QA and partner presentation | Planned | Assigned later |

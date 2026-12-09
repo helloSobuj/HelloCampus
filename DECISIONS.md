@@ -5,12 +5,13 @@
 | ADR-001 | Owner approved | GitHub canonical repository; ChatGPT leads, owner coordinates, VS Code Codex implements; Codex Cloud and ChatGPT Work support. Lovable is not primary. |
 | ADR-002 | Owner approved | Frontend-first; design system then all role dashboards, module/plugin UI, public websites, frontend approval, then backend. |
 | ADR-003 | Owner approved | React/TypeScript, Capacitor Android-first, managed Supabase/Postgres, Cloudflare hosting/R2, OpenRouter server-side; no local Supabase or Lovable Cloud. |
-| ADR-004 | Owner approved | Approved inspiration is ChatGPT Sites admin studio; reusable components, school theme, Tiro Bangla and native-style mobile. Exact tokens remain draft. |
+| ADR-004 | Owner approved | Approved inspiration is ChatGPT Sites admin studio. The School Admin visual baseline in Design.md v1.0 includes reusable components, school branding, Tiro Bangla and native-style mobile navigation. |
 | ADR-005 | Lead proposal | Vite + npm lockfile + Tailwind + TanStack Query + React Router; confirm compatible versions in scaffold and report deviations. |
 | ADR-006 | Lead decision | Root operational files and docs/ technical references; historical Lovable instructions archived; scoped branches and review before merge. |
 | ADR-007 | Lead decision | Typed mock adapters and synthetic data; frontend role/tenant/plugin switches for demo only, never proof of authorization. Real enforcement gated by backend phases. |
 | ADR-008 | Implemented for lead review | Pin the HC-P0-002 application dependencies and use Node.js 24 with npm 11. Keep Capacitor Core, CLI and Android at 8.6.3 with the template's API 36 compile target and temporary demo application ID. Pin the CLI's transitive `tar` to 8.1.5 to clear advisories in its 7.x dependency range. |
 | ADR-009 | Owner approved for Phase 1 implementation | Scope validated semantic theme values to the school shell. Use forest and lime in the primary fixture and an indigo school for comparison. Preserve the official provider artwork. Bundle Noto Sans Display and Tiro Bangla with their OFL notices. Draw the attendance hero motif as original SVG. Stack the analytics cards at constrained tablet widths to keep date and period labels readable. Visual approval remains pending. |
-| ADR-010 | Implemented for visual review | Daily attendance counts present and late roll calls. The chart average uses the arithmetic mean of the displayed school days. The fee ring divides collected fees by the sum of collected and outstanding fees. Zero totals render as unavailable. |
+| ADR-010 | Approved Phase 1 baseline | Daily attendance counts present and late roll calls. The chart average uses the arithmetic mean of the displayed school days. The fee ring divides collected fees by the sum of collected and outstanding fees. Zero totals render as unavailable. |
+| ADR-011 | Lead and owner approved | Design.md v1.0 closes Phase 1 at the reviewed app commit `7fccb74077384c5bce82d8eb5b8db947e04cd891`. |
 
 All material changes need explicit owner approval. No production deployment or database changes authorized by this record.

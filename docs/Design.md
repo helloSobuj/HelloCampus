@@ -2,7 +2,7 @@
 
 **Sequencing update (owner-approved, 9 December 2026):** Phase 0 initialization; Phase 1 shared design system; Phase 2 all role dashboards; Phase 3 module and plugin-store UI; Phase 4 public websites; Phase 5 complete interactive frontend review and partner presentation. Only after explicit frontend approval: Phase 6 managed Supabase foundation; Phase 7 authentication, RBAC/RLS and functional integrations; Phase 8 production readiness. During phases 0–5 use synthetic fixtures and typed mock adapters only; model tenant/role/plugin context for UX, not authorization. No live backend reads/writes, credentials, migrations, push delivery or payments. Architectural security and integration requirements below remain binding for backend and production stages.
 
-**Version 0.3 · 9 December 2026.** The lead approved the reference preparation at `693714b`. The School Admin baseline and component showcase are implemented and await visual approval.
+**Version 1.0 · 9 December 2026.** The Lead Engineer approved the design direction and technical foundation at `7fccb74077384c5bce82d8eb5b8db947e04cd891`. The Project Owner approved its School Admin visual baseline.
 
 ## 1. Authority and reference
 
@@ -113,7 +113,7 @@ Use role-scoped navigation configurations, not duplicated dashboard apps. Provid
 
 English and Bangla translations use resource keys, no hardcoded visible product copy. Render Bangla in Tiro Bangla; test long translated labels and mixed-script data. Use locale-aware BDT currency, dates and Asia/Dhaka business context. Support print-friendly layouts as required by the PRD. Establish stable TypeScript interfaces and mock service adapters; keep UI independent of eventual Supabase query implementation. No real children/guardian records, payment actions, push delivery or AI calls in the demo. Show explicit demo mode and simulate success/failure/empty/loading flows.
 
-## 9. Design-system implementation gate
+## 9. Phase 1 visual baseline
 
 [Phase 1 implementation plan and proposed folder architecture](Phase-1-plan.md). Begin HC-P1-002 after lead review. Compare the first implementation to the captured viewports and submit any intentional differences for owner visual review.
 
