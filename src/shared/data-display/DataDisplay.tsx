@@ -79,11 +79,14 @@ export function TrendChart({ points, series, averageLabel, scale, inspectPlot = 
             className="hc-chart-inspector" fill="transparent" onPointerEnter={(event) => { if (event.pointerType !== 'touch') setPreview(id) }}
             onPointerLeave={() => setPreview(undefined)} onClick={() => { setPreview(undefined); setSelection(id) }} />)}
         </svg>
-        <span aria-hidden="true" className="hc-chart-marker" style={{ left: marker.x / 7 + '%', top: marker.y / 1.26 + '%' }}><b>{format(active.value)}</b></span>
+        <span aria-hidden="true" className="hc-chart-marker" style={{ left: marker.x / 7 + '%', top: marker.y / 1.26 + '%' }}>{!inspectPlot && <b>{format(active.value)}</b>}</span>
+        {inspectPlot && (preview || selection) && <span role="tooltip" className="hc-chart-plot-tooltip school-chart-tooltip"
+          style={{ left: 'clamp(min(50%, 7rem), ' + marker.x / 7 + '%, max(50%, calc(100% - 7rem)))' }}>{active.label} ? {format(active.value)}</span>}
       </div>
       <div className="hc-chart-dates" style={{ gridTemplateColumns: 'repeat(' + points.length + ', minmax(0, 1fr))' }}>
         {points.map((point) => <button type="button" key={point.id} aria-pressed={active.id === point.id}
-          aria-label={point.label + ', ' + format(point.value)} onClick={() => setSelection(point.id)}>{point.label}</button>)}
+          aria-label={point.label + ', ' + format(point.value)} onFocus={inspectPlot ? () => setPreview(point.id) : undefined}
+          onBlur={inspectPlot ? () => setPreview(undefined) : undefined} onClick={() => setSelection(point.id)}>{point.label}</button>)}
       </div>
       <div className="hc-chart-dates-mobile" aria-hidden="true"><span>{points[0]?.label}</span><span>{points[Math.floor(points.length / 2)]?.label}</span><span>{points.at(-1)?.label}</span></div>
     </div>

@@ -153,7 +153,6 @@
 .school-column-control[data-active=true] .school-column-hit { fill: var(--analytics-blue); fill-opacity: .1; }
 .school-column-control:focus-visible { outline: none; }
 .school-column-control:focus-visible .school-column-hit { stroke: var(--analytics-blue); stroke-width: 2px; }
-.school-chart-readout { min-height: 2.6em; margin: 5px 0 3px; color: var(--muted); font-size: .82rem; }
 .school-score-bars { gap: 4px; }
 .school-score-bars li { display: block; }
 .school-score-bars button { display: grid; width: 100%; grid-template-columns: max-content minmax(0, 1fr) minmax(48px, max-content); align-items: center; gap: 9px; padding: 7px; min-height: 38px; text-align: start; border-radius: 7px; cursor: pointer; }
@@ -166,3 +165,25 @@
 @media (max-width: 760px) {
   .dashboard-final-row { grid-template-columns: minmax(0, 1fr); }
 }
+.school-column-plot, .school-score-bars li { position: relative; }
+.school-chart-tooltip {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  inline-size: max-content;
+  max-inline-size: min(14rem, calc(100% - 8px));
+  padding: 5px 9px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--ink) 15%, transparent);
+  font-size: .8125rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.school-tooltip-ring { max-inline-size: none; white-space: nowrap; }
+.school-tooltip-score { inset-block-start: auto; inset-block-end: 80%; }
+.hc-chart-marker { pointer-events: none; }

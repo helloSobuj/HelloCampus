@@ -74,3 +74,4 @@ Enabled direct plot inspection and selection on the overview analytics. Increase
 ### School Admin Blue Glow experiment
 
 Added an optional School Admin appearance with a floating switch and locally bundled Manrope. Verified keyboard and touch, Original restoration, tenant scope, Bangla, measured text contrast and the 320 px and 390 px mobile layouts.
+School Admin chart details moved from below-chart readouts to chart tooltips. Verified all seven overview graphs in Chrome.

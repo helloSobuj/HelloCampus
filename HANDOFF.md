@@ -49,3 +49,5 @@ The chart-interaction follow-up is ready for review at http://127.0.0.1:4173/dem
 Blue Glow theme experiment started from 7992b33. Existing untracked design assets preserved.
 
 Blue Glow is available from the floating switch on the School Admin dashboard at http://127.0.0.1:4173/demo/school-admin. Original remains the default. The switch remembers each school's choice within its browser session. The experiment uses the supplied tokens and shared workspace. Lint, 12 tests, typecheck, build, Android sync and Chrome verification passed. [Theme guidance](docs/Blue-Glow.md) · [Session log](logs/2026-12-09-school-admin-blue-glow-codex.md)
+School Admin chart tooltip follow-up started from a454cb2.
+School Admin overview graphs now show values in plot tooltips through hover, keyboard focus and touch. The preview remains http://127.0.0.1:4173/demo/school-admin. Lint, 12 tests, typecheck, build, Android asset sync and Chrome verification passed.

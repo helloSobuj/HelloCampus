@@ -27,39 +27,41 @@ function Columns({ columns, title, format, axisFormat = format, max, stacked = f
   const [preview, setPreview] = useState<string>()
   const active = columns.find(({ label }) => label === (preview ?? selected))
   const describe = ({ label, bars }: Column) => label + ' ? ' + bars.map((bar) => bar.label + ' ' + format(bar.value)).join(' ? ')
+  const activeIndex = active ? columns.indexOf(active) : 0
   const step = 350 / columns.length
   return <figure className="school-columns">
-    <svg viewBox="0 0 400 152" role="group" aria-label={title}>
-      {[0, 1, 2, 3, 4].map((tick) => {
-        const y = 11 + tick * 29
-        return <g key={tick} aria-hidden="true"><text x="38" y={y + 3} textAnchor="end">{axisFormat(max * (4 - tick) / 4)}</text>
-          <line x1="46" x2="396" y1={y} y2={y} /></g>
-      })}
-      {columns.map(({ label, bars }, index) => {
-        const x = 46 + step * (index + .5)
-        const width = Math.min(21, step / (stacked ? 2 : bars.length + 1))
-        let baseline = 127
-        const toggle = () => setSelected((current) => current === label ? undefined : label)
-        return <g key={label} className="school-column-control" role="button" tabIndex={0} aria-pressed={selected === label}
-          aria-label={describe({ label, bars })} data-active={active?.label === label}
-          onPointerEnter={(event) => { if (event.pointerType !== 'touch') setPreview(label) }} onPointerLeave={() => setPreview(undefined)}
-          onFocus={() => setPreview(label)} onBlur={() => setPreview(undefined)} onClick={toggle}
-          onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle() } }}>
-          <rect className="school-column-hit" x={46 + index * step} y="10" width={step} height="141" rx="5" aria-hidden="true" />
-          {bars.map((bar, series) => {
-            const height = 116 * bar.value / max
-            const left = stacked ? x - width / 2 : x + (series - bars.length / 2) * width
-            const y = (stacked ? baseline : 127) - height
-            if (stacked) baseline = y
-            return <rect key={bar.label} aria-hidden="true" x={left} y={y} width={width - (stacked ? 0 : 3)} height={height} rx={stacked ? 0 : 4} fill={bar.color}>
-              <title>{label + ' · ' + bar.label + ' ' + format(bar.value)}</title>
-            </rect>
-          })}
-          <text aria-hidden="true" x={x} y="143" textAnchor="middle">{label}</text>
-        </g>
-      })}
-    </svg>
-    <figcaption><p className="school-chart-readout" aria-live="polite">{active ? describe(active) : t('selectChartValue')}</p><details className="hc-chart-details"><summary>{t('chartData')}</summary>
+    <div className="school-column-plot">
+      <svg viewBox="0 0 400 152" role="group" aria-label={title}>
+        {[0, 1, 2, 3, 4].map((tick) => {
+          const y = 11 + tick * 29
+          return <g key={tick} aria-hidden="true"><text x="38" y={y + 3} textAnchor="end">{axisFormat(max * (4 - tick) / 4)}</text>
+            <line x1="46" x2="396" y1={y} y2={y} /></g>
+        })}
+        {columns.map(({ label, bars }, index) => {
+          const x = 46 + step * (index + .5)
+          const width = Math.min(21, step / (stacked ? 2 : bars.length + 1))
+          let baseline = 127
+          const toggle = () => setSelected((current) => current === label ? undefined : label)
+          return <g key={label} className="school-column-control" role="button" tabIndex={0} aria-pressed={selected === label}
+            aria-label={describe({ label, bars })} data-active={active?.label === label}
+            onPointerEnter={(event) => { if (event.pointerType !== 'touch') setPreview(label) }} onPointerLeave={() => setPreview(undefined)}
+            onFocus={() => setPreview(label)} onBlur={() => setPreview(undefined)} onClick={toggle}
+            onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle() } }}>
+            <rect className="school-column-hit" x={46 + index * step} y="10" width={step} height="141" rx="5" aria-hidden="true" />
+            {bars.map((bar, series) => {
+              const height = 116 * bar.value / max
+              const left = stacked ? x - width / 2 : x + (series - bars.length / 2) * width
+              const y = (stacked ? baseline : 127) - height
+              if (stacked) baseline = y
+              return <rect key={bar.label} aria-hidden="true" x={left} y={y} width={width - (stacked ? 0 : 3)} height={height} rx={stacked ? 0 : 4} fill={bar.color} />
+            })}
+            <text aria-hidden="true" x={x} y="143" textAnchor="middle">{label}</text>
+          </g>
+        })}
+      </svg>
+      {active && <span role="tooltip" className="school-chart-tooltip" style={{ left: 'clamp(min(50%, 7rem), ' + (46 + step * (activeIndex + .5)) / 4 + '%, max(50%, calc(100% - 7rem)))' }}>{describe(active)}</span>}
+    </div>
+    <figcaption><details className="hc-chart-details"><summary>{t('chartData')}</summary>
       <ul aria-label={title}>{columns.map(({ label, bars }) =>
         <li key={label}>{label} · {bars.map((bar) => bar.label + ' ' + format(bar.value)).join(' · ')}</li>)}</ul>
     </details></figcaption>
@@ -104,12 +106,13 @@ function FeeStatus({ data, school }: { data: SchoolDashboard; school: ReturnType
         })}
       </svg>
       <div className="dashboard-fee-value" aria-live="polite">
-        <strong>{active ? number(active.count) : decimal(fees.percent ?? 0) + '%'}</strong>
-        <span>{active ? t(active.key) : t('collected')}</span>
+        <strong>{decimal(fees.percent ?? 0)}%</strong>
+        <span>{t('collected')}</span>
       </div>
+      {active && <span role="tooltip" className="school-chart-tooltip school-tooltip-ring">{t(active.key)} ? {number(active.count)} ? {decimal(100 * active.count / school.invoices.length)}%</span>}
     </div>
     <div className="school-fee-options">{items.map(({ key, color, count }) =>
-      <button type="button" key={key} aria-pressed={selected === key} onClick={() => setSelected(selected === key ? undefined : key)}>
+      <button type="button" key={key} aria-pressed={selected === key} onFocus={() => setPreview(key)} onBlur={() => setPreview(undefined)} onClick={() => setSelected(selected === key ? undefined : key)}>
         <i style={{ background: color }} /><strong>{number(count)}</strong><span>{t(key)}</span>
       </button>)}</div>
     <p className="hc-caption school-fee-amount">{t('collected')} {money(fees.collected)} · {t('outstanding')} {money(fees.outstanding)}</p>
@@ -169,17 +172,15 @@ export function OverviewAnalytics({ data, school }: { data: SchoolDashboard; sch
       <Card><ChartTitle title={t('averageScoreByClass')} icon="trend" />
         <ul className="dashboard-bars school-score-bars">{groups.map(([grade, { male, female, marks }]) => {
           const average = marks / (male + female)
-          return <li key={grade}><button type="button" aria-pressed={scoreSelection === grade} data-active={activeScore?.[0] === grade}
+          const detail = t('classScoreDetails', { grade: number(grade), count: number(male + female), score: decimal(average) + '%' })
+          return <li key={grade}><button type="button" aria-label={detail} aria-pressed={scoreSelection === grade} data-active={activeScore?.[0] === grade}
             onPointerEnter={(event) => { if (event.pointerType !== 'touch') setScorePreview(grade) }} onPointerLeave={() => setScorePreview(undefined)}
             onFocus={() => setScorePreview(grade)} onBlur={() => setScorePreview(undefined)}
             onClick={() => setScoreSelection((current) => current === grade ? undefined : grade)}>
             <span>{t('class')} {number(grade)}</span><span className="dashboard-bar-track" aria-hidden="true"><span style={{ width: average + '%' }} /></span>
-            <strong>{decimal(average)}%</strong></button></li>
-        })}</ul>
-        <p className="school-chart-readout" aria-live="polite">{activeScore ? t('classScoreDetails', {
-          grade: number(activeScore[0]), count: number(activeScore[1].male + activeScore[1].female),
-          score: decimal(activeScore[1].marks / (activeScore[1].male + activeScore[1].female)) + '%',
-        }) : t('selectChartValue')}</p></Card>
+            <strong>{decimal(average)}%</strong></button>
+            {activeScore?.[0] === grade && <span role="tooltip" className="school-chart-tooltip school-tooltip-score">{detail}</span>}</li>
+        })}</ul></Card>
       <Card><ChartTitle title={t('gradeDistribution')} icon="clipboard" />
         <Columns title={t('gradeDistribution')} max={ceiling(distribution, 40)} format={number}
           columns={bands.map(({ label }, index) => ({ label, bars: [{ label: t('students'), value: distribution[index]!, color: sky }] }))} /></Card>
