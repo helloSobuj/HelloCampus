@@ -55,3 +55,8 @@ The Lead Engineer approved commit `acb78918f30ccc3ffe158fdd2ad9580f28663f75` and
 
 - The roster keeps its desktop columns and shows name, photo, class, roll and attendance in a compact layout on narrow screens. Each name and photo opens a school-scoped demo profile with room, attendance and term results. Portraits are generated demo assets.
 - Passed `npm run typecheck`, `npm run lint`, `npm test` (10 tests) and `npm run build`. Chromium checks at 1440 and 360 px covered link activation, reload, browser Back, rejection of a profile ID from another school and localized roll search in Bangla.
+
+## HC-P2-004 — School Admin teacher roster and profiles
+
+- Added a searchable, subject-filtered roster with generated demo portraits. Teacher names and photos open profiles for the current school with subjects and assigned sections from the academic fixtures.
+- Passed `npm run typecheck`, `npm run lint`, `npm test` (10 tests) and `npm run build`. Chromium checks at 1440 and 360 px covered photos, both profile link targets, reload, Back, school isolation, Bangla search, subject filtering and the Students roster.

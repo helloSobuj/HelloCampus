@@ -16,6 +16,7 @@ import { ActivityFeed, EventsFeed } from './Feeds'
 import { adminNavigation, useSchoolAdminHref } from './navigation'
 import { AttendanceHero, SchoolMetrics } from './Summaries'
 import { Students } from './Students'
+import { Teachers } from './Teachers'
 import './dashboard.css'
 
 function DashboardContent({ data }: { data: SchoolDashboard }) {
@@ -47,6 +48,9 @@ function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme
   switch (module) {
     case 'students':
       content = <Students tenantId={tenantId} data={data} />
+      break
+    case 'teachers':
+      content = <Teachers tenantId={tenantId} data={data} />
       break
     case 'attendance':
       content = <><AttendanceAnalytics data={data} /><Card><DataTable caption={t('dailyRollCalls')}

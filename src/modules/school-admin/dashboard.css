@@ -34,8 +34,8 @@
   .dashboard-feed .event-date { display: grid; place-items: center; margin: 0; flex: none; width: 36px; min-height: 36px; border-radius: 7px; background: var(--series-soft); line-height: 1; color: var(--series); }
   .event-date strong { font-size: 1rem; }
   .event-date small { font-size: .65rem; }
-  .student-filters { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; align-items: end; margin-bottom: 12px; }
-  .student-filters .hc-select select { width: 100%; min-height: 40px; }
+  .roster-filters { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; align-items: end; margin-bottom: 12px; }
+  .roster-filters .hc-select select { width: 100%; min-height: 40px; }
   @media (max-width: 1020px) {
     .dashboard > .dashboard-pair:not(.dashboard-feeds) { grid-template-columns: minmax(0, 1fr); }
   }
@@ -58,33 +58,34 @@
     .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
     .dashboard-pair { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .dashboard-card-link, .dashboard-chart .hc-select select { min-height: 44px; }
-    .student-filters { grid-template-columns: minmax(0, 1fr); }
-    .student-filters .hc-select select { min-height: 44px; }
+    .roster-filters { grid-template-columns: minmax(0, 1fr); }
+    .roster-filters .hc-select select { min-height: 44px; }
   }
 }
 
 @layer components {
-  .student-roster { container-type: inline-size; }
-  .student-roster .hc-table :is(th, td) { vertical-align: middle; overflow-wrap: normal; }
+  :is(.student-roster, .teacher-roster) { container-type: inline-size; }
+  :is(.student-roster, .teacher-roster) .hc-table :is(th, td) { vertical-align: middle; overflow-wrap: normal; }
   .student-roster .hc-table :is(th, td):first-child { width: 30%; }
-  .student-link { display: inline-flex; min-height: 48px; align-items: center; gap: 10px; color: var(--series); }
-  .student-link :is(strong, small) { display: block; overflow-wrap: anywhere; }
-  .student-link:hover strong { text-decoration: underline; }
-  .student-link small { display: none; color: var(--muted); font-weight: 500; }
-  .student-photo { display: grid; place-items: center; flex: none; width: 40px; height: 40px; overflow: hidden;
+  .roster-link { display: inline-flex; min-height: 48px; align-items: center; gap: 10px; color: var(--series); }
+  .roster-link :is(strong, small) { display: block; overflow-wrap: anywhere; }
+  .roster-link:hover strong { text-decoration: underline; }
+  .roster-link small { display: none; color: var(--muted); font-weight: 500; }
+  .roster-photo { display: grid; place-items: center; flex: none; width: 40px; height: 40px; overflow: hidden;
     border-radius: 50%; background: var(--series-soft); color: var(--series); }
-  .student-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .student-profile-heading { display: flex; align-items: center; gap: 14px; }
-  .student-profile-heading .student-photo { width: 72px; height: 72px; }
-  .student-profile-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 16px; margin-top: 18px; }
-  .student-profile-details div { border-top: 1px solid var(--line); padding-top: 8px; }
-  .student-profile-details dt { color: var(--muted); font-size: .875rem; }
-  .student-profile-details dd { margin: 4px 0 0; font-weight: 700; }
+  .roster-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .roster-profile-heading { display: flex; align-items: center; gap: 14px; }
+  .roster-profile-heading .roster-photo { width: 72px; height: 72px; }
+  .roster-profile-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 16px; margin-top: 18px; }
+  .roster-profile-details div { border-top: 1px solid var(--line); padding-top: 8px; }
+  .roster-profile-details dt { color: var(--muted); font-size: .875rem; }
+  .roster-profile-details dd { margin: 4px 0 0; font-weight: 700; }
 
   @container (max-width: 640px) {
     .student-roster .hc-table :is(th, td):not(:first-child, :nth-child(5)) { display: none; }
     .student-roster .hc-table :is(th, td):first-child { width: auto; }
     .student-roster .hc-table :is(th, td):nth-child(5) { text-align: end; }
-    .student-link small { display: block; }
+    .teacher-roster .hc-table :is(th, td):nth-child(2) { display: none; }
+    .roster-link small { display: block; }
   }
 }
