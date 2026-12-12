@@ -81,3 +81,5 @@ The School Admin analytics redesign migrated all seven overview plots to Rechart
 Fixed the School Admin day theme so chart cards and tooltips stay light with a dark system preference.
 
 Applied the Manrope and Fraunces pairing to School Admin English typography. Chrome verified both themes, 1440 and 390 px layouts, the font selector, and Bangla typography.
+
+Updated the School Admin roster with guardian, attendance and fee data, synthetic portraits and readable IDs, plus profile, edit and confirmed removal controls.

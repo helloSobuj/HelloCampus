@@ -63,3 +63,7 @@ The School Admin charts now inherit the dashboard color scheme. Chrome confirmed
 School Admin English typography update started from d91ecac.
 
 School Admin now uses Manrope for English UI text and Fraunces for headings in Original and Blue Glow. Settings retains the Manrope-only preview for Original. See [the typography session log](logs/2026-12-13-school-admin-fonts-codex.md).
+
+School Admin roster table update started from 407e3ee.
+
+The School Admin roster now shows photo, name, ID, class and section, guardian, attendance, fees, daily status, and row actions. Edit and confirmed removal apply to the mounted demo roster. See [the roster session log](logs/2026-12-13-school-admin-roster-codex.md).
