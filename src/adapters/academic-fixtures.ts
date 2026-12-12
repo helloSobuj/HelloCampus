@@ -29,15 +29,19 @@ export function makeAcademicFixture(school: DemoSchool): AcademicFixture {
   const third: Section = { id: tenant + ':section:third', grade: dhaka ? 7 : 6, letter: 'a', room: dhaka ? 107 : 112, teacherId: schoolActorId(tenant, 'school-admin') + ':sample-teacher' }
   const sections = [home, second, third]
   const names = dhaka ? dhakaStudents : meghnaStudents
-  const students = sections.flatMap((section, index) => names.map((name, roll): Student => ({
-    id: section.id + ':student:' + (roll + 1), sectionId: section.id,
-    name: names[(roll + index * 3) % names.length] ?? name, roll: roll + 1,
-    status: roll === 7 || (index === 0 && roll === 6) ? 'absent' : index < 2 && roll === 5 ? 'late' : 'present',
-    results: {
-      currentTerm: 66 + index * 4 + (roll * 7 + (dhaka ? 0 : 3)) % 22,
-      previousTerm: 62 + index * 3 + (roll * 7 + (dhaka ? 0 : 3)) % 22,
-    },
-  })))
+  const students = sections.flatMap((section, index) => names.map((_, roll): Student => {
+    const name = names[(roll + index * 3) % names.length]!
+    return {
+      id: section.id + ':student:' + (roll + 1), sectionId: section.id,
+      name, roll: roll + 1,
+      photoUrl: '/student-portraits/' + name.slice('student'.length).toLowerCase() + '.webp',
+      status: roll === 7 || (index === 0 && roll === 6) ? 'absent' : index < 2 && roll === 5 ? 'late' : 'present',
+      results: {
+        currentTerm: 66 + index * 4 + (roll * 7 + (dhaka ? 0 : 3)) % 22,
+        previousTerm: 62 + index * 3 + (roll * 7 + (dhaka ? 0 : 3)) % 22,
+      },
+    }
+  }))
   const time = (day: string, clock: string) => day + 'T' + clock + ':00+06:00'
   const nextDay = '2026-12-08'
   const lessons: Lesson[] = [
