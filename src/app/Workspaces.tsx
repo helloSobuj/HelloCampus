@@ -111,7 +111,7 @@ export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent 
       heading: definition.heading, icon: 'school',
       appearance: isBlueGlow ? 'blue-glow' : undefined,
       theme: isBlueGlow ? {} : { ...schoolTheme({ ...school.colors, ...(accent ? { accent } : {}) }),
-        ...(isAdmin && englishFont === 'manrope' ? { '--font-en': 'Manrope Variable, Tiro Bangla, system-ui, sans-serif' } : {}) },
+        ...(isAdmin && englishFont === 'manrope' ? { '--font-heading-en': 'var(--font-en)' } : {}) },
       ...(isAdmin ? { schoolMark: school.id === 'dhaka' ? { image: dhakaSchoolLogo, initials: 'DM' } : { initials: 'MM' },
         session: demoAcademicSession } : {}),
       contextPicker: isAdmin ? undefined : { label: 'switchSchool', options: demoSchools, selected: context.tenantId, select: (id) => {

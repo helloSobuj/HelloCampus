@@ -79,3 +79,5 @@ School Admin chart details moved from below-chart readouts to chart tooltips. Ve
 The School Admin analytics redesign migrated all seven overview plots to Recharts. Chrome confirmed keyboard tooltips for all seven, mobile touch on a class chart, the attendance period filter, Bangla, and Blue Glow. Typecheck, lint, 12 tests, build and Android asset sync passed.
 
 Fixed the School Admin day theme so chart cards and tooltips stay light with a dark system preference.
+
+Applied the Manrope and Fraunces pairing to School Admin English typography. Chrome verified both themes, 1440 and 390 px layouts, the font selector, and Bangla typography.

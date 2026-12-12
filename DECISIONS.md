@@ -27,3 +27,5 @@ All material changes need explicit owner approval. No production deployment or d
 - 2026-12-13: School Admin analytics uses Recharts and Lucide. Chart cards follow system light or dark preferences independently of the existing dashboard theme switch.
 
 - 2026-12-13: School Admin charts inherit the dashboard color scheme. This replaces the earlier decision to let charts follow the system preference independently.
+
+- 2026-12-13: School Admin defaults to Manrope for English UI text and Fraunces for headings in both themes. Original keeps its per-school Manrope-only preview.

@@ -98,6 +98,20 @@
   font-weight: 200 800;
   font-display: swap;
 }
+@font-face {
+  font-family: "Fraunces Variable";
+  src: url("@fontsource-variable/fraunces/files/fraunces-latin-standard-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.hc-school-identity {
+  --font-en: "Manrope Variable", "Tiro Bangla", system-ui, sans-serif;
+  --font-heading-en: "Fraunces Variable", "Tiro Bangla", Georgia, serif;
+}
+.hc-school-identity :is(h1, h2, h3):lang(en) {
+  font-family: var(--font-heading-en);
+}
 .school-analytics {
   display: grid;
   gap: 14px;

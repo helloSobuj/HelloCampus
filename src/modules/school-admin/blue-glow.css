@@ -83,7 +83,6 @@
   --radius-control: 18.4px;
   --radius-tile: 20.4px;
   --radius-card: 22.4px;
-  --font-en: "Manrope Variable", "Tiro Bangla", ui-sans-serif, system-ui, sans-serif;
   --glow-shadow-card: 0 1px 2px oklch(0.4 0.05 250 / 0.04), 0 8px 24px -12px oklch(0.4 0.08 250 / 0.12);
   --glow-shadow-hero: 0 16px 40px -28px oklch(0.43 0.22 251 / .64);
   --glow-layout-gap: clamp(16px, 2vw, 24px);

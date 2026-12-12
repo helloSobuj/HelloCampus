@@ -59,3 +59,7 @@ The seven Recharts plots are ready at http://127.0.0.1:5173/demo/school-admin. C
 School Admin day chart palette fix started from dd2dd75.
 
 The School Admin charts now inherit the dashboard color scheme. Chrome confirmed white chart surfaces in Original and Blue Glow with the system set to dark. See [the session log](logs/2026-12-13-school-admin-day-charts-codex.md).
+
+School Admin English typography update started from d91ecac.
+
+School Admin now uses Manrope for English UI text and Fraunces for headings in Original and Blue Glow. Settings retains the Manrope-only preview for Original. See [the typography session log](logs/2026-12-13-school-admin-fonts-codex.md).

@@ -87,7 +87,7 @@ function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme
         {theme.isBlueGlow && <p className="hc-caption">{t('originalThemeSettings')}</p>}
         <ThemeAccentForm value={theme.accent} onChange={theme.change} />
         <Select label={t('englishFont')} value={theme.englishFont} onChange={(event) => theme.changeFont(event.target.value === 'manrope' ? 'manrope' : 'default')}>
-          <option value="default">Noto Sans Display</option><option value="manrope">Manrope</option>
+          <option value="default">Manrope + Fraunces</option><option value="manrope">Manrope</option>
         </Select>
       </Card>
       break
