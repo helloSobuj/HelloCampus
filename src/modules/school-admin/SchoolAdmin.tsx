@@ -3,7 +3,7 @@ import { TeacherRollCall } from './OverviewDetails'
 import { OverviewAnalytics } from './OverviewAnalytics'
 import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { schoolDashboardService } from '../../adapters/school-dashboard'
 import { feeTotals } from '../../core/school-dashboard'
 import type { SchoolDashboard } from '../../core/school-dashboard'
@@ -12,12 +12,11 @@ import type { SchoolWorkspace } from '../../core/workspace'
 import { DataTable } from '../../shared/data-display/DataDisplay'
 import { useCopy } from '../../shared/i18n/i18n'
 import { ThemeAccentForm } from '../../shared/theme/ThemeAccentForm'
-import { Icon } from '../../shared/ui/Icon'
-import { Badge, Button, Card, Feedback, Select } from '../../shared/ui/Primitives'
+import { Button, Card, Feedback, Select } from '../../shared/ui/Primitives'
 import { AttendanceAnalytics } from './Analytics'
 import { Attendance } from './Attendance'
 import { ActivityFeed, EventsFeed } from './Feeds'
-import { adminNavigation, useSchoolAdminHref } from './navigation'
+import { adminNavigation } from './navigation'
 import { AttendanceHero, SchoolMetrics } from './Summaries'
 import { Students } from './Students'
 import { Teachers } from './Teachers'
@@ -40,7 +39,6 @@ function DashboardContent({ data, tenantId }: { data: SchoolDashboard; tenantId:
 type ThemePreview = { accent: string; change: (color: string) => void; englishFont: 'default' | 'manrope'; isBlueGlow: boolean; changeFont: (font: 'default' | 'manrope') => void }
 
 function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme: ThemePreview; tenantId: string }) {
-  const href = useSchoolAdminHref()
   const { module } = useParams()
   const { t, number, date, money } = useCopy()
   const entry = adminNavigation.modules.find(({ id }) => module === id)
@@ -97,8 +95,10 @@ function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme
   }
 
   return <div className="dashboard">
-    <Link className="dashboard-card-link" to={href()}><Icon name="arrow" />{t('backToOverview')}</Link>
-    <header className="dashboard-heading"><h1>{label}</h1><Badge>{t('demo')}</Badge></header>
+    <header className={'dashboard-heading' + (module === 'students' ? ' dashboard-heading-compact' : '')}>
+      <h1>{label}</h1>
+      {module === 'students' && <Button variant="primary">{t('addStudent')}</Button>}
+    </header>
     {content}
   </div>
 }

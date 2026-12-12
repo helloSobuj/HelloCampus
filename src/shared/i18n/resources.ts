@@ -64,6 +64,7 @@ export const resources = {
   noClassTeacher: ["No class teacher assigned", "শ্রেণিশিক্ষক নির্ধারিত নেই"],
   schoolAttendanceHistory: ["School-wide attendance history", "বিদ্যালয়ের উপস্থিতির ইতিহাস"],
   studentProfile: ["Student profile", "শিক্ষার্থীর প্রোফাইল"],
+  addStudent: ["Add Student", "শিক্ষার্থী যোগ করুন"],
   studentUnavailable: ["Student unavailable in this school", "এই বিদ্যালয়ে শিক্ষার্থীকে পাওয়া যায়নি"],
   teacherProfile: ["Teacher profile", "শিক্ষকের প্রোফাইল"],
   teacherUnavailable: ["Teacher unavailable in this school", "এই বিদ্যালয়ে শিক্ষককে পাওয়া যায়নি"],
