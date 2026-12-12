@@ -84,7 +84,9 @@
 
 @layer components {
   .attendance-toolbar { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .attendance-toolbar > .hc-select { min-width: 0; }
+  .attendance-toolbar { flex-wrap: wrap; }
+  .attendance-toolbar h1 { flex: 1 0 100%; }
+  .attendance-class-pills, .attendance-status-filter > svg, .attendance-status-buttons, .attendance-section-short { display: none; }
   .attendance-toolbar :is(select, input) { min-height: 44px; min-width: 0; width: 100%; }
   .attendance-toolbar .attendance-date { width: 148px; }
   .attendance-download { position: relative; flex: none; }
@@ -134,13 +136,29 @@
     .attendance-layout { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 760px) {
-    .attendance-toolbar { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr) minmax(0, 1fr) 44px; gap: 4px; }
-    .attendance-toolbar .attendance-date { width: 100%; padding-inline: 4px; }
-    .attendance-toolbar .hc-select select { padding-inline: 5px 15px; font-size: .875rem; text-overflow: ellipsis; }
-    .attendance-toolbar .hc-select svg { inset-inline-end: 4px; width: 11px; }
-  }
-  @media (max-width: 535px) {
-    .attendance-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
-    .attendance-radios { justify-content: space-between; }
+    .attendance-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px; gap: 9px 4px; }
+    .attendance-toolbar h1 { grid-area: 1 / 1 / 2 / 2; }
+    .attendance-toolbar .attendance-date { grid-area: 1 / 1 / 2 / -1; justify-self: end; width: 132px; border-radius: 22px; padding-inline: 10px; font-size: .875rem; }
+    .attendance-class-select { display: none; }
+    .attendance-class-pills { display: flex; align-items: center; gap: 5px; overflow-x: auto; min-width: 0; }
+    .attendance-class-pills button { min-height: 44px; flex: none; padding: 0 9px; font-size: .8125rem; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+    .attendance-class-pills button[aria-pressed="true"] { color: var(--series); font-weight: 700; background: var(--series-soft); border-radius: 22px; }
+    .attendance-status-filter { display: grid; place-items: center; position: relative; height: 44px; border: 1px solid var(--control-border); border-radius: var(--radius-control); }
+    .attendance-status-filter[data-filtered="true"] { background: var(--series-soft); color: var(--series); }
+    .attendance-status-filter > svg { display: block; }
+    .attendance-status-filter .hc-select { position: absolute; inset: 0; opacity: 0; }
+    .attendance-status-filter:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .attendance-download { justify-self: end; }
+    .attendance-radios, .attendance-section-full { display: none; }
+    .attendance-section-short { display: inline; }
+    .attendance-row { gap: 0 5px; padding: 8px; }
+    .attendance-row .attendance-person { gap: 6px; }
+    .attendance-row .roster-photo { width: 34px; height: 34px; }
+    .attendance-row .attendance-person strong { font-size: .875rem; }
+    .attendance-row .attendance-person small { font-size: .72rem; line-height: 1.3; }
+    .attendance-status-buttons { display: flex; flex-wrap: nowrap; }
+    .attendance-status-buttons button { display: grid; place-items: center; width: clamp(32px, 10vw, 44px); min-height: 44px; }
+    .attendance-status-buttons span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--canvas); color: var(--muted); }
+    .attendance-status-buttons button[aria-pressed="true"] span { background: var(--attendance-tone); color: white; }
   }
 }

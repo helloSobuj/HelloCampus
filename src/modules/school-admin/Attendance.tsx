@@ -111,16 +111,27 @@ export function Attendance({ tenantId }: { tenantId: string }) {
 
   return <>
     <div className="attendance-toolbar">
-      <Select label={t('class')} aria-label={t('class')} value={selected?.id ?? 'all'} onChange={(event) => filter('section', event.target.value)}>
-        <option value="all">{t('allClasses')}</option>
-        {sections.map((section) => <option key={section.id} value={section.id}>{sectionLabel(section, 'compactSection')}</option>)}
-      </Select>
+      <h1>{t('attendance')}</h1>
       <input className="hc-input attendance-date" aria-label={t('date')} type="date" value={day}
         onChange={(event) => { if (event.target.value) filter('day', event.target.value) }} />
-      <Select label={t('status')} aria-label={t('status')} value={statusFilter} onChange={(event) => filter('status', event.target.value)}>
-        <option value="all">{t('allStatuses')}</option>
-        {statuses.map((status) => <option key={status} value={status}>{t(status)}</option>)}
-      </Select>
+      <div className="attendance-class-select">
+        <Select label={t('class')} aria-label={t('class')} value={selected?.id ?? 'all'} onChange={(event) => filter('section', event.target.value)}>
+          <option value="all">{t('allClasses')}</option>
+          {sections.map((section) => <option key={section.id} value={section.id}>{sectionLabel(section, 'compactSection')}</option>)}
+        </Select>
+      </div>
+      <div className="attendance-class-pills" role="group" aria-label={t('class')}>
+        <button type="button" aria-pressed={!selected} onClick={() => filter('section', 'all')}>{t('attendanceAllClassesShort')}</button>
+        {sections.map((section) => <button key={section.id} type="button" aria-label={sectionLabel(section)}
+          aria-pressed={selected?.id === section.id} onClick={() => filter('section', section.id)}>{sectionLabel(section, 'compactSection')}</button>)}
+      </div>
+      <div className="attendance-status-filter" data-filtered={statusFilter !== 'all'}>
+        <Icon name="filter" />
+        <Select label={t('status')} aria-label={t('status')} value={statusFilter} onChange={(event) => filter('status', event.target.value)}>
+          <option value="all">{t('allStatuses')}</option>
+          {statuses.map((status) => <option key={status} value={status}>{t(status)}</option>)}
+        </Select>
+      </div>
       <details className="attendance-download" open={downloadsOpen} onToggle={(event) => setDownloadsOpen(event.currentTarget.open)}>
         <summary id="attendance-download" className="hc-button hc-button-secondary hc-icon-button"
           aria-label={t('downloadAttendance')} title={t('downloadAttendance')}><Icon name="download" /></summary>
@@ -134,22 +145,37 @@ export function Attendance({ tenantId }: { tenantId: string }) {
     <div className="attendance-layout">
       <Card className="attendance-roster">
         {visible.length ? <ul aria-label={t('studentRollCall')} className="attendance-list">
-          {visible.map(({ student, section, status }) => <li key={student.id} className="attendance-row">
-            <Link className="attendance-person" to={{ pathname: adminPath + '/students', search: new URLSearchParams({ tenant: tenantId, student: student.id }).toString() }}>
-              <RosterPhoto src={student.photoUrl} />
-              <span><strong>{t(student.name)}</strong><small>{t('rollNumber')} {number(student.roll)} · {sectionLabel(section)}</small></span>
-            </Link>
-            <fieldset className="attendance-radios">
-              <legend className="hc-visually-hidden">{t('attendanceForRosterStudent', {
-                name: t(student.name), section: sectionLabel(section), roll: number(student.roll),
-              })}</legend>
-              {statuses.map((value) => <label className="attendance-radio" key={value} data-status={value} title={t(value)}>
-                <input className="hc-visually-hidden" type="radio" name={student.id} aria-label={t(value)}
-                  checked={status === value} onChange={() => mark(student.id, value)} />
-                <span><Icon name={statusIcons[value]} size={18} /></span>
-              </label>)}
-            </fieldset>
-          </li>)}
+          {visible.map(({ student, section, status }) => {
+            const label = t('attendanceForRosterStudent', {
+              name: t(student.name), section: sectionLabel(section), roll: number(student.roll),
+            })
+            return <li key={student.id} className="attendance-row">
+              <Link className="attendance-person" to={{ pathname: adminPath + '/students', search: new URLSearchParams({ tenant: tenantId, student: student.id }).toString() }}>
+                <RosterPhoto src={student.photoUrl} />
+                <span><strong>{t(student.name)}</strong><small>{t('rollNumber')} {number(student.roll)} ·{' '}
+                  <span className="attendance-section-full">{sectionLabel(section)}</span>
+                  <span className="attendance-section-short" aria-label={sectionLabel(section)}>{sectionLabel(section, 'compactSection')}</span>
+                </small></span>
+              </Link>
+              <fieldset className="attendance-radios">
+                <legend className="hc-visually-hidden">{label}</legend>
+                {statuses.map((value) => <label className="attendance-radio" key={value} data-status={value} title={t(value)}>
+                  <input className="hc-visually-hidden" type="radio" name={student.id} aria-label={t(value)}
+                    checked={status === value} onChange={() => mark(student.id, value)} />
+                  <span><Icon name={statusIcons[value]} size={18} /></span>
+                </label>)}
+              </fieldset>
+              <div className="attendance-status-buttons" role="group" aria-label={label}>
+                {statuses.filter((value) => value !== 'unmarked').map((value) => <button key={value} type="button"
+                  data-status={value} aria-pressed={status === value} aria-label={t(value)}
+                  aria-description={status === value ? t('clearAttendanceMark') : undefined}
+                  title={status === value ? t('clearAttendanceMark') : t(value)}
+                  onClick={() => mark(student.id, status === value ? 'unmarked' : value)}>
+                  <span><Icon name={statusIcons[value]} size={16} /></span>
+                </button>)}
+              </div>
+            </li>
+          })}
         </ul> : <Feedback status="empty" title={t('noMatchingRows')} />}
       </Card>
       <Card className="attendance-summary">

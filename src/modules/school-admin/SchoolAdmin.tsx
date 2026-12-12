@@ -87,7 +87,7 @@ function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme
   }
 
   return <div className="dashboard">
-    <header><h1>{label}</h1></header>
+    {module !== 'attendance' && <header><h1>{label}</h1></header>}
     {content}
   </div>
 }

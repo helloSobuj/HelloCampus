@@ -33,6 +33,8 @@ export const resources = {
   noClassTeacher: ["No class teacher assigned","শ্রেণিশিক্ষক নির্ধারিত নেই"],
   allClasses: ["All classes","সব শ্রেণি"],
   compactSection: ["{grade}-{section}","{grade}-{section}"],
+  attendanceAllClassesShort: ["All","সব"],
+  clearAttendanceMark: ["Clear attendance mark","হাজিরার চিহ্ন সরান"],
   attendanceSummary: ["Attendance summary","উপস্থিতির সারসংক্ষেপ"],
   attendanceSummaryScope: ["Saved totals for the selected date and class.","নির্বাচিত তারিখ ও শ্রেণির সংরক্ষিত হিসাব।"],
   studentRollCall: ["Student roll call","শিক্ষার্থীদের হাজিরা"],

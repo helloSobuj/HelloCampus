@@ -71,3 +71,5 @@ The Lead Engineer approved commit `acb78918f30ccc3ffe158fdd2ad9580f28663f75` and
 
 - Simplified School Admin headers and removed back links from the admin tabs and roster profiles. Attendance uses a single filter and export row, native icon radios with immediate session saves, and a donut summary with the assigned class teacher.
 - Verified desktop and 360 px mobile layouts in Chromium, including Bangla, keyboard radio changes, filtered CSV/PDF downloads, school isolation, and student and teacher profile navigation with browser Back.
+
+- Updated mobile roll call with the date beside the title, class chips, and one-line student rows with four status buttons. Tapping the selected status again clears it. Verified 320, 357 and 390 px widths, Bangla, CSV, profile navigation, and desktop keyboard radios.

@@ -20,6 +20,7 @@ const glyphs = {
   clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M12 6v6l4 2',
   minus: 'M6 12h12',
   leave: 'M3 9h18v11H3z M8 9V5h8v4 M3 13h18',
+  filter: 'M4 6h16M7 12h10m-7 6h4',
   download: 'M12 3v12m-5-5 5 5 5-5 M4 16v5h16v-5',
   user: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',
   check: 'm5 12 4 4L19 6',
