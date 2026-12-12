@@ -4,7 +4,6 @@ import { teacherDirectory } from '../../adapters/teacher-directory'
 import type { SchoolDashboard } from '../../core/school-dashboard'
 import { DataTable, MetricCard } from '../../shared/data-display/DataDisplay'
 import { useCopy } from '../../shared/i18n/i18n'
-import { Icon } from '../../shared/ui/Icon'
 import { Badge, Card, Feedback, Field, Select } from '../../shared/ui/Primitives'
 import { adminPath, useSchoolAdminHref } from './navigation'
 import { RosterPhoto } from './RosterPhoto'
@@ -20,7 +19,7 @@ export function Teachers({ tenantId, data }: { tenantId: string; data: SchoolDas
   const [subject, setSubject] = useState('all')
   const teachers = useMemo(() => teacherDirectory(tenantId), [tenantId])
   if (teacherId !== null) {
-    return <TeacherProfile key={teacherId} teacher={teachers.find(({ id }) => id === teacherId)} backHref={href('teachers')} />
+    return <TeacherProfile key={teacherId} teacher={teachers.find(({ id }) => id === teacherId)} />
   }
 
   const subjects = [...new Set(teachers.flatMap((teacher) => teacher.subjects))]
@@ -63,12 +62,11 @@ export function Teachers({ tenantId, data }: { tenantId: string; data: SchoolDas
   </>
 }
 
-function TeacherProfile({ teacher, backHref }: { teacher?: Teacher; backHref: string }) {
+function TeacherProfile({ teacher }: { teacher?: Teacher }) {
   const { t, number } = useCopy()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [])
   return <>
-    <Link className="dashboard-card-link" to={backHref}><Icon name="arrow" />{t('backToTeachers')}</Link>
     <Card>
       <div className="roster-profile-heading">
         {teacher && <RosterPhoto src={teacher.photoUrl} teacher />}

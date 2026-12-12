@@ -66,3 +66,8 @@ The Lead Engineer approved commit `acb78918f30ccc3ffe158fdd2ad9580f28663f75` and
 - Added student roll call with school-scoped, date-specific demo marks saved in browser session storage. Filters cover class/section, date and saved status. Summary cards cover the selected date and class, and exports contain the filtered rows.
 - Added UTF-8 CSV and downloadable, paginated A4 PDF reports. PDFs use browser-rendered text as images to preserve Bangla typography. The tab retains the school-wide sample history as a separate view.
 - Passed typecheck, lint, all 10 tests and the production build. The dependency audit reported zero vulnerabilities. Chromium at 1440 and 360 px verified edits, save, reload, school isolation, class/date/status filters, filtered CSV, and English and Bangla PDF downloads.
+
+### HC-P2-005 layout follow-up
+
+- Simplified School Admin headers and removed back links from the admin tabs and roster profiles. Attendance uses a single filter and export row, native icon radios with immediate session saves, and a donut summary with the assigned class teacher.
+- Verified desktop and 360 px mobile layouts in Chromium, including Bangla, keyboard radio changes, filtered CSV/PDF downloads, school isolation, and student and teacher profile navigation with browser Back.

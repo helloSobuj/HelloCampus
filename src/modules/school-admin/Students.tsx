@@ -7,7 +7,6 @@ import { summarizeStudentDirectory } from '../../core/student-directory'
 import { DataTable, MetricCard } from '../../shared/data-display/DataDisplay'
 import { workspaceHref } from '../../shared/layout/navigation'
 import { useCopy } from '../../shared/i18n/i18n'
-import { Icon } from '../../shared/ui/Icon'
 import { Badge, Card, Feedback, Field, Select } from '../../shared/ui/Primitives'
 import { RosterPhoto } from './RosterPhoto'
 import { adminPath, useSchoolAdminHref } from './navigation'
@@ -34,7 +33,7 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
 
   if (studentId !== null) {
     const entry = entries.find(({ student }) => student.id === studentId)
-    return <StudentProfile key={studentId} entry={entry} backHref={href('students')}
+    return <StudentProfile key={studentId} entry={entry}
       section={entry && sectionLabel(entry.section.grade, entry.section.letter)} />
   }
 
@@ -91,15 +90,14 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
   </>
 }
 
-function StudentProfile({ entry, section, backHref }: {
-  entry?: StudentDirectoryEntry; section?: string; backHref: string;
+function StudentProfile({ entry, section }: {
+  entry?: StudentDirectoryEntry; section?: string;
 }) {
   const { t, number } = useCopy()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [])
   const student = entry?.student
   return <>
-    <Link className="dashboard-card-link" to={backHref}><Icon name="arrow" />{t('backToStudents')}</Link>
     <Card>
       <div className="roster-profile-heading">
         {student && <RosterPhoto src={student.photoUrl} />}

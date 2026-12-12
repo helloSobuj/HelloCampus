@@ -1,17 +1,22 @@
 import { useMemo, useState } from 'react'
+import type { CSSProperties } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import { academicDate } from '../../adapters/academic-fixtures'
 import { demoSchools } from '../../adapters/school-dashboard'
 import { studentDirectory } from '../../adapters/student-directory'
-import { rollStatuses } from '../../core/academic-dashboard'
-import type { RollStatus } from '../../core/academic-dashboard'
-import { DataTable, IconChip } from '../../shared/data-display/DataDisplay'
+import { teacherDirectory } from '../../adapters/teacher-directory'
+import type { Section } from '../../core/academic-dashboard'
 import { useCopy } from '../../shared/i18n/i18n'
-import { Button, Card, CardHeader, Feedback, Field, Select } from '../../shared/ui/Primitives'
+import { Icon } from '../../shared/ui/Icon'
+import { Button, Card, Feedback, Select } from '../../shared/ui/Primitives'
 import { downloadAttendanceCsv, downloadAttendancePdf } from './attendance-export'
+import { adminPath } from './navigation'
+import { RosterPhoto } from './RosterPhoto'
 
-type Marks = Record<string, RollStatus | 'unmarked'>
-const statuses = [...rollStatuses, 'unmarked'] as const
-const tones = { present: 'green', late: 'amber', absent: 'purple', unmarked: 'blue' } as const
+const statusIcons = { present: 'check', absent: 'close', late: 'clock', attendanceLeave: 'leave', unmarked: 'minus' } as const
+type Status = keyof typeof statusIcons
+type Marks = Record<string, Status>
+const statuses = Object.keys(statusIcons) as Status[]
 
 function loadMarks(key: string): Marks {
   try {
@@ -26,34 +31,54 @@ function loadMarks(key: string): Marks {
 }
 
 export function Attendance({ tenantId }: { tenantId: string }) {
-  const [day, setDay] = useState(academicDate)
   const { t, number } = useCopy()
+  const [params, setParams] = useSearchParams()
+  const day = params.get('day') || academicDate
   const roster = useMemo(() => studentDirectory(tenantId), [tenantId])
+  const teachers = useMemo(() => teacherDirectory(tenantId), [tenantId])
   const sections = [...new Map(roster.map(({ section }) => [section.id, section])).values()]
-  const [sectionId, setSectionId] = useState('all')
-  const [statusFilter, setStatusFilter] = useState('all')
+  const selected = sections.find(({ id }) => id === params.get('section'))
+  const statusFilter = statuses.find((status) => status === params.get('status')) ?? 'all'
   const storageKey = 'hellocampus:school-attendance:' + tenantId + ':' + day
-  const [saved, setSaved] = useState(() => loadMarks(storageKey))
-  const [draft, setDraft] = useState<Marks>({})
+  const [updates, setUpdates] = useState<Record<string, Marks>>({})
+  const saved = updates[day] ?? loadMarks(storageKey)
   const [message, setMessage] = useState<'attendanceSaved' | 'attendanceSaveFailed' | 'attendanceExportFailed'>()
   const [exporting, setExporting] = useState(false)
+  const [downloadsOpen, setDownloadsOpen] = useState(false)
   const school = demoSchools.find(({ id }) => id === tenantId)
-  const schoolName = school ? t(school.name) : tenantId
-  const dirty = Object.keys(draft).length > 0
-  const sectionLabel = ({ grade, letter }: (typeof sections)[number]) =>
-    t('classSection', { grade: number(grade), section: t(letter === 'a' ? 'sectionA' : 'sectionB') })
+  const sectionLabel = ({ grade, letter }: Section, key: 'classSection' | 'compactSection' = 'classSection') =>
+    t(key, { grade: number(grade), section: t(letter === 'a' ? 'sectionA' : 'sectionB') })
 
-  const classRows = roster.filter(({ section }) => sectionId === 'all' || section.id === sectionId).map((entry) => ({
+  const classRows = roster.filter(({ section }) => !selected || section.id === selected.id).map((entry) => ({
     ...entry, status: saved[entry.student.id] ?? (day === academicDate ? entry.student.status : 'unmarked' as const),
   }))
   const visible = classRows.filter(({ status }) => statusFilter === 'all' || status === statusFilter)
+  const counts = statuses.map((status) => classRows.filter((row) => row.status === status).length)
+  const classTeachers = teachers.filter(({ id }) => (selected ? [selected] : sections).some(({ classTeacherId }) => classTeacherId === id))
+  const percent = classRows.length ? Math.round(100 * counts[0]! / classRows.length) : 0
+  let start = 0
+  const segments = statuses.flatMap((status, index) => {
+    const count = counts[index]!
+    if (!count) return []
+    const end = start + 100 * count / classRows.length
+    const segment = 'var(--attendance-' + status + ') ' + start + '% ' + end + '%'
+    start = end
+    return [segment]
+  })
 
-  function save() {
-    const next = { ...saved, ...draft }
+  function filter(key: string, value: string) {
+    const next = new URLSearchParams(params)
+    if (value === 'all') next.delete(key)
+    else next.set(key, value)
+    setMessage(undefined)
+    setParams(next, { replace: true })
+  }
+
+  function mark(studentId: string, status: Status) {
+    const next = { ...saved, [studentId]: status }
     try {
       sessionStorage.setItem(storageKey, JSON.stringify(next))
-      setSaved(next)
-      setDraft({})
+      setUpdates((previous) => ({ ...previous, [day]: next }))
       setMessage('attendanceSaved')
     } catch {
       setMessage('attendanceSaveFailed')
@@ -61,15 +86,17 @@ export function Attendance({ tenantId }: { tenantId: string }) {
   }
 
   async function exportReport(format: 'csv' | 'pdf') {
-    if (dirty || !visible.length || exporting) return
+    if (!visible.length || exporting) return
     const report = {
       title: t('attendanceReport'),
-      school: schoolName,
+      school: school ? t(school.name) : tenantId,
       date: day,
       columns: [t('rollNumber'), t('studentName'), t('class'), t('status')],
       rows: visible.map(({ student, section, status }) =>
         [String(student.roll), t(student.name), sectionLabel(section), t(status)]),
     }
+    setDownloadsOpen(false)
+    document.getElementById('attendance-download')?.focus()
     setMessage(undefined)
     setExporting(true)
     try {
@@ -83,81 +110,69 @@ export function Attendance({ tenantId }: { tenantId: string }) {
   }
 
   return <>
-    <section aria-label={t('attendanceSummary')}>
-      <h2 className="attendance-summary-title">{t('attendanceSummary')}</h2>
-      <p className="hc-caption attendance-scope">{t('attendanceSummaryScope')}</p>
-      <div className="dashboard-metrics">
-        {statuses.map((status) => <Card key={status} className="attendance-stat">
-          <div className="hc-metric-name"><IconChip icon="attendance" tone={tones[status]} />{t(status)}</div>
-          <strong className="hc-metric-value hc-number">{number(classRows.filter((row) => row.status === status).length)}</strong>
-        </Card>)}
-      </div>
-    </section>
-    <Card>
-      <CardHeader title={t('studentRollCall')} subtitle={t('attendanceSessionScope')} />
-      <div className="attendance-filters">
-        <div className="attendance-filter-control">
-          <span className="attendance-filter-label" aria-hidden="true">{t('class')}</span>
-          <Select label={t('class')} aria-label={t('class')} value={sectionId} onChange={(event) => setSectionId(event.target.value)}>
-            <option value="all">{t('allAssignedSections')}</option>
-            {sections.map((section) => <option key={section.id} value={section.id}>{sectionLabel(section)}</option>)}
-          </Select>
+    <div className="attendance-toolbar">
+      <Select label={t('class')} aria-label={t('class')} value={selected?.id ?? 'all'} onChange={(event) => filter('section', event.target.value)}>
+        <option value="all">{t('allClasses')}</option>
+        {sections.map((section) => <option key={section.id} value={section.id}>{sectionLabel(section, 'compactSection')}</option>)}
+      </Select>
+      <input className="hc-input attendance-date" aria-label={t('date')} type="date" value={day}
+        onChange={(event) => { if (event.target.value) filter('day', event.target.value) }} />
+      <Select label={t('status')} aria-label={t('status')} value={statusFilter} onChange={(event) => filter('status', event.target.value)}>
+        <option value="all">{t('allStatuses')}</option>
+        {statuses.map((status) => <option key={status} value={status}>{t(status)}</option>)}
+      </Select>
+      <details className="attendance-download" open={downloadsOpen} onToggle={(event) => setDownloadsOpen(event.currentTarget.open)}>
+        <summary id="attendance-download" className="hc-button hc-button-secondary hc-icon-button"
+          aria-label={t('downloadAttendance')} title={t('downloadAttendance')}><Icon name="download" /></summary>
+        <div className="attendance-download-options">
+          <Button disabled={!visible.length || exporting} onClick={() => void exportReport('csv')}>{t('downloadAttendanceCsv')}</Button>
+          <Button disabled={!visible.length || exporting} onClick={() => void exportReport('pdf')}>{t('downloadAttendancePdf')}</Button>
         </div>
-        <Field label={t('date')} type="date" value={day} disabled={dirty}
-          onChange={(event) => {
-            const value = event.target.value
-            if (!value) return
-            setDay(value)
-            setSaved(loadMarks('hellocampus:school-attendance:' + tenantId + ':' + value))
-            setMessage(undefined)
-          }} />
-        <div className="attendance-filter-control">
-          <span className="attendance-filter-label" aria-hidden="true">{t('status')}</span>
-          <Select label={t('status')} aria-label={t('status')} value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}>
-            <option value="all">{t('allStatuses')}</option>
-            {statuses.map((status) => <option key={status} value={status}>{t(status)}</option>)}
-          </Select>
+      </details>
+    </div>
+    {message && <p role="status" className={message === 'attendanceSaved' ? 'hc-visually-hidden' : 'hc-caption'}>{t(message)}</p>}
+    <div className="attendance-layout">
+      <Card className="attendance-roster">
+        {visible.length ? <ul aria-label={t('studentRollCall')} className="attendance-list">
+          {visible.map(({ student, section, status }) => <li key={student.id} className="attendance-row">
+            <Link className="attendance-person" to={{ pathname: adminPath + '/students', search: new URLSearchParams({ tenant: tenantId, student: student.id }).toString() }}>
+              <RosterPhoto src={student.photoUrl} />
+              <span><strong>{t(student.name)}</strong><small>{t('rollNumber')} {number(student.roll)} · {sectionLabel(section)}</small></span>
+            </Link>
+            <fieldset className="attendance-radios">
+              <legend className="hc-visually-hidden">{t('attendanceForRosterStudent', {
+                name: t(student.name), section: sectionLabel(section), roll: number(student.roll),
+              })}</legend>
+              {statuses.map((value) => <label className="attendance-radio" key={value} data-status={value} title={t(value)}>
+                <input className="hc-visually-hidden" type="radio" name={student.id} aria-label={t(value)}
+                  checked={status === value} onChange={() => mark(student.id, value)} />
+                <span><Icon name={statusIcons[value]} size={18} /></span>
+              </label>)}
+            </fieldset>
+          </li>)}
+        </ul> : <Feedback status="empty" title={t('noMatchingRows')} />}
+      </Card>
+      <Card className="attendance-summary">
+        <h2>{t('attendanceSummary')}</h2>
+        <div className="attendance-donut" style={{ '--attendance-ring': segments.length ? 'conic-gradient(' + segments.join(', ') + ')' : 'var(--line)' } as CSSProperties}>
+          <div><strong>{number(percent)}%</strong><small>{t('present')}</small></div>
         </div>
-      </div>
-      <div className="attendance-toolbar">
-        <p className="hc-caption">{t('attendanceRowCount', { count: number(visible.length) })}</p>
-        <div className="attendance-actions">
-          <Button disabled={dirty || !visible.length || exporting} onClick={() => void exportReport('csv')}>{t('downloadAttendanceCsv')}</Button>
-          <Button disabled={dirty || !visible.length || exporting} onClick={() => void exportReport('pdf')}>{t('downloadAttendancePdf')}</Button>
+        <dl className="attendance-legend">
+          {statuses.map((status, index) => <div key={status} data-status={status}>
+            <dt><span aria-hidden="true" />{t(status)}</dt><dd>{number(counts[index]!)}</dd>
+          </div>)}
+        </dl>
+        <div className="attendance-class-teacher">
+          <h3>{t('classTeacher')}</h3>
+          {classTeachers.length ? classTeachers.map((teacher) => <Link key={teacher.id} className="attendance-person"
+            to={{ pathname: adminPath + '/teachers', search: new URLSearchParams({ tenant: tenantId, teacher: teacher.id }).toString() }}>
+            <RosterPhoto src={teacher.photoUrl} teacher />
+            <span><strong>{t(teacher.name)}</strong>{!selected && <small>{sections.filter(({ classTeacherId }) =>
+              classTeacherId === teacher.id).map((section) => sectionLabel(section)).join(', ')}</small>}</span>
+            <Icon name="chevron" size={16} />
+          </Link>) : <p className="hc-caption">{t('noClassTeacher')}</p>}
         </div>
-      </div>
-      {visible.length ? <div className="attendance-table"><DataTable caption={t('roster')}
-        columns={[t('studentName'), t('class'), t('status')]}
-        rows={visible.map(({ student, section, status }) => ({
-          id: student.id,
-          values: [
-            <span className="attendance-student"><strong>{t(student.name)}</strong><small>{t('rollNumber')} {number(student.roll)}</small>
-              <small className="attendance-mobile-class">{sectionLabel(section)}</small></span>,
-            sectionLabel(section),
-            <select className="attendance-mark" aria-label={t('attendanceForRosterStudent', {
-              name: t(student.name), section: sectionLabel(section), roll: number(student.roll),
-            })} value={draft[student.id] ?? status} onChange={(event) => {
-              const value = statuses.find((item) => item === event.target.value)
-              if (!value) return
-              setMessage(undefined)
-              setDraft((previous) => {
-                const next = { ...previous }
-                if (value === status) delete next[student.id]
-                else next[student.id] = value
-                return next
-              })
-            }}>
-              {statuses.map((item) => <option key={item} value={item}>{t(item)}</option>)}
-            </select>,
-          ],
-        }))} /></div> : <Feedback status="empty" title={t('noMatchingRows')} />}
-      <div className={dirty ? 'attendance-save attendance-save-pending' : 'attendance-save'}>
-        <div className="attendance-actions">
-          <Button variant="primary" disabled={!dirty} onClick={save}>{t('saveAttendance')}</Button>
-          {dirty && <Button onClick={() => { setDraft({}); setMessage(undefined) }}>{t('discardAttendance')}</Button>}
-        </div>
-        <p role="status" className="hc-caption attendance-scope">{message ? t(message) : dirty ? t('attendancePending') : ''}</p>
-      </div>
-    </Card>
+      </Card>
+    </div>
   </>
 }

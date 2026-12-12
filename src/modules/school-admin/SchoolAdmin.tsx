@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { schoolDashboardService } from '../../adapters/school-dashboard'
 import { feeTotals } from '../../core/school-dashboard'
 import type { SchoolDashboard } from '../../core/school-dashboard'
@@ -9,11 +9,10 @@ import type { SchoolWorkspace } from '../../core/workspace'
 import { DataTable } from '../../shared/data-display/DataDisplay'
 import { useCopy } from '../../shared/i18n/i18n'
 import { ThemeAccentForm } from '../../shared/theme/ThemeAccentForm'
-import { Icon } from '../../shared/ui/Icon'
-import { Badge, Button, Card, Feedback } from '../../shared/ui/Primitives'
+import { Button, Card, Feedback } from '../../shared/ui/Primitives'
 import { AttendanceAnalytics, FeeAnalytics } from './Analytics'
 import { ActivityFeed, EventsFeed } from './Feeds'
-import { adminNavigation, useSchoolAdminHref } from './navigation'
+import { adminNavigation } from './navigation'
 import { AttendanceHero, SchoolMetrics } from './Summaries'
 import { Students } from './Students'
 import { Teachers } from './Teachers'
@@ -21,14 +20,9 @@ import { Attendance } from './Attendance'
 import './dashboard.css'
 
 function DashboardContent({ data }: { data: SchoolDashboard }) {
-  const { t, date } = useCopy()
+  const { t } = useCopy()
   return <div className="dashboard">
-    <header className="dashboard-heading">
-      <div><h1>{t('schoolOverview')}</h1>
-        <p><Icon name="calendar" size={15} /><time dateTime={data.today.date}>{date(data.today.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
-      </div>
-      <span className="dashboard-session"><Icon name="book" size={16} />{t('session')} {date(data.today.date, { year: 'numeric' })}</span>
-    </header>
+    <header><h1>{t('schoolOverview')}</h1></header>
     <AttendanceHero data={data} />
     <SchoolMetrics data={data} />
     <div className="dashboard-pair"><AttendanceAnalytics data={data} /><FeeAnalytics data={data} /></div>
@@ -39,7 +33,6 @@ function DashboardContent({ data }: { data: SchoolDashboard }) {
 type ThemePreview = { accent: string; change: (color: string) => void }
 
 function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme: ThemePreview; tenantId: string }) {
-  const href = useSchoolAdminHref()
   const { module } = useParams()
   const { t, number, date, money } = useCopy()
   const entry = adminNavigation.modules.find(({ id }) => module === id)
@@ -94,8 +87,7 @@ function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme
   }
 
   return <div className="dashboard">
-    <Link className="dashboard-card-link" to={href()}><Icon name="arrow" />{t('backToOverview')}</Link>
-    <header className="dashboard-heading"><h1>{label}</h1><Badge>{t('demo')}</Badge></header>
+    <header><h1>{label}</h1></header>
     {content}
   </div>
 }

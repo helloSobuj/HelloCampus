@@ -17,6 +17,11 @@ const glyphs = {
   calendar: 'M3 5h18v16H3z M7 3v4m10-4v4 M3 9h18 M8 13h2m4 0h2m-8 4h2',
   close: 'm6 6 12 12M18 6 6 18',
   trend: 'm3 17 6-6 4 4 7-8 M15 7h5v5',
+  clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M12 6v6l4 2',
+  minus: 'M6 12h12',
+  leave: 'M3 9h18v11H3z M8 9V5h8v4 M3 13h18',
+  download: 'M12 3v12m-5-5 5 5 5-5 M4 16v5h16v-5',
+  user: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',
   check: 'm5 12 4 4L19 6',
   info: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M12 11v6m0-10v1',
 } as const
