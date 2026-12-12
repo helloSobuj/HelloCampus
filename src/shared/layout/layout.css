@@ -33,6 +33,7 @@
   .hc-workspace-title .hc-icon-button { color: var(--ink); }
   .hc-top-actions { gap: 5px; }
   .hc-search-trigger { background: #f5f8f6; border-color: var(--line); min-width: 158px; justify-content: start; font-size: .875rem; font-weight: 450; color: var(--muted); }
+  .hc-search-trigger.hc-icon-button { min-width: 44px; justify-content: center; }
   .hc-search-trigger kbd { margin-left: auto; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font: inherit; font-size: .68rem; }
   .hc-language { color: var(--ink); }
   .hc-top-actions .hc-icon-button { color: var(--ink); position: relative; }

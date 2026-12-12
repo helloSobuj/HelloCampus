@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import { studentDirectory } from '../../adapters/student-directory'
 import type { SchoolDashboard } from '../../core/school-dashboard'
 import { summarizeStudentDirectory } from '../../core/student-directory'
@@ -7,6 +8,7 @@ import { sectionLetterKeys } from '../../shared/i18n/resources'
 import type { Section } from '../../core/academic-dashboard'
 import { useCopy } from '../../shared/i18n/i18n'
 import { Badge, Button, Card, Feedback, Field, Select } from '../../shared/ui/Primitives'
+import { RosterPhoto } from './RosterPhoto'
 import { useSchoolAdminHref } from './navigation'
 
 const pageSize = 15
@@ -14,6 +16,8 @@ const statusTones = { present: 'success', late: 'warning', absent: 'error' } as 
 
 export function Students({ tenantId, data }: { tenantId: string; data: SchoolDashboard }) {
   const href = useSchoolAdminHref()
+  const [params] = useSearchParams()
+  const studentId = params.get('student')
   const { t, number, decimal, name } = useCopy()
   const [page, setPage] = useState(1)
   const [search, setSearch] = useState('')
@@ -28,6 +32,11 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
   const sectionLabel = (grade: number, letter: Section['letter']) => t('classSection', {
     grade: number(grade), section: t(sectionLetterKeys[letter]),
   })
+
+  if (studentId) {
+    const entry = entries.find(({ student }) => student.id === studentId)
+    return <StudentProfile entry={entry} section={entry && sectionLabel(entry.section.grade, entry.section.letter)} />
+  }
 
   const query = search.trim().toLocaleLowerCase()
   const filtered = entries.filter(({ student, section }) =>
@@ -66,7 +75,10 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
             rows={visible.map(({ student, section }) => ({
               id: student.id,
               values: [
-                name(student.name),
+                <Link className="roster-link" to={href('students') + '&' + new URLSearchParams({ student: student.id })}>
+                  <RosterPhoto src={student.photoUrl} />
+                  <span><strong>{name(student.name)}</strong><small>{sectionLabel(section.grade, section.letter)} · {t('rollNumber')} {number(student.roll)}</small></span>
+                </Link>,
                 sectionLabel(section.grade, section.letter),
                 t('roomLabel', { room: number(section.room) }),
                 number(student.roll),
@@ -83,4 +95,24 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
       </div>}
     </Card>
   </>
+}
+
+function StudentProfile({ entry, section }: { entry?: ReturnType<typeof studentDirectory>[number]; section?: string }) {
+  const { t, number, name } = useCopy()
+  const heading = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { heading.current?.focus() }, [])
+  if (!entry) return <Feedback status="empty" title={t('studentUnavailable')} />
+  return <Card>
+    <div className="roster-profile-heading"><RosterPhoto src={entry.student.photoUrl} /><div>
+      <p className="hc-caption">{t('studentProfile')}</p><h2 ref={heading} tabIndex={-1}>{name(entry.student.name)}</h2>
+    </div></div>
+    <dl className="roster-profile-details">
+      <div><dt>{t('class')}</dt><dd>{section}</dd></div>
+      <div><dt>{t('rollNumber')}</dt><dd>{number(entry.student.roll)}</dd></div>
+      <div><dt>{t('room')}</dt><dd>{number(entry.section.room)}</dd></div>
+      <div><dt>{t('attendance')}</dt><dd><Badge tone={statusTones[entry.student.status]}>{t(entry.student.status)}</Badge></dd></div>
+      <div><dt>{t('currentTerm')}</dt><dd>{number(entry.student.results.currentTerm)}</dd></div>
+      <div><dt>{t('previousTerm')}</dt><dd>{number(entry.student.results.previousTerm)}</dd></div>
+    </dl>
+  </Card>
 }

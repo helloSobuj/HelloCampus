@@ -35,6 +35,7 @@ export interface RosterStudent {
 }
 
 export interface Student extends RosterStudent {
+  photoUrl?: string
   results: Record<Term, number>
 }
 

@@ -5,6 +5,7 @@ export type TeacherKind = 'teacher' | 'class-teacher'
 
 export interface TeacherDirectoryEntry {
   id: string
+  photoUrl?: string
   name: TranslationKey
   role: TeacherKind
   subjects: SubjectId[]

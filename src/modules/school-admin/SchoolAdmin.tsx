@@ -15,6 +15,7 @@ import { ThemeAccentForm } from '../../shared/theme/ThemeAccentForm'
 import { Icon } from '../../shared/ui/Icon'
 import { Badge, Button, Card, Feedback, Select } from '../../shared/ui/Primitives'
 import { AttendanceAnalytics } from './Analytics'
+import { Attendance } from './Attendance'
 import { ActivityFeed, EventsFeed } from './Feeds'
 import { adminNavigation, useSchoolAdminHref } from './navigation'
 import { AttendanceHero, SchoolMetrics } from './Summaries'
@@ -54,9 +55,9 @@ function ModulePreview({ data, theme, tenantId }: { data: SchoolDashboard; theme
       content = <Teachers tenantId={tenantId} data={data} />
       break
     case 'attendance':
-      content = <><AttendanceAnalytics data={data} /><Card><DataTable caption={t('dailyRollCalls')}
+      content = <><Attendance tenantId={tenantId} /><details className="attendance-history"><summary>{t('schoolAttendanceHistory')}</summary><AttendanceAnalytics data={data} /><Card><DataTable caption={t('dailyRollCalls')}
         columns={[t('date'), t('present'), t('late'), t('absent')]}
-        rows={data.history.current.map((day) => ({ id: day.date, values: [date(day.date, { day: 'numeric', month: 'short' }), number(day.present), number(day.late), number(day.absent)] }))} /></Card></>
+        rows={data.history.current.map((day) => ({ id: day.date, values: [date(day.date, { day: 'numeric', month: 'short' }), number(day.present), number(day.late), number(day.absent)] }))} /></Card></details></>
       break
     case 'fees': {
       const fees = feeTotals(data.fees)

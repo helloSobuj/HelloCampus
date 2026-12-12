@@ -47,6 +47,7 @@ export function teacherDirectory(tenantId: string): TeacherDirectoryEntry[] {
     const sectionIds = new Set(sections.map((section) => section.id))
     return {
       id: spec.teacherId,
+      photoUrl: '/teacher-portraits/' + ['noor', 'jahan', 'rahman'][index % 3] + '.webp',
       name: spec.name,
       role: spec.role,
       subjects,
