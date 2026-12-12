@@ -93,12 +93,12 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
     photoUrl,
     displayId,
     displayName: studentName(student),
-    guardianLabel: guardian ? name(guardian) : 'â€”',
-    attendance: attendancePercent === null ? 'â€”' : <span className="student-attendance" data-low={attendancePercent < 85}>
+    guardianLabel: guardian ? name(guardian) : '—',
+    attendance: attendancePercent === null ? '—' : <span className="student-attendance" data-low={attendancePercent < 85}>
       <span className="student-attendance-track" aria-hidden="true"><span style={{ width: attendancePercent + '%' }} /></span>
       <span>{number(attendancePercent)}%</span>
     </span>,
-    fees: fee ? <Badge tone={feeTones[fee]}>{t(fee)}</Badge> : 'â€”',
+    fees: fee ? <Badge tone={feeTones[fee]}>{t(fee)}</Badge> : '—',
     status: t(student.status),
     statusDot: <span className="student-status" data-status={student.status} title={t(student.status)}>
       <span className="hc-visually-hidden">{t(student.status)}</span>
@@ -138,7 +138,7 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
       <MetricCard title={t('activeSections')} value={number(data.sections)}
         caption={t('sampleRosterCount', { count: number(summary.listed) })} icon="school" tone="amber" to={href('academics')} />
       <MetricCard title={t('performanceAverage')}
-        value={summary.currentAverage === null ? 'â€”' : decimal(summary.currentAverage)}
+        value={summary.currentAverage === null ? '—' : decimal(summary.currentAverage)}
         caption={t('sampleStudentAverageScope', { count: number(summary.listed) })} icon="trend" tone="purple" to={href('academics')} />
     </section>
     <Card>
@@ -205,7 +205,7 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
                   <Link className="student-mobile-identity" to={profileHref(row.id)}>
                     <RosterPhoto src={row.photoUrl} />
                     <span><strong>{row.displayName}</strong>
-                      <small>{row.classLabel} Â· {row.displayId}</small></span>
+                      <small>{row.classLabel} · {row.displayId}</small></span>
                   </Link>
                   <Button className="student-mobile-more" aria-label={t('moreStudentDetails', { name: row.displayName })}
                     aria-controls={`student-details-${row.id}`} aria-expanded={mobileDetailsId === row.id}

@@ -15,7 +15,7 @@
 | HC-P3 | Module/plugin-store UI | Planned | Assigned later |
 | HC-P4 | Public website UI | Planned | Assigned later |
 | HC-P5 | Frontend QA and partner presentation | Planned | Assigned later |
-| HC-P6â€“8 | Backend, security/integrations, release | Blocked by frontend approval | Assigned later |
+| HC-P6–8 | Backend, security/integrations, release | Blocked by frontend approval | Assigned later |
 
 ## HC-P0-002 acceptance
 See INITIALIZATION_PROMPT.md. No dashboard design or live backend. Report actual toolchain versions, branch/commit, build/lint/typecheck/test results, Android SDK limitations, and local run command.
