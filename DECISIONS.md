@@ -23,3 +23,5 @@
 | ADR-019 | Owner requested | Blue Glow is an optional School Admin appearance scoped to each school and browser session. Original is the default, and both appearances share the same dashboard and controls. |
 
 All material changes need explicit owner approval. No production deployment or database changes authorized by this record.
+
+- 2026-12-13: School Admin analytics uses Recharts and Lucide. Chart cards follow system light or dark preferences independently of the existing dashboard theme switch.

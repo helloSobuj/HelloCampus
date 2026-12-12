@@ -117,13 +117,6 @@
   box-shadow: var(--glow-shadow-hero);
 }
 .hc-workspace[data-appearance="blue-glow"] .hero-counts { background: var(--hero); }
-.hc-workspace[data-appearance="blue-glow"] .school-analytics {
-  --analytics-blue: oklch(0.49 0.19 254);
-  --analytics-sky: oklch(0.76 0.12 242);
-  --analytics-gold: var(--series-other);
-  --analytics-red: oklch(0.59 0.18 25);
-  --analytics-green: oklch(0.68 0.115 168);
-}
 .hc-workspace[data-appearance="blue-glow"] .school-chart-title > span { color: var(--series); background: var(--series-soft); }
 .hc-workspace[data-appearance="blue-glow"] .school-fee-options button { background: var(--glow-raised); }
 

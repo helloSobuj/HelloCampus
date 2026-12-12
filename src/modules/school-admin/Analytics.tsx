@@ -1,26 +1,57 @@
-import { useState } from 'react'
+﻿import { useId, useState } from 'react'
 import { Link } from 'react-router'
+import { CalendarCheck } from 'lucide-react'
+import { Area, AreaChart, CartesianGrid, ReferenceLine, Tooltip, XAxis, YAxis } from 'recharts'
 import { attendance, feeTotals } from '../../core/school-dashboard'
 import type { AttendancePeriod, SchoolDashboard } from '../../core/school-dashboard'
-import { TrendChart } from '../../shared/data-display/DataDisplay'
 import { useCopy } from '../../shared/i18n/i18n'
 import { Card, CardHeader, Select } from '../../shared/ui/Primitives'
+import { ChartData, ChartPlot, ChartTitle, chartAxis, chartMargin, tooltipStyle, useChartTooltipTrigger } from './ChartParts'
 import { useSchoolAdminHref } from './navigation'
 
-export function AttendanceAnalytics({ data, inspectPlot = false }: { data: SchoolDashboard; inspectPlot?: boolean }) {
+export function AttendanceAnalytics({ data }: { data: SchoolDashboard }) {
   const [period, setPeriod] = useState<AttendancePeriod>('current')
-  const { t, date } = useCopy()
+  const gradient = useId()
+  const trigger = useChartTooltipTrigger()
+  const { t, date, number, decimal } = useCopy()
+  const title = t('attendanceTrend')
   const points = data.history[period].flatMap((day) => {
     const value = attendance(day)
-    return value === null ? [] : [{ id: day.date, label: date(day.date, { month: 'short', day: 'numeric' }), value }]
+    return value === null ? [] : [{ label: date(day.date, { month: 'short', day: 'numeric' }), value }]
   })
-  return <Card className="dashboard-chart">
-    <CardHeader title={t('attendanceTrend')} subtitle={t('dailyStudentAttendance')}
-      action={<Select label={t('attendancePeriod')} value={period} onChange={(event) => setPeriod(event.target.value === 'previous' ? 'previous' : 'current')}>
+  const average = points.reduce((sum, point) => sum + point.value, 0) / points.length
+  const min = Math.min(85, Math.floor(Math.min(...points.map(({ value }) => value)) / 5) * 5)
+  const color = 'var(--analytics-blue)'
+  return <Card className="dashboard-chart school-rechart">
+    <div className="school-chart-heading">
+      <ChartTitle title={title} icon={CalendarCheck} />
+      <Select label={t('attendancePeriod')} value={period} onChange={(event) => setPeriod(event.target.value === 'previous' ? 'previous' : 'current')}>
         <option value="current">{t('last7SchoolDays')}</option>
         <option value="previous">{t('previous7SchoolDays')}</option>
-      </Select>} />
-    <TrendChart key={period} points={points} inspectPlot={inspectPlot} series={t('attendance')} averageLabel={t('periodAverage')} />
+      </Select>
+    </div>
+    {points.length ? <>
+      <ChartPlot>
+        <AreaChart key={period} data={points} margin={chartMargin} accessibilityLayer aria-label={title}>
+          <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity={0.25} />
+            <stop offset="100%" stopColor={color} stopOpacity={0} />
+          </linearGradient></defs>
+          <CartesianGrid vertical={false} stroke="var(--border)" />
+          <XAxis {...chartAxis} dataKey="label" minTickGap={14} padding={{ left: 8, right: 8 }} />
+          <YAxis {...chartAxis} width={43} domain={[min, 100]} tickFormatter={(value: number) => number(value) + '%'} />
+          <Tooltip trigger={trigger} contentStyle={tooltipStyle} itemStyle={{ color: 'var(--ink)' }}
+            formatter={(value) => decimal(Number(value)) + '%'} cursor={{ stroke: 'var(--muted-foreground)', strokeDasharray: '4 4' }} />
+          <ReferenceLine y={average} stroke="var(--muted-foreground)" strokeDasharray="4 4" />
+          <Area dataKey="value" name={t('attendance')} type="monotone" stroke={color} strokeWidth={2.5}
+            fill={'url(#' + gradient + ')'} baseValue={min} activeDot={{ r: 5, stroke: 'var(--surface)', strokeWidth: 2 }} />
+        </AreaChart>
+      </ChartPlot>
+      <div className="school-chart-footer">
+        <span className="school-average-key">{t('periodAverage')}</span>
+        <ChartData title={title} summary={t('periodAverage') + ' · ' + decimal(average) + '%'} rows={points.map(({ label, value }) => label + ' · ' + decimal(value) + '%')} />
+      </div>
+    </> : <p className="hc-caption">{t('noAttendanceRecordsForThisPeriod')}</p>}
   </Card>
 }
 

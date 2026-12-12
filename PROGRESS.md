@@ -75,3 +75,5 @@ Enabled direct plot inspection and selection on the overview analytics. Increase
 
 Added an optional School Admin appearance with a floating switch and locally bundled Manrope. Verified keyboard and touch, Original restoration, tenant scope, Bangla, measured text contrast and the 320 px and 390 px mobile layouts.
 School Admin chart details moved from below-chart readouts to chart tooltips. Verified all seven overview graphs in Chrome.
+
+The School Admin analytics redesign migrated all seven overview plots to Recharts. Chrome confirmed keyboard tooltips for all seven, mobile touch on a class chart, the attendance period filter, Bangla, and Blue Glow. Typecheck, lint, 12 tests, build and Android asset sync passed.
