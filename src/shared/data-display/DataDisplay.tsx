@@ -23,9 +23,9 @@ export function MetricCard({ title, value, caption, icon, tone, to }: {
   return to ? <Link className="hc-metric" to={to}>{content}</Link> : <div className="hc-metric">{content}</div>
 }
 
-export function DataTable({ caption, columns, rows }: { caption: string; columns: string[]; rows: { id: string; values: ReactNode[] }[] }) {
+export function DataTable({ caption, columns, rows, hideCaption = false }: { caption: string; columns: string[]; rows: { id: string; values: ReactNode[] }[]; hideCaption?: boolean }) {
   return <div className="hc-table-wrap"><table className="hc-table">
-    <caption>{caption}</caption>
+    <caption className={hideCaption ? 'hc-visually-hidden' : undefined}>{caption}</caption>
     <thead><tr>{columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
     <tbody>{rows.map(({ id, values }) => <tr key={id}>{values.map((value, index) =>
       index === 0 ? <th scope="row" key={index}>{value}</th> : <td key={index} data-label={columns[index] ?? ''}>{value}</td>,
@@ -94,9 +94,9 @@ export function TrendChart({ points, series, averageLabel, scale, inspectPlot = 
       <div className="hc-chart-legend"><span><i />{series}</span><span><i />{averageLabel}</span></div>
       <details className="hc-chart-details">
         <summary>{t('chartData')}</summary>
-        <p className="hc-caption">{averageLabel} · {scale ? decimal(average) : format(average)}</p>
+        <p className="hc-caption">{averageLabel} Â· {scale ? decimal(average) : format(average)}</p>
         <div className="hc-chart-day-picker"><Select label={t('highlightDate')} value={active.id} onChange={(event) => setSelection(event.target.value)}>
-          {points.map((point) => <option value={point.id} key={point.id}>{point.label} · {format(point.value)}</option>)}
+          {points.map((point) => <option value={point.id} key={point.id}>{point.label} Â· {format(point.value)}</option>)}
         </Select></div>
         <DataTable caption={series} columns={[t('date'), series]}
           rows={points.map((point) => ({ id: point.id, values: [point.label, format(point.value)] }))} />
@@ -120,10 +120,11 @@ export function DonutSummary({ percent, label, legend, total }: { percent: numbe
   return <>
     <div className="hc-donut-body">
       <div className="hc-donut" style={{ background: percent === null ? 'var(--line)' : 'conic-gradient(var(--series) ' + percent + '%, var(--series-other) 0)' }}>
-        <div><strong className="hc-number">{percent === null ? '—' : decimal(percent) + '%'}</strong><span>{label}</span></div>
+        <div><strong className="hc-number">{percent === null ? 'â€”' : decimal(percent) + '%'}</strong><span>{label}</span></div>
       </div>
       <dl className="hc-donut-legend">{legend.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
     </div>
     <div className="hc-total"><span>{total.label}</span><strong>{total.value}</strong></div>
   </>
 }
+

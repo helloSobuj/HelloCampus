@@ -1,4 +1,4 @@
-﻿# HelloCampus handoff
+# HelloCampus handoff
 
 - Phase 2, HC-P2-003, Family Dashboards and Demo Data Expansion
 - Branch **feat/p2-family-demo-expansion**
@@ -67,3 +67,10 @@ School Admin now uses Manrope for English UI text and Fraunces for headings in O
 School Admin roster table update started from 407e3ee.
 
 The School Admin roster now shows photo, name, ID, class and section, guardian, attendance, fees, daily status, and row actions. Edit and confirmed removal apply to the mounted demo roster. See [the roster session log](logs/2026-12-13-school-admin-roster-codex.md).
+
+School Admin student toolbar and card view started from 79fe0e6.
+
+Students now has a single roster toolbar and list/card views. Both share search, class-section and fee filters, sorting, pagination, and row actions.
+
+Student roster grouping and mobile list follow-up started from 896e9a8. List and card presentations now group students by class and section, and mobile list mode uses compact identity rows with an expandable details panel. See [the mobile roster session log](logs/2026-12-13-student-mobile-grouping-codex.md). Typecheck, lint and production build passed.
+

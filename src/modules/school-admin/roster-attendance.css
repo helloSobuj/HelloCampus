@@ -1,4 +1,4 @@
-﻿@layer components {
+@layer components {
   :is(.student-roster, .teacher-roster) { container-type: inline-size; }
   :is(.student-roster, .teacher-roster) .hc-table :is(th, td) { vertical-align: middle; overflow-wrap: normal; }
   .student-roster .hc-table :is(th, td):first-child { width: 30%; }
@@ -16,9 +16,47 @@
   .roster-profile-details dt { color: var(--muted); font-size: .875rem; }
   .roster-profile-details dd { margin: 4px 0 0; font-weight: 700; }
 
+  .student-toolbar { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(80px, 172px) 44px; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .student-toolbar .student-toolbar-icon { width: 44px; min-height: 44px; padding: 0; }
+  .student-toolbar-icon[data-active="true"] { background: var(--series-soft); color: var(--series); border-color: var(--series); }
+  .student-toolbar-search { position: relative; min-width: 0; }
+  .student-toolbar-search > svg { position: absolute; inset-inline-start: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+  .student-toolbar-search .hc-input { width: 100%; min-height: 44px; padding-inline-start: 32px; }
+  .student-toolbar-sort { position: relative; min-width: 0; }
+  .student-toolbar-sort > svg { position: absolute; inset-inline-start: 10px; top: 50%; transform: translateY(-50%); z-index: 1; pointer-events: none; color: var(--muted); }
+  .student-toolbar-sort .hc-select { display: block; }
+  .student-toolbar-sort select { width: 100%; min-height: 44px; padding-inline-start: 32px; text-overflow: ellipsis; }
+  @media (max-width: 520px) {
+    .student-toolbar { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 32%) 44px; gap: 4px; }
+    .student-toolbar-sort > svg { display: none; }
+    .student-toolbar-sort select { padding-inline-start: 8px; }
+  }
+  .student-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .student-card { display: grid; gap: 12px; align-content: start; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-tile); background: var(--surface); }
+  .student-card dl { display: grid; gap: 8px; margin: 0; font-size: .875rem; }
+  .student-card dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; }
+  .student-card dt { color: var(--muted); }
+  .student-card dd { margin: 0; text-align: end; overflow-wrap: anywhere; }
+  .student-card .student-row-actions { border-top: 1px solid var(--line); padding-top: 6px; }
+  .student-group + .student-group { margin-top: 20px; }
+  .student-group-heading { margin: 0 0 10px; color: var(--muted); font-size: .875rem; font-weight: 700; }
+  .student-mobile-groups { display: none; }
+  .student-mobile-list { display: grid; margin: 0; padding: 0; list-style: none; }
+  .student-mobile-row { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .student-mobile-identity { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; color: var(--ink); text-decoration: none; }
+  .student-mobile-identity > span { min-width: 0; }
+  .student-mobile-identity strong, .student-mobile-identity small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .student-mobile-identity strong { font-size: .9rem; }
+  .student-mobile-identity small { margin-top: 2px; color: var(--muted); font-size: .75rem; }
+  .student-mobile-more { display: grid; place-items: center; flex: none; width: 40px; min-height: 40px; padding: 0; }
+  .student-mobile-popover { position: absolute; z-index: 5; inset-inline-end: 0; top: calc(100% - 2px); width: min(290px, calc(100vw - 56px)); padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-overlay); }
+  .student-mobile-popover dl { display: grid; gap: 8px; margin: 0 0 8px; font-size: .82rem; }
+  .student-mobile-popover dl > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .student-mobile-popover dt { color: var(--muted); }
+  .student-mobile-popover dd { margin: 0; text-align: end; }
   .student-directory .hc-table :is(th, td) { vertical-align: middle; }
-  .student-directory .roster-link { color: var(--ink); text-align: start; }
-  .student-directory .roster-link small { display: block; }
+  :is(.student-directory, .student-card) .roster-link { color: var(--ink); text-align: start; }
+  :is(.student-directory, .student-card) .roster-link small { display: block; }
   .student-directory .hc-table thead th { color: var(--muted); }
   .student-directory .hc-badge-error { background: color-mix(in srgb, var(--danger) 9%, var(--surface)); }
   .student-attendance { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
@@ -29,8 +67,8 @@
   .student-status[data-status="present"] { background: var(--success); }
   .student-status[data-status="late"] { background: var(--warning); }
   .student-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
-  .student-directory .student-row-actions .hc-button { padding: 0; width: 44px; min-height: 44px; flex: none; }
-  .student-directory .student-delete-action { color: var(--danger); }
+  :is(.student-directory, .student-card) .student-row-actions .hc-button { padding: 0; width: 44px; min-height: 44px; flex: none; }
+  :is(.student-directory, .student-card) .student-delete-action { color: var(--danger); }
   .student-roster-form { display: grid; gap: 16px; }
   @media (min-width: 761px) {
     .student-directory .hc-table-wrap { border-radius: var(--radius-card); }
@@ -38,10 +76,11 @@
     .student-directory .hc-table thead th:last-child { text-align: end; }
   }
 
+  @media (max-width: 760px) {
+    .student-directory .student-desktop-groups { display: none; }
+    .student-directory .student-mobile-groups { display: block; }
+  }
   @container (max-width: 640px) {
-    .student-roster .hc-table :is(th, td):not(:first-child, :nth-child(5)) { display: none; }
-    .student-roster .hc-table :is(th, td):first-child { width: auto; }
-    .student-roster .hc-table :is(th, td):nth-child(5) { text-align: end; }
     .teacher-roster .hc-table :is(th, td):nth-child(2) { display: none; }
     .roster-link small { display: block; }
   }
@@ -128,3 +167,4 @@
     .attendance-status-buttons button[aria-pressed="true"] span { background: var(--attendance-tone); color: white; }
   }
 }
+
