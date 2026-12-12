@@ -160,7 +160,7 @@
 .hc-chart-marker { pointer-events: none; }
 
 .school-rechart {
-  color-scheme: light dark;
+  /* Resolve the palette using the workspace's color scheme. */
   --ink: light-dark(#1e293b, #e2e8f0);
   --surface: light-dark(#fff, #172234);
   --canvas: light-dark(#f3f7fa, #212f44);

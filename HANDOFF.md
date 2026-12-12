@@ -55,3 +55,7 @@ School Admin overview graphs now show values in plot tooltips through hover, key
 School Admin Recharts redesign started from d0c0f67. Scope is the seven overview plots and the shared School Admin attendance trend.
 
 The seven Recharts plots are ready at http://127.0.0.1:5173/demo/school-admin. Chart colors follow the system preference and work in Original and Blue Glow. See [the session log](logs/2026-12-13-school-admin-recharts-codex.md) for verification.
+
+School Admin day chart palette fix started from dd2dd75.
+
+The School Admin charts now inherit the dashboard color scheme. Chrome confirmed white chart surfaces in Original and Blue Glow with the system set to dark. See [the session log](logs/2026-12-13-school-admin-day-charts-codex.md).

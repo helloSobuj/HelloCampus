@@ -25,3 +25,5 @@
 All material changes need explicit owner approval. No production deployment or database changes authorized by this record.
 
 - 2026-12-13: School Admin analytics uses Recharts and Lucide. Chart cards follow system light or dark preferences independently of the existing dashboard theme switch.
+
+- 2026-12-13: School Admin charts inherit the dashboard color scheme. This replaces the earlier decision to let charts follow the system preference independently.
