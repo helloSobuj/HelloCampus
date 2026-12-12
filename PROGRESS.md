@@ -55,3 +55,21 @@ The Lead Engineer approved commit `acb78918f30ccc3ffe158fdd2ad9580f28663f75` and
 
 - The roster keeps its desktop columns and shows name, photo, class, roll and attendance in a compact layout on narrow screens. Each name and photo opens a school-scoped demo profile with room, attendance and term results. Portraits are generated demo assets.
 - Passed `npm run typecheck`, `npm run lint`, `npm test` (10 tests) and `npm run build`. Chromium checks at 1440 and 360 px covered link activation, reload, browser Back, rejection of a profile ID from another school and localized roll search in Bangla.
+
+## HC-P2-004 — School Admin teacher roster and profiles
+
+- Added a searchable, subject-filtered roster with generated demo portraits. Teacher names and photos open profiles for the current school with subjects and assigned sections from the academic fixtures.
+- Passed `npm run typecheck`, `npm run lint`, `npm test` (10 tests) and `npm run build`. Chromium checks at 1440 and 360 px covered photos, both profile link targets, reload, Back, school isolation, Bangla search, subject filtering and the Students roster.
+
+## HC-P2-005 — School Admin attendance
+
+- Added student roll call with school-scoped, date-specific demo marks saved in browser session storage. Filters cover class/section, date and saved status. Summary cards cover the selected date and class, and exports contain the filtered rows.
+- Added UTF-8 CSV and downloadable, paginated A4 PDF reports. PDFs use browser-rendered text as images to preserve Bangla typography. The tab retains the school-wide sample history as a separate view.
+- Passed typecheck, lint, all 10 tests and the production build. The dependency audit reported zero vulnerabilities. Chromium at 1440 and 360 px verified edits, save, reload, school isolation, class/date/status filters, filtered CSV, and English and Bangla PDF downloads.
+
+### HC-P2-005 layout follow-up
+
+- Simplified School Admin headers and removed back links from the admin tabs and roster profiles. Attendance uses a single filter and export row, native icon radios with immediate session saves, and a donut summary with the assigned class teacher.
+- Verified desktop and 360 px mobile layouts in Chromium, including Bangla, keyboard radio changes, filtered CSV/PDF downloads, school isolation, and student and teacher profile navigation with browser Back.
+
+- Updated mobile roll call with the date beside the title, class chips, and one-line student rows with four status buttons. Tapping the selected status again clears it. Verified 320, 357 and 390 px widths, Bangla, CSV, profile navigation, and desktop keyboard radios.

@@ -83,7 +83,7 @@ export function SchoolRoute({ preferredTenant, selectTenant, accents, setAccent 
     roles={roleLinks(schoolRole, requestedTenant ?? (preferredTenant === demoSchools[0].id ? undefined : preferredTenant))}
     workspace={{
       scope: 'school', name: school.name, identityLabel: 'schoolCollege', navigationLabel: 'schoolNavigation',
-      heading: definition.heading, icon: 'school',
+      heading: definition.heading, icon: 'school', compactHeader: isAdmin,
       theme: schoolTheme({ ...school.colors, ...(accent ? { accent } : {}) }),
       contextPicker: { label: 'switchSchool', options: demoSchools, selected: context.tenantId, select: (id) => {
         selectTenant(id)

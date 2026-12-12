@@ -19,6 +19,7 @@ export type WorkspacePresentation = {
   identityLabel: TranslationKey
   navigationLabel: TranslationKey
   heading: TranslationKey
+  compactHeader?: boolean
   icon: IconName
   theme: Record<`--${string}`, string>
   contextPicker?: { label: TranslationKey; selected: string; options: readonly ContextOption[]; select: (id: string) => void }
@@ -83,7 +84,7 @@ export function WorkspaceShell({ href, brand, navigation, workspace, roles, chil
     const className = mobile ? 'hc-mobile-identity' : 'hc-rail-identity'
     const content = <>
       <span className="hc-context-icon"><Icon name={workspace.icon} /></span>
-      <span><strong>{name}</strong><small>{t(mobile ? profile.title : workspace.identityLabel)}</small></span>
+      <span><strong>{name}</strong>{(!mobile || !workspace.compactHeader) && <small>{t(mobile ? profile.title : workspace.identityLabel)}</small>}</span>
       {contextPicker && !mobile && <Icon name="chevron" size={14} />}
     </>
     return contextPicker
@@ -109,16 +110,20 @@ export function WorkspaceShell({ href, brand, navigation, workspace, roles, chil
     <header className="hc-topbar">
       <div className="hc-workspace-title">
         <IconButton icon="panel" label={compact ? t('expandSidebar') : t('collapseSidebar')} aria-expanded={!compact} aria-controls="workspace-rail" onClick={() => setCompact(!compact)} />
-        <strong>{t(workspace.heading)}</strong>
+        {!workspace.compactHeader && <strong>{t(workspace.heading)}</strong>}
       </div>
       {identity(true)}
       <div className="hc-top-actions">
-        <Button className="hc-search-trigger" aria-label={searchLabel} onClick={openSearch}><Icon name="search" size={15} /><span>{t('search')}</span><kbd>Ctrl K</kbd></Button>
+        {workspace.compactHeader
+          ? <IconButton className="hc-search-trigger" icon="search" label={searchLabel} onClick={openSearch} />
+          : <Button className="hc-search-trigger" aria-label={searchLabel} onClick={openSearch}><Icon name="search" size={15} /><span>{t('search')}</span><kbd>Ctrl K</kbd></Button>}
         <LanguageButton />
         <IconButton className={!notificationsSeen && workspace.notifications.length ? 'hc-unread' : ''} icon="bell" label={t('notifications')} onClick={() => { setNotificationsSeen(true); setOverlay('notifications') }} />
-        <button type="button" className="hc-profile" aria-label={t('account')} onClick={() => setOverlay('profile')}>
+        {workspace.compactHeader
+          ? <IconButton icon="user" label={t('account')} onClick={() => setOverlay('profile')} />
+          : <button type="button" className="hc-profile" aria-label={t('account')} onClick={() => setOverlay('profile')}>
           <span className="hc-avatar" aria-hidden="true">{profile.initials}</span><span className="hc-profile-name"><strong>{t(profile.name)}</strong><small>{t(profile.title)}</small></span><span className="hc-profile-caret"><Icon name="chevron" size={14} /></span>
-        </button>
+        </button>}
       </div>
     </header>
     <main className="hc-main" id="workspace-content" tabIndex={-1}>{children}</main>

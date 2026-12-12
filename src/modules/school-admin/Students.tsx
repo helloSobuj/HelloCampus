@@ -7,8 +7,8 @@ import { summarizeStudentDirectory } from '../../core/student-directory'
 import { DataTable, MetricCard } from '../../shared/data-display/DataDisplay'
 import { workspaceHref } from '../../shared/layout/navigation'
 import { useCopy } from '../../shared/i18n/i18n'
-import { Icon } from '../../shared/ui/Icon'
 import { Badge, Card, Feedback, Field, Select } from '../../shared/ui/Primitives'
+import { RosterPhoto } from './RosterPhoto'
 import { adminPath, useSchoolAdminHref } from './navigation'
 
 const statusTones = { present: 'success', late: 'warning', absent: 'error' } as const
@@ -33,7 +33,7 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
 
   if (studentId !== null) {
     const entry = entries.find(({ student }) => student.id === studentId)
-    return <StudentProfile key={studentId} entry={entry} backHref={href('students')}
+    return <StudentProfile key={studentId} entry={entry}
       section={entry && sectionLabel(entry.section.grade, entry.section.letter)} />
   }
 
@@ -56,7 +56,7 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
         caption={t('sampleStudentAverageScope', { count: number(summary.listed) })} icon="trend" tone="purple" to={href('academics')} />
     </section>
     <Card>
-      <div className="student-filters">
+      <div className="roster-filters">
         <Field label={t('studentSearch')} type="search" value={search}
           onChange={(event) => setSearch(event.target.value)} placeholder={t('search')} />
         <Select label={t('sectionFilter')} value={sectionId} onChange={(event) => setSectionId(event.target.value)}>
@@ -70,8 +70,8 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
             rows={filtered.map(({ student, section }) => ({
               id: student.id,
               values: [
-                <Link className="student-link" to={workspaceHref(adminPath, 'students', tenantId) + '&' + new URLSearchParams({ student: student.id })}>
-                  <StudentPhoto key={student.id} src={student.photoUrl} />
+                <Link className="roster-link" to={workspaceHref(adminPath, 'students', tenantId) + '&' + new URLSearchParams({ student: student.id })}>
+                  <RosterPhoto key={student.id} src={student.photoUrl} />
                   <span>
                     <strong>{t(student.name)}</strong>
                     <small>{sectionLabel(section.grade, section.letter)} · {t('rollNumber')} {number(student.roll)}</small>
@@ -90,33 +90,23 @@ export function Students({ tenantId, data }: { tenantId: string; data: SchoolDas
   </>
 }
 
-function StudentPhoto({ src }: { src?: string }) {
-  const [failed, setFailed] = useState(false)
-  return <span className="student-photo" aria-hidden="true">
-    {src && !failed
-      ? <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} />
-      : <Icon name="student" size={22} />}
-  </span>
-}
-
-function StudentProfile({ entry, section, backHref }: {
-  entry?: StudentDirectoryEntry; section?: string; backHref: string;
+function StudentProfile({ entry, section }: {
+  entry?: StudentDirectoryEntry; section?: string;
 }) {
   const { t, number } = useCopy()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [])
   const student = entry?.student
   return <>
-    <Link className="dashboard-card-link" to={backHref}><Icon name="arrow" />{t('backToStudents')}</Link>
     <Card>
-      <div className="student-profile-heading">
-        {student && <StudentPhoto src={student.photoUrl} />}
+      <div className="roster-profile-heading">
+        {student && <RosterPhoto src={student.photoUrl} />}
         <div>
           <p className="hc-caption">{t('studentProfile')}</p>
           <h2 ref={heading} tabIndex={-1}>{student ? t(student.name) : t('studentUnavailable')}</h2>
         </div>
       </div>
-      {entry && <dl className="student-profile-details">
+      {entry && <dl className="roster-profile-details">
         <div><dt>{t('class')}</dt><dd>{section}</dd></div>
         <div><dt>{t('rollNumber')}</dt><dd>{number(entry.student.roll)}</dd></div>
         <div><dt>{t('room')}</dt><dd>{number(entry.section.room)}</dd></div>
