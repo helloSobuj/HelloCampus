@@ -83,12 +83,13 @@
 }
 
 @layer components {
-  .attendance-toolbar { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .attendance-toolbar { flex-wrap: wrap; }
+  .attendance-toolbar { --attendance-control-border: color-mix(in srgb, var(--line) 72%, var(--control-border));
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
   .attendance-toolbar h1 { flex: 1 0 100%; }
   .attendance-class-pills, .attendance-status-filter > svg, .attendance-status-buttons, .attendance-section-short { display: none; }
   .attendance-toolbar :is(select, input) { min-height: 44px; min-width: 0; width: 100%; }
   .attendance-toolbar .attendance-date { width: 148px; }
+  .attendance-toolbar :is(.attendance-date, .attendance-download > summary, .attendance-status-filter select) { border-color: var(--attendance-control-border); }
   .attendance-download { position: relative; flex: none; }
   .attendance-download > summary { list-style: none; cursor: pointer; display: grid; place-items: center; }
   .attendance-download > summary::-webkit-details-marker { display: none; }
@@ -143,7 +144,7 @@
     .attendance-class-pills { display: flex; align-items: center; gap: 5px; overflow-x: auto; min-width: 0; }
     .attendance-class-pills button { min-height: 44px; flex: none; padding: 0 9px; font-size: .8125rem; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
     .attendance-class-pills button[aria-pressed="true"] { color: var(--series); font-weight: 700; background: var(--series-soft); border-radius: 22px; }
-    .attendance-status-filter { display: grid; place-items: center; position: relative; height: 44px; border: 1px solid var(--control-border); border-radius: var(--radius-control); }
+    .attendance-status-filter { display: grid; place-items: center; position: relative; height: 44px; border: 1px solid var(--attendance-control-border); border-radius: var(--radius-control); }
     .attendance-status-filter[data-filtered="true"] { background: var(--series-soft); color: var(--series); }
     .attendance-status-filter > svg { display: block; }
     .attendance-status-filter .hc-select { position: absolute; inset: 0; opacity: 0; }
