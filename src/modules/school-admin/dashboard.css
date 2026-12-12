@@ -89,3 +89,35 @@
     .roster-link small { display: block; }
   }
 }
+
+@layer components {
+  .attendance-summary-title { margin-bottom: 2px; }
+  .attendance-scope { margin-block: 4px 10px; }
+  .attendance-scope:empty { margin: 0; }
+  .attendance-stat .hc-metric-value { display: block; margin-top: 8px; }
+  .attendance-filters { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 12px; margin-block: 14px; }
+  .attendance-filters :is(input, select), .attendance-mark { width: 100%; min-width: 0; min-height: 44px; }
+  .attendance-filter-control { display: grid; align-content: start; gap: 4px; }
+  .attendance-filter-label { font-size: .875rem; font-weight: 700; }
+  .attendance-mark { background: var(--surface); color: var(--ink); border: 1px solid var(--control-border); border-radius: var(--radius-control); padding: 4px 8px; }
+  .attendance-table .hc-table :is(th, td) { vertical-align: middle; }
+  .attendance-student { display: grid; gap: 2px; }
+  .attendance-student small { color: var(--muted); font-weight: 500; }
+  .attendance-student .attendance-mobile-class { display: none; }
+  .attendance-toolbar, .attendance-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .attendance-toolbar { justify-content: space-between; margin-bottom: 8px; }
+  .attendance-save { margin-top: 12px; }
+  .attendance-save-pending { position: sticky; bottom: 0; padding-block: 10px; border-top: 1px solid var(--line); background: var(--surface); }
+  .attendance-actions button { min-height: 44px; }
+  .attendance-history > summary { cursor: pointer; color: var(--series); font-weight: 700; padding-block: 12px; }
+  .attendance-history > .hc-card + .hc-card { margin-top: 12px; }
+  @media (max-width: 760px) {
+    .attendance-save-pending { bottom: calc(60px + env(safe-area-inset-bottom)); }
+    .attendance-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .attendance-filters > :first-child { grid-column: 1 / -1; }
+    .attendance-table .hc-table :is(th, td):nth-child(2) { display: none; }
+    .attendance-table .hc-table :is(th, td) { padding-inline: 6px; }
+    .attendance-table .hc-table :is(th, td):last-child { width: 44%; }
+    .attendance-student .attendance-mobile-class { display: block; }
+  }
+}

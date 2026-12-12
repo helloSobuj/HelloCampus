@@ -11,6 +11,7 @@
 | HC-P2-002 | Principal, Teacher and Class Teacher dashboards | Implemented, pending Lead Engineer review | VS Code Codex |
 | HC-P2-003 | Fix the School Admin student roster and link to student profiles | Implemented and verified in Chromium | Codex Cloud |
 | HC-P2-004 | Add the School Admin teacher roster and profiles | Implemented and verified in Chromium | Codex Cloud |
+| HC-P2-005 | Add School Admin roll call and attendance exports | Implemented and verified in Chromium | Codex Cloud |
 | HC-P2 | Remaining role dashboards | Planned | Assigned later |
 | HC-P3 | Module/plugin-store UI | Planned | Assigned later |
 | HC-P4 | Public website UI | Planned | Assigned later |
